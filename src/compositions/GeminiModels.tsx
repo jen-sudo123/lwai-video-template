@@ -883,7 +883,7 @@ const GeminiModelsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
 export const GeminiModels: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => (
   <AbsoluteFill style={{ backgroundColor: '#fff' }}>
     <Sequence durationInFrames={GEMINI_MODELS_TITLE_FRAMES}>
-      <TitleCardGreen label="GEMINI" title="Choosing a Model and Thinking Level" />
+      <TitleCardGreen label="GEMINI" title="Gemini Models" />
     </Sequence>
     <Sequence from={GEMINI_MODELS_TITLE_FRAMES}>
       <GeminiModelsBody audioSrc={audioSrc} />
