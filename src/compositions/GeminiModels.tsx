@@ -82,7 +82,7 @@ const LEVELS: { key: LevelKey; title: string; sub: string; top: number }[] = [
   { key: 'high', title: 'High', sub: 'Extra thorough', top: 222 },
 ];
 // Canvas rectangles worth pointing at
-const R = {
+export const R = {
   pill: { x: 1049, y: 290, w: 252, h: 80 },
   mic: { x: 1333, y: 300, w: 50, h: 60 },
   models: { x: 872, y: 392, w: 420, h: 418 },
@@ -223,7 +223,7 @@ type CamKey = { at: number; x: number; y: number; s: number; dur?: number };
 type CurKey = { at: number; x: number; y: number; click?: boolean; dur?: number };
 type Ring = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean };
 
-const GeminiView: React.FC<{
+export const GeminiView: React.FC<{
   t: number;
   left: number;
   top: number;
