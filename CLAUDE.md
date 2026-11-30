@@ -68,8 +68,11 @@ npx remotion render src/index.ts <CompId> out/<name>.mp4 --chrome-mode=chrome-fo
 ## Voiceover (ElevenLabs)
 
 Use the `lwai-voiceover` skill. Key: `ELEVENLABS_API_KEY` env var (cloud) / macOS Keychain service `11labs-use` (local Mac).
-Default voice **Daan** `mY3gNkLi7iAw6IzipDpw`. Plain text + `<break>` tags only — no heavy SSML. Settings:
-stability 0.10, style 0.55, similarityBoost 0.85, speed 0.95. Show a storyboard table (scene / title / VO line) for approval before generating.
+Default voice **Daan** `mY3gNkLi7iAw6IzipDpw`. **Default model `eleven_v4`** (standard since 2026-11-30), 1 take unless asked.
+v4 ignores `<break>`/SSML and has no `speed`: use `[pause]` tags between scenes and plain text otherwise
+(ElevenLabs connector `creative_generate_speech` with `model_id: eleven_v4`, `generations_count: 1`).
+Only if the user asks for `eleven_multilingual_v2`: `<break>` tags + stability 0.10, style 0.55, similarityBoost 0.85, speed 0.95.
+Show a storyboard table (scene / title / VO line) for approval before generating.
 Scripts in `src/data/<id>.script.txt`; audio to `public/audio/<id>.mp3`.
 
 ## Demo style (custom compositions)

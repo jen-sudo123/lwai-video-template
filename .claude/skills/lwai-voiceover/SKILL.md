@@ -9,6 +9,17 @@ compatibility: Requires internet access and an ElevenLabs API key (ELEVENLABS_AP
 
 Generate voiceover audio for LWAI videos using ElevenLabs TTS, following the house style refined over multiple video productions.
 
+## Default model: `eleven_v4` (house standard since 2026-11-30)
+
+Generate with **`eleven_v4`**, **1 take** (`generations_count: 1`) unless the user asks otherwise,
+via the ElevenLabs connector `creative_generate_speech` (or `model_id: "eleven_v4"` on the REST API).
+
+- v4 does NOT support `<break>`/SSML and has no `speed` setting. Use `[pause]` (or `[short pause]` / `[long pause]`)
+  at the start of each scene paragraph instead of `<break time="500ms"/>`, and drop the `<speak>` wrapper.
+- Optional sparing audio tags for tone (`[warmly]`, `[curious]`) placed where the delivery changes; never stage directions.
+- The `eleven_multilingual_v2` instructions below (break tags, stability 0.10 / style 0.55 / speed 0.95) apply only
+  when the user explicitly asks for v2.
+
 ## Default voice
 
 **Daan** — voice_id: `mY3gNkLi7iAw6IzipDpw`
@@ -67,7 +78,7 @@ curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/mY3gNkLi7iAw6IzipDpw?o
   -H "Content-Type: application/json" \
   -d '{
     "text": "<script text with <break> tags>",
-    "model_id": "eleven_multilingual_v2",
+    "model_id": "eleven_v4",
     "voice_settings": {
       "stability": 0.10,
       "similarity_boost": 0.85,
@@ -97,7 +108,7 @@ curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/mY3gNkLi7iAw6IzipDpw/w
 | `similarity_boost` | `0.85` | Stay close to the target voice's timbre. |
 | `speed` | `0.95` | Slightly unhurried, matches a natural presenter pace. |
 
-Model: `eleven_multilingual_v2` for TTS (works well even for English-only).
+Model: `eleven_v4` by default. `eleven_multilingual_v2` (with these settings and `<break>` tags) only on request.
 
 ### 4. Optional: clone a more expressive delivery onto Daan via Voice Changer
 

@@ -1,37 +1,35 @@
-<speak>
-<break time="500ms"/>Gemini's real advantage is simple. For Google Workspace teams, the assistant shows up right where the work is already buried.
+Gemini's real advantage is simple. For Google Workspace teams, the assistant shows up right where the work is already buried.
 
-<break time="500ms"/>For most leaders, the friction isn't the work itself. It's constantly reassembling the context. The email thread, the meeting notes, the draft deck, the spreadsheet, the project doc, the calendar invite. Every time you turn to a separate AI tool, you upload files, paste in background, and explain the situation all over again.
+[pause] For most leaders, the friction isn't the work itself. It's constantly reassembling the context. The email thread, the meeting notes, the draft deck, the spreadsheet, the project doc, the calendar invite. Every time you turn to a separate AI tool, you upload files, paste in background, and explain the situation all over again.
 
-<break time="500ms"/>Gemini can cut that context tax, for teams already working inside Google.
+[pause] Gemini can cut that context tax, for teams already working inside Google.
 
-<break time="500ms"/>There are two main ways to use it.
+[pause] There are two main ways to use it.
 
-<break time="500ms"/>First, Gemini as a standalone assistant, at gemini dot google dot com. Use it to brainstorm, research, analyze files, generate images, and build interactive prototypes. You can also connect supported apps, so relevant information flows straight into your conversations.
+[pause] First, Gemini as a standalone assistant, at gemini dot google dot com. Use it to brainstorm, research, analyze files, generate images, and build interactive prototypes. You can also connect supported apps, so relevant information flows straight into your conversations.
 
-<break time="500ms"/>The second is where it gets strategic. Gemini is built right into Google Workspace. It shows up in Gmail, Docs, Sheets, Slides, Drive, and Meet.
+[pause] The second is where it gets strategic. Gemini is built right into Google Workspace. It shows up in Gmail, Docs, Sheets, Slides, Drive, and Meet.
 
-<break time="500ms"/>Google calls this contextual layer Workspace Intelligence. It lets Gemini draw on relevant information across your Workspace apps, while respecting your existing access permissions and organizational controls.
+[pause] Google calls this contextual layer Workspace Intelligence. It lets Gemini draw on relevant information across your Workspace apps, while respecting your existing access permissions and organizational controls.
 
-<break time="500ms"/>Beyond the basics, Gemini offers several capabilities built for business workflows.
+[pause] Beyond the basics, Gemini offers several capabilities built for business workflows.
 
-<break time="500ms"/>Deep Research runs multi-source research and turns it into detailed reports, drawing on the web, your connected Workspace data, and the documents you provide. Gemini Live lets you hold real-time voice conversations, with camera and screen sharing on supported devices. And Gemini Notebook helps you organize, explore, and synthesize information from a set of sources.
+[pause] Deep Research runs multi-source research and turns it into detailed reports, drawing on the web, your connected Workspace data, and the documents you provide. Gemini Live lets you hold real-time voice conversations, with camera and screen sharing on supported devices. And Gemini Notebook helps you organize, explore, and synthesize information from a set of sources.
 
-<break time="500ms"/>For creating, Canvas gives you a dedicated space to draft, edit, and refine documents, code, and interactive prototypes. And you can generate and edit images, diagrams, infographics, even video, just by describing what you want.
+[pause] For creating, Canvas gives you a dedicated space to draft, edit, and refine documents, code, and interactive prototypes. And you can generate and edit images, diagrams, infographics, even video, just by describing what you want.
 
-<break time="500ms"/>Then there's automation. Skills are reusable instructions that teach Gemini a specific workflow, so you stop rewriting the same prompt. Scheduled Actions handle recurring tasks, like a daily email summary or a regular research briefing. And Workspace Studio lets teams build multi-step workflows across Google Workspace, without writing code.
+[pause] Then there's automation. Skills are reusable instructions that teach Gemini a specific workflow, so you stop rewriting the same prompt. Scheduled Actions handle recurring tasks, like a daily email summary or a regular research briefing. And Workspace Studio lets teams build multi-step workflows across Google Workspace, without writing code.
 
-<break time="500ms"/>Which features you see depends on your account type, subscription, region, and admin settings.
+[pause] Which features you see depends on your account type, subscription, region, and admin settings.
 
-<break time="500ms"/>Gemini also offers different models for different kinds of work. Hydrogen is built for speed and everyday tasks. Neon handles more complex reasoning and analysis. And Carbon is designed for the most demanding problems and advanced workflows. Which ones you get depends on your account and Workspace license.
+[pause] Gemini also offers different models for different kinds of work. Hydrogen is built for speed and everyday tasks. Neon handles more complex reasoning and analysis. And Carbon is designed for the most demanding problems and advanced workflows. Which ones you get depends on your account and Workspace license.
 
-<break time="500ms"/>Now, privacy. On a personal Google account, you can manage your Gemini activity and history, and review how Google uses your interactions to improve its AI. Qualifying Workspace editions come with enterprise data protections. Google doesn't use customer data to train its generative AI models without the customer's permission or instruction. And Gemini respects your existing Workspace permissions, security policies, and admin controls.
+[pause] Now, privacy. On a personal Google account, you can manage your Gemini activity and history, and review how Google uses your interactions to improve its AI. Qualifying Workspace editions come with enterprise data protections. Google doesn't use customer data to train its generative AI models without the customer's permission or instruction. And Gemini respects your existing Workspace permissions, security policies, and admin controls.
 
-<break time="500ms"/>The practical rule: when you're working with sensitive business information, use your organization's approved account, and follow its AI and data-handling policies.
+[pause] The practical rule: when you're working with sensitive business information, use your organization's approved account, and follow its AI and data-handling policies.
 
-<break time="500ms"/>Gemini is available on both personal Google accounts and Workspace accounts. Individuals can start free, with paid plans that unlock more models, features, and usage. For organizations, each Workspace plan offers a different level of Gemini integration, along with enterprise security and admin controls.
+[pause] Gemini is available on both personal Google accounts and Workspace accounts. Individuals can start free, with paid plans that unlock more models, features, and usage. For organizations, each Workspace plan offers a different level of Gemini integration, along with enterprise security and admin controls.
 
-<break time="500ms"/>To compare your options, check Google's AI subscriptions page, or the Google Workspace pricing page.
+[pause] To compare your options, check Google's AI subscriptions page, or the Google Workspace pricing page.
 
-<break time="500ms"/>If your team already lives in Google Workspace, Gemini's edge isn't the smartest model. It's the context it already has.
-</speak>
+[pause] If your team already lives in Google Workspace, Gemini's edge isn't the smartest model. It's the context it already has.
