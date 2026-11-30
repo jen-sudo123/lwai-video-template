@@ -22,7 +22,6 @@ import { chatGPTImage } from './data/chatgpt-image';
 import { geminiInSlides } from './data/gemini-in-slides';
 import { gemini } from './data/gemini';
 import { aiVideoIntro } from './data/ai-video-intro';
-import { geminiModels } from './data/gemini-models';
 import { claudeModels } from './data/claude-models';
 import { claudeModelsV2 } from './data/claude-models-v2';
 import { claude } from './data/claude';
@@ -75,6 +74,7 @@ import { SmallestAgent, SMALLEST_AGENT_DURATION_S, SMALLEST_AGENT_VO_FROM } from
 import { AdvancedModelsChatGPT, ADVANCED_MODELS_DURATION_S, ADVANCED_MODELS_TITLE_FRAMES } from './compositions/AdvancedModelsChatGPT';
 import { workContext } from './data/work-context';
 import { workspaceStudioSkills } from './data/workspace-studio-skills';
+import { GeminiModels, GEMINI_MODELS_DURATION_S, GEMINI_MODELS_TITLE_FRAMES } from './compositions/GeminiModels';
 import { ClaudeSkills, CLAUDE_SKILLS_DURATION_S, CLAUDE_SKILLS_TITLE_FRAMES } from './compositions/ClaudeSkills';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
@@ -304,13 +304,11 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="GeminiModels"
-        component={Video}
-        durationInFrames={calculateTotalFrames(geminiModels.scenes)}
+        component={GeminiModels}
+        durationInFrames={GEMINI_MODELS_TITLE_FRAMES + Math.ceil(GEMINI_MODELS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={geminiModels}
       />
       <Composition
         id="GeminiLive"
