@@ -15,7 +15,7 @@
 
 <break time="500ms"/>Use Low for straightforward requests. Medium when you want a balance of speed and depth. And High when the task has several connected steps or trade-offs. Just know that higher thinking levels can use more of your allowance.
 
-<break time="500ms"/>To change these settings in the Gemini web app, look for the model selector at the bottom of the prompt box. Choose an available model, then select a thinking level if that option appears. If you see Auto, you can let Gemini handle the choice for everyday requests. What appears in the menu depends on your account, and for work or school accounts, your Workspace license.
+<break time="500ms"/>To change these settings in the Gemini web app, click the model name on the right side of the prompt box, next to the microphone. Choose a model. Then, at the bottom of the menu, open Thinking level, and pick Low, Medium, or High, if that option appears. If you see Auto, you can let Gemini handle the choice for everyday requests. What appears in the menu depends on your account, and for work or school accounts, your Workspace license.
 
 <break time="500ms"/>If an answer feels shallow, don't switch models right away. First, check what you gave Gemini. The proposals themselves. What matters to your team. A request to flag missing information. A clearer prompt may be enough. If the task still needs deeper reasoning, raise the thinking level. And if the work is especially demanding, then consider switching models.
 
