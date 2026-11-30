@@ -1,391 +1,538 @@
 import { VideoData } from '../scenes/types';
 
-// Gemini overview video
-// Audio: audio/gemini.mp3  |  228.75s  (updated 2026-07-31)
-// Timestamps aligned to Whisper base model word timestamps
+// Gemini overview (Nov 2026 rewrite, replaces the Jul 2026 version)
+// Audio: audio/gemini.mp3  |  253.47s  ElevenLabs eleven_v4, Daan, 1 take
+// Timings: ElevenLabs Scribe word timestamps in src/data/gemini.transcript.json
+// Images: images/gemini-v2/ (reused from GeminiV2 build), gemini-skills/images/, gemini-notebook-research/images/
+// Models scene is text-only: the VO names Hydrogen / Neon / Carbon, which no screenshot shows.
 //
-// Visuals:
-//   Static images  → images/gemini/  (screenshots from promo + asset packs)
-//   Video clips    → video/gemini/   (imagen4-hero, omni-montage, canvas-hero)
-//
-//  scene                                  | VO window          | frames
-//  ---------------------------------------|--------------------|---------
-//  1  title card                          |  0.00 →   2.37    |    71
-//  2  capabilities hook                   |  2.37 →   9.74    |   220
-//  3  context tax quote                   |  9.74 →  34.04    |   729
-//  4  section: two ways                   | 34.04 →  36.22    |    65
-//  5  Gemini Chat                         | 36.22 →  52.14    |   478
-//  6  Gemini in Workspace                 | 52.14 →  66.24    |   423
-//  7  features bridge quote               | 66.24 →  70.04    |   114
-//  8  Search & Deep Research              | 70.04 →  76.46    |   193
-//  9  Gemini Live                         | 76.46 →  81.78    |   160
-// 10  Gems                                | 81.78 →  88.44    |   200
-// 11  Canvas                              | 88.44 →  92.90    |   134  ← video-clip
-// 12  Image Generation                    | 92.90 → 100.56    |   230  ← video-clip
-// 13  Gemini Omni                         |100.56 → 108.90    |   250  ← video-clip
-// 14  Workspace Studio                    |108.90 → 117.18    |   248
-// 15  Scheduled Actions                   |117.18 → 123.18    |   180
-// 16  section: models                     |123.18 → 125.18    |    60
-// 17  Gemini 3 Family                     |124.50 → 143.78    |   580
-// 18  section: pricing                    |143.78 → 145.78    |    60
-// 19  Paid Plans (individual)             |144.86 → 172.22    |   795
-// 20  Workspace Plans                     |173.68 → 204.04    |   950
-// 21  section: privacy                    |204.04 → 206.04    |    60
-// 22  Consumer privacy                    |205.14 → 211.12    |   195
-// 23  Enterprise privacy                  |212.46 → 219.04    |   200
-// 24  closing quote                       |220.30 → 228.18    |   270
-//                                                      total    6865
+//  #  scene                                | VO window (s)     | frames
+//  1  Gemini                              |    0.00 →    2.90 |    87
+//  2  Where the Work Already Lives        |    2.90 →    9.20 |   189
+//  3  The friction isn't the work. It's   |    9.20 →   22.60 |   402
+//  4  The Context Tax                     |   22.60 →   31.50 |   267
+//  5  Gemini cuts the context tax for te  |   31.50 →   36.90 |   162
+//  6  Two Ways to Use Gemini              |   36.90 →   39.90 |    90
+//  7  Standalone Assistant                |   39.90 →   58.85 |   569
+//  8  Built into Workspace                |   58.85 →   70.50 |   349
+//  9  Workspace Intelligence              |   70.50 →   83.90 |   402
+// 10  Key Features                        |   83.90 →   89.60 |   171
+// 11  Deep Research                       |   89.60 →   99.50 |   297
+// 12  Gemini Live                         |   99.50 →  107.00 |   225
+// 13  Gemini Notebook                     |  107.00 →  113.50 |   195
+// 14  Canvas                              |  113.50 →  122.10 |   258
+// 15  Images and Video                    |  122.10 →  129.40 |   219
+// 16  Automation                          |  129.40 →  131.80 |    72
+// 17  Skills                              |  131.80 →  139.30 |   225
+// 18  Scheduled Actions                   |  139.30 →  145.40 |   183
+// 19  Workspace Studio                    |  145.40 →  152.75 |   220
+// 20  Depends on Your Setup               |  152.75 →  159.10 |   191
+// 21  Different Models, Different Work    |  159.10 →  179.00 |   597
+// 22  Privacy                             |  179.00 →  181.40 |    72
+// 23  Your Data Controls                  |  181.40 →  190.40 |   270
+// 24  Enterprise Protection               |  190.40 →  208.30 |   537
+// 25  With sensitive information, use yo  |  208.30 →  218.60 |   309
+// 26  Personal and Workspace              |  218.60 →  238.60 |   600
+// 27  Find Your Option                    |  238.60 →  245.60 |   210
+// 28  Gemini's edge isn't the smartest m  |  245.60 →  255.00 |   282
+//                                                       total 7650
 
 export const gemini: VideoData = {
   audioSrc: 'audio/gemini.mp3',
   scenes: [
-    // 1 — Title card (0:00 → 0:02)
+    // 1 — VO: "Gemini's real advantage is simple."
     {
-      layout: 'title-card-green',
-      title: 'Gemini',
-      label: 'SELECTING LLMs',
-      durationInFrames: 71,
+      layout: "title-card-green",
+      title: "Gemini",
+      label: "SELECTING LLMs",
+      durationInFrames: 87
     },
 
-    // 2 — Capabilities hook (0:02 → 0:09)
-    // VO: "The real advantage of Gemini is that for Google Workspace teams,
-    //      the assistant can show up where the work is already buried."
+    // 2 — VO: "For Google Workspace teams, the assistant shows up right where the work is already buried."
     {
-      layout: 'label-title-body',
-      label: "Google's AI Assistant",
-      title: 'Gemini',
+      layout: "label-title-body",
+      label: "Why Gemini",
+      title: "Where the Work Already Lives",
       body: [
-        'Chat, upload files, use voice or camera',
-        'Write, analyze, research, and create',
+        "Built for Google Workspace teams"
       ],
-      bodyTimings: [0, 100],
-      images: [
-        'images/gemini/gemini-logo.png',
-        'images/gemini/gemini-capabilities-icons.png',
+      bodyTimings: [
+        16
       ],
-      imageTimings: [0, 80],
-      durationInFrames: 220,
+      image: "images/gemini-v2/27-workspace-context-proximity.jpg",
+      durationInFrames: 189
     },
 
-    // 3 — Context tax quote (0:09 → 0:34)
-    // VO: "For most leaders, the friction is the constant reassembly of context.
-    //      ...Gemini can reduce that context tax for teams already working inside Google."
+    // 3 — VO: "For most leaders, the friction isn't the work itself. It's constantly reassembling the context. The email thread ... the calendar invite."
     {
-      layout: 'centered-quote',
-      text: 'Meets you where your work already happens.',
-      durationInFrames: 729,
+      layout: "centered-quote",
+      text: "The friction isn't the work. It's constantly reassembling the context.",
+      highlight: "reassembling the context",
+      highlightFrame: 137,
+      durationInFrames: 402
     },
 
-    // 4 — Section break: Two Ways (0:34 → 0:36)
-    // VO: "Gemini works in two modes."
+    // 4 — VO: "Every time you turn to a separate AI tool, you upload files, paste in background, and explain the situation all over again."
     {
-      layout: 'big-statement',
-      text: 'Two Ways to Work',
-      animation: 'fade',
-      durationInFrames: 65,
-    },
-
-    // 5 — Gemini Chat (0:36 → 0:52)
-    // VO: "First, there's Gemini as a standalone chatbot. You go to gemini.google.com
-    //      and you can brainstorm, research, analyze files, generate images.
-    //      It's a capable general-purpose assistant."
-    {
-      layout: 'label-title-body',
-      label: 'Mode 1',
-      title: 'Gemini Chat',
+      layout: "label-title-body",
+      label: "Separate AI Tools",
+      title: "The Context Tax",
       body: [
-        'Ask questions, brainstorm, generate images',
-        'Analyze files, research — similar to ChatGPT',
+        "Upload: The same files, again",
+        "Paste: Background into every chat",
+        "Explain: The whole situation from scratch"
       ],
-      bodyTimings: [0, 337],
-      image: 'images/gemini/gemini-chat.png',
-      durationInFrames: 478,
-    },
-
-    // 6 — Gemini in Workspace (0:52 → 1:06)
-    // VO: "The second mode is where it gets strategic. Gemini is embedded directly
-    //      inside Google Workspace, showing up in Gmail, Docs, Sheets, Slides, Drive and Meet."
-    {
-      layout: 'label-title-body',
-      label: 'Mode 2',
-      title: 'Gemini in Workspace',
-      body: [
-        'Appears where work happens automatically',
-        'Gmail, Docs, Sheets, Slides, Drive, Meet',
+      bodyTimings: [
+        98,
+        128,
+        172
       ],
-      bodyTimings: [0, 211],
-      image: 'images/gemini/gemini-workspace.png',
-      durationInFrames: 423,
-    },
-
-    // 7 — Features bridge (1:06 → 1:10)
-    // VO: "Beyond the basics, the feature set has grown fast."
-    {
-      layout: 'centered-quote',
-      text: 'Matches ChatGPT in range, with native Google integration.',
-      durationInFrames: 114,
-    },
-
-    // 8 — Search & Deep Research (1:10 → 1:16)
-    // VO: "Deep research. Produces multi-source reports grounded in your actual workspace data."
-    {
-      layout: 'label-title-body',
-      label: 'Research',
-      title: 'Search & Deep Research',
-      body: [
-        'Web search with source-specific filters',
-        'Q&A grounded in your Workspace data',
-      ],
-      bodyTimings: [0, 100],
-      image: 'images/gemini/deep-research.png',
-      durationInFrames: 193,
-    },
-
-    // 9 — Gemini Live (1:16 → 1:21)
-    // VO: "Gemini live, real-time voice conversation with optional camera or screen sharing."
-    {
-      layout: 'label-title-body',
-      label: 'Voice',
-      title: 'Gemini Live',
-      body: [
-        'Real-time voice conversations',
-        'Optional camera or screen sharing for visual context',
-      ],
-      bodyTimings: [0, 80],
-      image: 'images/gemini/gemini-live-crop.png',
-      durationInFrames: 160,
-    },
-
-    // 10 — Gems (1:21 → 1:28)
-    // VO: "Gems, custom assistance for repeating workflows, so you stop
-    //      rewriting the same prompt every Monday."
-    {
-      layout: 'label-title-body',
-      label: 'Tools',
-      title: 'Gems',
-      body: [
-        'Build specialized assistants for repeat workflows',
-        'Reduce repetitive prompting across your team',
-      ],
-      bodyTimings: [0, 101],
-      image: 'images/gemini/gems-crop.png',
-      durationInFrames: 200,
-    },
-
-    // 11 — Canvas (1:28 → 1:33)
-    // VO: "Canvas, a dedicated space for iterating on documents or code."
-    {
-      layout: 'video-clip',
-      videoSrc: 'video/gemini/canvas-hero.mp4',
-      videoStartTime: 0,
-      label: 'Tools',
-      title: 'Canvas',
-      body: [
-        'Create and iterate on documents and code',
-        'Export to Docs or deploy as live web apps',
-      ],
-      bodyTimings: [0, 67],
-      panelLayout: 'text-left',
-      durationInFrames: 134,
-    },
-
-    // 12 — Image Generation (1:33 → 1:41)
-    // VO: "On the creative side, Gemini has nano-banana 2, image generation up to 4K..."
-    {
-      layout: 'video-clip',
-      videoSrc: 'video/gemini/imagen4-hero.mp4',
-      videoStartTime: 0,
-      label: 'Creation',
-      title: 'Image Generation',
-      body: [
-        'Nano Banana 2: high-quality images with strong text rendering',
-        'Up to 4K output with photo editing capabilities',
-      ],
-      bodyTimings: [0, 161],
-      panelLayout: 'text-left',
-      durationInFrames: 230,
-    },
-
-    // 13 — Gemini Omni (1:41 → 1:50)
-    // VO: "...and Gemini Omni, the latest multimodal model that lets you generate
-    //      and edit video from blended text, audio, image and video inputs."
-    {
-      layout: 'video-clip',
-      videoSrc: 'video/gemini/omni-montage.mp4',
-      videoStartTime: 0,
-      label: 'Multimodal',
-      title: 'Gemini Omni',
-      body: [
-        'Blends text, audio, image, and video inputs',
-        'Generate and edit video from multi-modal prompts',
-      ],
-      bodyTimings: [0, 72],
-      panelLayout: 'text-left',
-      durationInFrames: 250,
-    },
-
-    // 14 — Workspace Studio (1:50 → 1:58)
-    // VO: "For productivity, we have Workspace Studio, so you can create
-    //      multi-step automations across your Google apps without writing code."
-    {
-      layout: 'label-title-body',
-      label: 'Automation',
-      title: 'Workspace Studio',
-      body: [
-        'Agentic automation across Workspace apps',
-        'Orchestrate multi-step processes end to end',
-      ],
-      bodyTimings: [0, 97],
-      image: 'images/gemini/workspace-studio-crop.png',
-      durationInFrames: 248,
-    },
-
-    // 15 — Scheduled Actions (1:58 → 2:03)
-    // VO: "Scheduled actions automate recurring AI tasks like daily email
-    //      summaries or research polls."
-    {
-      layout: 'label-title-body',
-      label: 'Tools',
-      title: 'Scheduled Actions',
-      body: [
-        'Automate recurring tasks: daily reports, research, email summaries',
-      ],
-      bodyTimings: [0],
-      image: 'images/gemini/scheduled-actions-crop.png',
-      durationInFrames: 180,
-    },
-
-    // 16 — Section break: Models (2:03 → 2:05)
-    // VO: "In terms of models..."
-    {
-      layout: 'big-statement',
-      text: 'The Models',
-      animation: 'fade',
-      durationInFrames: 60,
-    },
-
-    // 17 — Gemini 3 Family (2:05 → 2:24)
-    // VO: "Google's current Gemini lineup includes Gemini 3.6 Flash for fast,
-    //      capable everyday work and Gemini 3.1 Pro for more demanding reasoning,
-    //      coding and multimodal tasks. In the interface: Flash, Thinking, Pro."
-    {
-      layout: 'label-title-body',
-      label: 'Latest',
-      title: 'Gemini 3 Family',
-      body: [
-        'Gemini 3.6 Flash: fast, capable everyday work',
-        'Gemini 3.1 Pro: demanding reasoning, coding, and multimodal',
-        'In the interface: Flash, Thinking, and Pro tiers',
-      ],
-      bodyTimings: [50, 185, 330],
       bodyRight: true,
       bodyCards: true,
-      bodyCardIcons: ['bolt', 'star', 'squares-2x2'],
-      durationInFrames: 580,
-    },
-
-    // 18 — Section break: Pricing (2:24 → 2:26)
-    {
-      layout: 'big-statement',
-      text: 'Plans & Pricing',
-      animation: 'fade',
-      durationInFrames: 60,
-    },
-
-    // 19 — Individual Paid Plans (2:26 → 2:53)
-    // VO: "For individuals, Google offers three pay tiers.
-    //      AI Plus at $8/month, AI Pro at $20/month, AI Ultra at $100/month."
-    {
-      layout: 'label-title-body',
-      label: 'Individual',
-      title: 'Paid Plans',
-      body: [
-        'AI Plus: $8/month — broader access to Gemini features',
-        'AI Pro: $20/month — full experience + long document processing',
-        'AI Ultra: $100/month — built for developers and power users',
-      ],
-      bodyTimings: [123, 271, 661],
-      bodyRight: true,
-      bodyCards: true,
-      bodyCardIcons: ['credit-card', 'star', 'rocket-launch'],
-      durationInFrames: 795,
-    },
-
-    // 20 — Workspace Plans (2:53 → 3:45)
-    // VO: "For organizations already on Google Workspace, Gemini is bundled into
-    //      the standard plans. Business Starter $7, Standard $14, Plus $22.
-    //      What your team gets depends on what your IT admin has turned on."
-    {
-      layout: 'label-title-body',
-      label: 'Organization',
-      title: 'Workspace Plans',
-      body: [
-        'Business Starter: $7/user/month — Gemini in Gmail',
-        'Business Standard: $14/month — full Gemini across all Workspace apps',
-        'Business Plus: $22/month — adds enhanced security',
-        'Admin note: what your team gets depends on IT admin settings',
-      ],
-      bodyTimings: [230, 415, 619, 758],
-      bodyRight: true,
-      bodyCards: true,
-      bodyCardIcons: ['building-office', 'briefcase', 'building-office-2', 'exclamation-triangle'],
-      bodyCardAccents: [false, false, false, true],
       bodyCardCompact: true,
-      durationInFrames: 950,
-    },
-
-    // 21 — Section break: Privacy (3:45 → 3:47)
-    // VO: "Regarding data and privacy..."
-    {
-      layout: 'big-statement',
-      text: 'Privacy & Data',
-      animation: 'fade',
-      durationInFrames: 60,
-    },
-
-    // 22 — Consumer privacy (3:47 → 3:53)
-    // VO: "you can manage Gemini apps activity and choose whether your
-    //      interactions help improve Google AI."
-    {
-      layout: 'label-title-body',
-      label: 'Consumer',
-      title: 'Privacy Controls',
-      body: [
-        'Manage Gemini Apps Activity and data usage choices',
-        'Optional: help improve Google AI or keep usage private',
+      bodyCardIcons: [
+        "rocket",
+        "pencil",
+        "chat-bubble-left-right"
       ],
-      bodyTimings: [0, 80],
+      durationInFrames: 267
+    },
+
+    // 5 — VO: "Gemini can cut that context tax, for teams already working inside Google."
+    {
+      layout: "centered-quote",
+      text: "Gemini cuts the context tax for teams already working inside Google.",
+      highlight: "context tax",
+      highlightFrame: 41,
+      durationInFrames: 162
+    },
+
+    // 6 — VO: "There are two main ways to use it."
+    {
+      layout: "big-statement",
+      text: "Two Ways to Use Gemini",
+      animation: "fade",
+      durationInFrames: 90
+    },
+
+    // 7 — VO: "First, Gemini as a standalone assistant, at gemini dot google dot com. Use it to brainstorm ... You can also connect supported apps ..."
+    {
+      layout: "label-title-body",
+      label: "Mode 1",
+      title: "Standalone Assistant",
+      body: [
+        "gemini.google.com",
+        "Brainstorm, research, analyze files, create images and prototypes",
+        "Connect supported apps for more context"
+      ],
+      bodyTimings: [
+        107,
+        190,
+        399
+      ],
+      image: "images/gemini-v2/01-gemini-overview.jpg",
+      durationInFrames: 569
+    },
+
+    // 8 — VO: "The second is where it gets strategic. Gemini is built right into Google Workspace. It shows up in Gmail, Docs, Sheets, Slides, Drive, and Meet."
+    {
+      layout: "label-title-body",
+      label: "Mode 2",
+      title: "Built into Workspace",
+      body: [
+        "Gmail, Docs, Sheets, Slides, Drive, Meet"
+      ],
+      bodyTimings: [
+        194
+      ],
+      image: "images/gemini-v2/02-gemini-in-gmail.png",
+      imageSwaps: [
+        {
+          from: 217,
+          src: "images/gemini-v2/03-gemini-in-docs.png"
+        },
+        {
+          from: 238,
+          src: "images/gemini-v2/04-gemini-in-sheets.png"
+        },
+        {
+          from: 262,
+          src: "images/gemini-v2/05-gemini-in-slides.png"
+        },
+        {
+          from: 287,
+          src: "images/gemini-v2/06-gemini-in-drive.png"
+        },
+        {
+          from: 313,
+          src: "images/gemini-v2/07-gemini-in-meet.jpg"
+        }
+      ],
+      durationInFrames: 349
+    },
+
+    // 9 — VO: "Google calls this contextual layer Workspace Intelligence. It lets Gemini draw on relevant information across your Workspace apps, while respecting your existing access permissions and organizational controls."
+    {
+      layout: "label-title-body",
+      label: "The Context Layer",
+      title: "Workspace Intelligence",
+      body: [
+        "Draws on context: Relevant information across your Workspace apps",
+        "Respects access: Existing permissions and organizational controls"
+      ],
+      bodyTimings: [
+        148,
+        260
+      ],
       bodyRight: true,
       bodyCards: true,
-      bodyCardIcons: ['shield-check', 'adjustments-horizontal'],
-      durationInFrames: 195,
+      bodyCardIcons: [
+        "sparkles",
+        "check"
+      ],
+      durationInFrames: 402
     },
 
-    // 23 — Enterprise privacy (3:53 → 4:00)
-    // VO: "For Google Workspace customers, submissions aren't used to train models
-    //      and remain within Workspace Enterprise Security and admin controls."
+    // 10 — VO: "Beyond the basics, Gemini offers several capabilities built for business workflows."
     {
-      layout: 'label-title-body',
-      label: 'Enterprise',
-      title: 'Workspace Protection',
+      layout: "big-statement",
+      text: "Key Features",
+      animation: "fade",
+      durationInFrames: 171
+    },
+
+    // 11 — VO: "Deep Research runs multi-source research and turns it into detailed reports, drawing on the web, your connected Workspace data, and the documents you provide."
+    {
+      layout: "label-title-body",
+      label: "Research",
+      title: "Deep Research",
       body: [
-        'Submissions not used for training, not reviewed by humans',
-        'Covered by Workspace enterprise security and admin controls',
+        "Multi-source research, detailed reports",
+        "Web, Workspace data, and your documents"
       ],
-      bodyTimings: [53, 115],
+      bodyTimings: [
+        41,
+        151
+      ],
+      image: "images/gemini-v2/08-deep-research-workspace.png",
+      durationInFrames: 297
+    },
+
+    // 12 — VO: "Gemini Live lets you hold real-time voice conversations, with camera and screen sharing on supported devices."
+    {
+      layout: "label-title-body",
+      label: "Voice",
+      title: "Gemini Live",
+      body: [
+        "Real-time voice conversations",
+        "Camera and screen sharing"
+      ],
+      bodyTimings: [
+        51,
+        116
+      ],
+      image: "images/gemini-v2/09-gemini-live-camera.png",
+      imageSwaps: [
+        {
+          from: 116,
+          src: "images/gemini-v2/28-gemini-live-camera-demo.png"
+        }
+      ],
+      durationInFrames: 225
+    },
+
+    // 13 — VO: "And Gemini Notebook helps you organize, explore, and synthesize information from a set of sources."
+    {
+      layout: "label-title-body",
+      label: "Sources",
+      title: "Gemini Notebook",
+      body: [
+        "Organize, explore, and synthesize",
+        "Grounded in a set of sources"
+      ],
+      bodyTimings: [
+        47,
+        145
+      ],
+      image: "gemini-notebook-research/images/08-curated-notebook-and-studio.png",
+      durationInFrames: 195
+    },
+
+    // 14 — VO: "For creating, Canvas gives you a dedicated space to draft, edit, and refine documents, code, and interactive prototypes."
+    {
+      layout: "label-title-body",
+      label: "Create",
+      title: "Canvas",
+      body: [
+        "Draft, edit, and refine",
+        "Documents, code, and prototypes"
+      ],
+      bodyTimings: [
+        97,
+        154
+      ],
+      image: "images/gemini-v2/12-canvas-code-and-preview.png",
+      durationInFrames: 258
+    },
+
+    // 15 — VO: "And you can generate and edit images, diagrams, infographics, even video, just by describing what you want."
+    {
+      layout: "label-title-body",
+      label: "Create",
+      title: "Images and Video",
+      body: [
+        "Images, diagrams, and infographics",
+        "Even video, from a description"
+      ],
+      bodyTimings: [
+        57,
+        143
+      ],
+      image: "images/gemini-v2/13-nano-banana-2.png",
+      imageSwaps: [
+        {
+          from: 104,
+          src: "images/gemini-v2/14-nano-banana-infographic.png"
+        },
+        {
+          from: 143,
+          src: "images/gemini-v2/16-omni-video-example.webp"
+        }
+      ],
+      durationInFrames: 219
+    },
+
+    // 16 — VO: "Then there's automation."
+    {
+      layout: "big-statement",
+      text: "Automation",
+      animation: "fade",
+      durationInFrames: 72
+    },
+
+    // 17 — VO: "Skills are reusable instructions that teach Gemini a specific workflow, so you stop rewriting the same prompt."
+    {
+      layout: "label-title-body",
+      label: "Automation",
+      title: "Skills",
+      body: [
+        "Reusable instructions for a workflow",
+        "Stop rewriting the same prompt"
+      ],
+      bodyTimings: [
+        29,
+        152
+      ],
+      image: "gemini-skills/images/02-skills-page.png",
+      imageSwaps: [
+        {
+          from: 110,
+          src: "gemini-skills/images/04-leadership-skill-form.png"
+        }
+      ],
+      durationInFrames: 225
+    },
+
+    // 18 — VO: "Scheduled Actions handle recurring tasks, like a daily email summary or a regular research briefing."
+    {
+      layout: "label-title-body",
+      label: "Automation",
+      title: "Scheduled Actions",
+      body: [
+        "Recurring tasks, on a schedule",
+        "Daily email summaries, research briefings"
+      ],
+      bodyTimings: [
+        35,
+        81
+      ],
+      image: "images/gemini-v2/18-scheduled-actions-list.jpg",
+      imageSwaps: [
+        {
+          from: 81,
+          src: "images/gemini-v2/19-scheduled-action-editor.jpg"
+        }
+      ],
+      durationInFrames: 183
+    },
+
+    // 19 — VO: "And Workspace Studio lets teams build multi-step workflows across Google Workspace, without writing code."
+    {
+      layout: "label-title-body",
+      label: "Automation",
+      title: "Workspace Studio",
+      body: [
+        "Multi-step workflows across Workspace",
+        "No code required"
+      ],
+      bodyTimings: [
+        76,
+        166
+      ],
+      image: "images/gemini-v2/17-workspace-studio-workflow.png",
+      durationInFrames: 220
+    },
+
+    // 20 — VO: "Which features you see depends on your account type, subscription, region, and admin settings."
+    {
+      layout: "label-title-body",
+      label: "Availability",
+      title: "Depends on Your Setup",
+      body: [
+        "Account type",
+        "Subscription",
+        "Region",
+        "Admin settings"
+      ],
+      bodyTimings: [
+        58,
+        83,
+        119,
+        138
+      ],
+      image: "images/gemini-v2/24-workspace-plans-licensing.png",
+      durationInFrames: 191
+    },
+
+    // 21 — VO: "Gemini also offers different models ... Hydrogen ... Neon ... Carbon ... Which ones you get depends on your account and Workspace license."
+    {
+      layout: "label-title-body",
+      label: "The Models",
+      title: "Different Models, Different Work",
+      titleNote: "Options vary by account and license",
+      titleNoteDelay: 481,
+      body: [
+        "Hydrogen: Speed and everyday tasks",
+        "Neon: Complex reasoning and analysis",
+        "Carbon: The most demanding problems"
+      ],
+      bodyTimings: [
+        111,
+        224,
+        341
+      ],
       bodyRight: true,
       bodyCards: true,
-      bodyCardIcons: ['lock-closed', 'building-office-2'],
-      durationInFrames: 200,
+      bodyCardCompact: true,
+      bodyCardIcons: [
+        "bolt",
+        "lightbulb",
+        "star"
+      ],
+      durationInFrames: 597
     },
 
-    // 24 — Closing (4:00 → 4:09)
-    // VO: "Gemini's real leverage is context proximity. It helps your team move
-    //      faster inside the work, but you still own the judgment."
+    // 22 — VO: "Now, privacy."
     {
-      layout: 'centered-quote',
-      text: "Gemini's real leverage is context proximity — your team moves faster, but you own the judgment.",
-      durationInFrames: 270,
+      layout: "big-statement",
+      text: "Privacy",
+      animation: "fade",
+      durationInFrames: 72
+    },
+
+    // 23 — VO: "On a personal Google account, you can manage your Gemini activity and history, and review how Google uses your interactions to improve its AI."
+    {
+      layout: "label-title-body",
+      label: "Personal Accounts",
+      title: "Your Data Controls",
+      body: [
+        "Manage Gemini activity and history",
+        "Review how your interactions improve Google AI"
+      ],
+      bodyTimings: [
+        68,
+        154
+      ],
+      image: "images/gemini-v2/23-personal-privacy-notice.jpg",
+      durationInFrames: 270
+    },
+
+    // 24 — VO: "Qualifying Workspace editions come with enterprise data protections. Google doesn't use customer data to train ... And Gemini respects your existing Workspace permissions, security policies, and admin controls."
+    {
+      layout: "label-title-body",
+      label: "Workspace Customers",
+      title: "Enterprise Protection",
+      body: [
+        "Enterprise protections: On qualifying Workspace editions",
+        "No training without permission: Customer data is not used to train models",
+        "Your controls apply: Permissions, security policies, admin controls"
+      ],
+      bodyTimings: [
+        76,
+        142,
+        358
+      ],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardCompact: true,
+      bodyCardIcons: [
+        "check",
+        "x",
+        "sliders"
+      ],
+      durationInFrames: 537
+    },
+
+    // 25 — VO: "The practical rule: when you're working with sensitive business information, use your organization's approved account, and follow its AI and data-handling policies."
+    {
+      layout: "centered-quote",
+      text: "With sensitive information, use your organization's approved account and follow its AI policies.",
+      highlight: "approved account",
+      highlightFrame: 164,
+      durationInFrames: 309
+    },
+
+    // 26 — VO: "Gemini is available on both personal Google accounts and Workspace accounts. Individuals can start free ... For organizations, each Workspace plan ..."
+    {
+      layout: "label-title-body",
+      label: "Access",
+      title: "Personal and Workspace",
+      body: [
+        "Individuals: Start free, paid plans unlock more",
+        "Organizations: Gemini integration varies by Workspace plan"
+      ],
+      bodyTimings: [
+        152,
+        352
+      ],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardIcons: [
+        "user",
+        "trending"
+      ],
+      durationInFrames: 600
+    },
+
+    // 27 — VO: "To compare your options, check Google's AI subscriptions page, or the Google Workspace pricing page."
+    {
+      layout: "label-title-body",
+      label: "Compare Plans",
+      title: "Find Your Option",
+      body: [
+        "gemini.google/subscriptions",
+        "workspace.google.com/pricing"
+      ],
+      bodyTimings: [
+        52,
+        131
+      ],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardIcons: [
+        "sparkles",
+        "compare"
+      ],
+      durationInFrames: 210
+    },
+
+    // 28 — VO: "If your team already lives in Google Workspace, Gemini's edge isn't the smartest model. It's the context it already has."
+    {
+      layout: "centered-quote",
+      text: "Gemini's edge isn't the smartest model. It's the context it already has.",
+      highlight: "context it already has",
+      highlightFrame: 182,
+      durationInFrames: 282
     },
   ],
 };
