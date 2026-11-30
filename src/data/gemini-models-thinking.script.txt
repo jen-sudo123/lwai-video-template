@@ -1,0 +1,23 @@
+<speak>
+<break time="500ms"/>Most people pick one AI model and use it for everything. That works for a lot of everyday tasks. But summarizing one proposal and deciding which of three to fund are very different jobs.
+
+<break time="500ms"/>In the Gemini app, you can make two choices, when your account supports them. Which model does the work. And how much reasoning it applies. Let's look at each.
+
+<break time="500ms"/>Start with Gemini 4 Hydrogen when the task is clear and you want a quick result. Summarize a proposal, pull action items from meeting notes, or turn rough bullets into an email. You already know what you need. Gemini just gets you there faster.
+
+<break time="500ms"/>Try Gemini 4 Neon when the task calls for deeper analysis. Say you're comparing three vendor proposals before a leadership meeting. You want Gemini to evaluate them against the same criteria, explain the trade-offs, and flag where missing information could change the recommendation.
+
+<break time="500ms"/>Consider Gemini 4 Carbon for especially demanding work, with several steps that depend on one another. For example, stress-testing a rollout plan, by tracing how a delay in one workstream would affect staffing, cost, and deadlines across the rest of the project.
+
+<break time="500ms"/>Now, the second choice. A model is the AI system doing the work. A thinking level controls how much reasoning that model applies to your request.
+
+<break time="500ms"/>Say you're using Neon, with Medium thinking, to compare those vendor proposals. The pricing and implementation terms turn out to be more complicated than you expected. You can keep Neon, and move to High thinking. Same model, working through the problem more thoroughly. Switch from Neon to Carbon, and you've changed the model itself.
+
+<break time="500ms"/>Use Low for straightforward requests. Medium when you want a balance of speed and depth. And High when the task has several connected steps or trade-offs. Just know that higher thinking levels can use more of your allowance.
+
+<break time="500ms"/>To change these settings in the Gemini web app, look for the model selector at the bottom of the prompt box. Choose an available model, then select a thinking level if that option appears. If you see Auto, you can let Gemini handle the choice for everyday requests. What appears in the menu depends on your account, and for work or school accounts, your Workspace license.
+
+<break time="500ms"/>If an answer feels shallow, don't switch models right away. First, check what you gave Gemini. The proposals themselves. What matters to your team. A request to flag missing information. A clearer prompt may be enough. If the task still needs deeper reasoning, raise the thinking level. And if the work is especially demanding, then consider switching models.
+
+<break time="500ms"/>Finally, before you act on a recommendation, check the evidence and assumptions behind it. Gemini can help you do the analysis. <break time="300ms"/>You still own the decision.
+</speak>
