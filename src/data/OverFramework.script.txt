@@ -1,5 +1,5 @@
 <speak>
-<break time="500ms"/>Enough theory. Now it's time to get practical. So how do we actually start thinking in atoms, and turn what would otherwise be a very vague transformation project into actual workflow redesign?
+<break time="500ms"/>Now it's time to get practical. So how do we actually start thinking in atoms, and turn what would otherwise be a very vague transformation project into actual workflow redesign?
 
 <break time="500ms"/>The framework we use when we work with executives is called the OVER framework. It stands for outputs, verbs, evaluate, and routes.
 
