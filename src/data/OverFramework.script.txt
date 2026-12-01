@@ -1,0 +1,21 @@
+<speak>
+<break time="500ms"/>Enough theory. Now it's time to get practical. So how do we actually start thinking in atoms, and turn what would otherwise be a very vague transformation project into actual workflow redesign?
+
+<break time="500ms"/>The framework we use when we work with executives is called the OVER framework. It stands for outputs, verbs, evaluate, and routes.
+
+<break time="500ms"/>First, outputs. Instead of saying "I lead the commercial team," "I'm the CEO," or "I'm the chief of staff," write down the tangible deliverables you produce in a given month. These could be decision memos, hiring packets, meeting agendas, whatever it is. The reason is that outputs are far easier to redesign with AI than a broad job description.
+
+<break time="500ms"/>The second step is verbs. Break each output into five to twelve verbs, because the truth is that most executive work reduces to collecting, extracting, transforming, structuring, deciding, communicating, and finally following up. AI is typically strongest at extracting, transforming, structuring and communicating. Humans primarily stay in the decision-making process, and work hybrid with AI on collecting and following up.
+
+<break time="500ms"/>Next is the E, for evaluate, where we set the human-AI split. For each process, label each verb as AI-first, human-first, or hybrid. The rule of thumb is that if you can review it quickly and reverse mistakes cheaply, it can be AI-first. But if it relies on tacit knowledge, politics, internal context, or real accountability, it's always human-first. In practice, most steps are hybrid. The AI drafts something, and then you steer it.
+
+<break time="500ms"/>Finally, it's about routing, which means matching each step to the right AI form factor. Once you know what the atom is, the routing typically becomes quite obvious. If you're not familiar with these tools, we'll cover them in the next lessons.
+
+<break time="500ms"/>For thinking, drafting, rewriting and outlining, typical chat-based AI, your core AI platform, is best. Embedded copilots in Gmail, Docs, PowerPoint and Sheets are fastest when the work already lives there. Retrieval tools like Gemini notebooks are very helpful for quickly getting inputs. Automation is great for repeatable routing. And custom assistants are best when the workflow repeats and you want a consistent operator that has already been pre-loaded with rules, templates and a fixed tone.
+
+<break time="500ms"/>So how does that come to life? Take something like a weekly leadership update, which we all have to do, and which is a very classic GED-RT task. The workflow atoms are typically to collect updates, extract highlights, structure a narrative, draft the message, and edit it for tone.
+
+<break time="500ms"/>We want to deploy AI in extracting, structuring and drafting. We as humans come in on choosing what to include, what to omit, what to escalate, and even who to assign to certain tasks. So we use chat-based AI for synthesis, embedded copilots for final formatting, and optionally a custom assistant that always helps with the standard process.
+
+<break time="500ms"/>The point is that you never implement AI broadly. You always assign AI to a very narrow job, with clear inputs, a defined output, and an explicit review gate.
+</speak>
