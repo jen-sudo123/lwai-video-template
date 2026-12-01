@@ -878,7 +878,7 @@ const OverFrameworkBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
 export const OverFramework: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => (
   <AbsoluteFill style={{ backgroundColor: '#fff' }}>
     <Sequence durationInFrames={OVER_FRAMEWORK_TITLE_FRAMES}>
-      <TitleCardGreen label="WORKFLOW REDESIGN" title="The OVER Framework" />
+      <TitleCardGreen label="WORKFLOW REDESIGN" title="Atomic Assistants and O.V.E.R Framework" />
     </Sequence>
     <Sequence from={OVER_FRAMEWORK_TITLE_FRAMES}>
       <OverFrameworkBody audioSrc={audioSrc} />
