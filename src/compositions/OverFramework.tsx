@@ -243,7 +243,7 @@ const OverFrameworkBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       <Scene t={t} index={1}>
         <div className="kit-label" style={enter(t, 13.3, { y: 14 })}>The framework we use with executives</div>
         <div className="kit-h2" style={enter(t, 13.4, { dur: 0.8, y: 30 })}>
-          The <span className="kit-mark" style={markStyle(t, 16.8)}>OVER</span> framework.
+          The <span className="kit-mark" style={markStyle(t, 16.8)}>O.V.E.R</span> framework.
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 40, marginTop: 70 }}>
           {(
