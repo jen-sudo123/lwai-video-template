@@ -118,6 +118,7 @@ const SHOTS: Record<string, string> = {
   '23': '23-organization-sharing-options',
   '24': '24-published-app-live',
   '05': '05-official-app-skill-requirements',
+  '07': '07-app-build-request',
 };
 const shot = (n: string): string =>
   (globalThis as { COWORK_SHOTS?: Record<string, string> }).COWORK_SHOTS?.[n] ??
@@ -264,68 +265,46 @@ const SpliceA: React.FC<{ tl: number; op: number }> = ({ tl, op }) => {
 
 // Clip B (9.85s): "One thing to watch. Cowork may publish the first build automatically.
 // So I explicitly ask it to keep the app in preview until I've tested it."
+// Real evidence: screenshot 10 (first build already "Publishing…") then 18 (the "do not publish until tested" prompt).
 const SpliceB: React.FC<{ tl: number; op: number }> = ({ tl, op }) => {
   if (op <= 0) return null;
-  const auto = tl >= 2.56 && tl < 7.92; // the risky path: build goes straight to colleagues
-  const held = tl >= 7.92;
   return (
     <AbsoluteFill style={{ backgroundColor: '#fff', opacity: op, zIndex: 40 }}>
-      <div className="kit-pad">
-        <div className="kit-label" style={enter(tl, -0.2, { y: 14 })}>One thing to watch</div>
-        <div className="kit-h2" style={enter(tl, 0.0, { dur: 0.8, y: 30 })}>
-          Cowork may <span className="kit-mark" style={markStyle(tl, 2.56)}>publish the first build automatically.</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 30, marginTop: 64 }}>
-          <div className="kit-card kit-ui" style={{ width: 420, padding: '24px 26px', borderColor: held ? LIME : LINE, boxShadow: held ? `0 0 0 6px ${LIME_SOFT}` : '0 12px 30px rgba(0,0,0,.06)', ...enter(tl, 1.68, { y: 30 }) }}>
-            <div style={{ fontSize: 24, fontWeight: 700 }}>AI Fluency Self-Assessment</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 18 }}>
-              {held ? (
-                <span className="kit-tag" style={{ fontSize: 15, background: LIME, color: '#fff' }}>Preview</span>
-              ) : auto ? (
-                <span className="kit-tag" style={{ fontSize: 15, background: '#FCE3D6', color: RED }}>Publishing…</span>
-              ) : (
-                <span className="kit-tag" style={{ fontSize: 15, background: '#F1F2EE' }}>First build</span>
-              )}
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 21, color: MUTED, marginTop: 18 }}>
-              {held ? <Lock size={22} color={GREEN} /> : <Person size={22} />} {held ? 'Only you, until tested' : 'Visible to people with access'}
-            </div>
-          </div>
-          {/* the path to colleagues */}
-          <div style={{ position: 'relative', width: 340, height: 60, ...enter(tl, 2.3, { y: 0 }) }}>
-            <div
-              style={{
-                position: 'absolute',
-                left: 0,
-                right: 0,
-                top: 28,
-                height: 5,
-                borderRadius: 3,
-                background: auto ? `repeating-linear-gradient(90deg, ${RED} 0 18px, transparent 18px 28px)` : `repeating-linear-gradient(90deg, ${LINE} 0 12px, transparent 12px 22px)`,
-                backgroundPosition: `${auto ? tl * 120 : 0}px 0`,
-              }}
-            />
-            {held && (
-              <div style={{ position: 'absolute', left: '50%', top: 0, marginLeft: -32, width: 64, height: 64, borderRadius: 32, background: '#fff', border: `3px solid ${GREEN}`, display: 'grid', placeItems: 'center', ...enter(tl, 8.68, { y: 0, scale: 0.5, easing: BACK }) }}>
-                <Lock size={30} />
-              </div>
-            )}
-          </div>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, ...enter(tl, 2.0, { y: 20 }) }}>
-            <div style={{ display: 'flex', gap: 4, opacity: auto ? 1 : 0.45 }}>
-              <Person size={54} color={auto ? RED : MUTED} />
-              <Person size={54} color={auto ? RED : MUTED} />
-              <Person size={54} color={auto ? RED : MUTED} />
-            </div>
-            <div className="kit-ui" style={{ fontSize: 21, color: MUTED }}>Your colleagues</div>
-          </div>
-        </div>
-        <div className="kit-card kit-ui" style={{ marginTop: 50, width: 900, padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 16, fontSize: 26, ...enter(tl, 5.3, { y: 20 }) }}>
-          <div style={{ width: 34, height: 34, borderRadius: 9, background: '#F1F2EE', display: 'grid', placeItems: 'center', color: MUTED, fontSize: 24 }}>+</div>
-          <span>{typed(tl, 5.6, "Keep the app in preview until I've tested it.", 2.6)}</span>
-          {tl >= 9.64 && <span style={{ marginLeft: 'auto', ...enter(tl, 9.64, { y: 0, scale: 0.6, easing: BACK }) }}><Check size={30} color={GREEN} /></span>}
-        </div>
+      <AppWindow
+        imgH={IMG_H}
+        t={tl}
+        start={-0.4}
+        title={URL}
+        src={shot('10')}
+        cam={[
+          { at: 1.6, x: 1560, y: 160, s: 2.3, dur: 0.9 },
+          { at: 3.8, x: 520, y: 680, s: 2.0, dur: 0.9 },
+        ]}
+        rings={[
+          { at: 2.56, until: 3.8, x: 1713, y: 12, w: 126, h: 30, spot: true },
+          { at: 4.3, x: 283, y: 745, w: 330, h: 42, spot: true },
+        ]}
+      />
+      <div style={{ position: 'absolute', inset: 0, opacity: prog(tl, 5.3, 0.4) }}>
+        <AppWindow
+          imgH={IMG_H}
+          t={tl}
+          start={-5}
+          title={URL}
+          src={shot('18')}
+          cam={[{ at: -5, x: 980, y: 280, s: 2.0, dur: 0.01 }]}
+          rings={[{ at: 7.12, x: 723, y: 306, w: 510, h: 56, spot: true }]}
+        />
       </div>
+      <Cap
+        t={tl}
+        tag="WATCH OUT"
+        items={[
+          { at: 0.3, text: 'One thing to watch' },
+          { at: 2.56, text: 'The first build started publishing on its own' },
+          { at: 5.6, text: 'Ask Cowork to keep it in preview until tested' },
+        ]}
+      />
     </AbsoluteFill>
   );
 };
@@ -459,44 +438,36 @@ const CopilotCoworkAppBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
         </div>
       </Scene>
 
-      {/* 3 — Step 1: brainstorm a PRD */}
-      <Scene t={t} index={3}>
-        <div style={{ display: 'flex', gap: 80, alignItems: 'center' }}>
-          <div style={{ width: 760, flex: 'none' }}>
-            <div className="kit-label" style={enter(t, 37.8, { y: 14 })}>Step 1 · Clarify the idea</div>
-            <div className="kit-h2" style={enter(t, 38.0, { dur: 0.8, y: 30 })}>
-              Brainstorm a <span className="kit-mark" style={markStyle(t, 43.68)}>PRD</span> with Copilot
-            </div>
-            <p className="kit-body kit-muted" style={{ marginTop: 26, ...enter(t, 41.72, { y: 14 }) }}>Product Requirements Document: a clear brief.</p>
-            <div className="kit-ui" style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 44 }}>
-              <div style={{ alignSelf: 'flex-end', maxWidth: 520, padding: '14px 20px', borderRadius: 18, background: '#F1F2EE', fontSize: 24, ...enter(t, 39.12, { x: 30, y: 0 }) }}>
-                Here's my app idea…
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 24, color: MUTED, ...enter(t, 40.24, { x: -30, y: 0 }) }}>
-                <div style={{ width: 30, height: 30, borderRadius: 8, background: GREEN }} /> Who is it for? How should scoring work?
-              </div>
-            </div>
-          </div>
-          <div className="kit-card kit-ui" style={{ flex: 1, padding: '30px 36px', boxShadow: '0 18px 50px rgba(20,40,10,.10)', ...enter(t, 44.0, { y: 40 }) }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 12, fontSize: 20, color: MUTED, borderBottom: `2px solid ${LINE}`, paddingBottom: 16 }}>
-              <span className="kit-tag" style={{ fontSize: 14 }}>MD</span> AI_Fluency_Self_Assessment_PRD.md
-            </div>
-            {[
-              { at: 46.8, h: 'What to build', body: 'A 12-question AI fluency self-assessment' },
-              { at: 47.52, h: "Who it's for", body: 'Working professionals' },
-              { at: 48.64, h: 'How it should work', body: 'Answer, score, level, next steps' },
-            ].map((s) => (
-              <div key={s.h} style={{ marginTop: 26, ...enter(t, s.at, { x: -20, y: 0, dur: 0.5 }) }}>
-                <div style={{ fontSize: 28, fontWeight: 700 }}>{s.h}</div>
-                <div style={{ fontSize: 24, color: '#444', marginTop: 8, minHeight: 32 }}>{typed(t, s.at + 0.2, s.body, 0.8)}</div>
-                <div style={{ display: 'flex', gap: 10, marginTop: 10 }}>
-                  <Bar w={180} h={10} />
-                  <Bar w={110} h={10} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+      {/* 3 — Step 1: brainstorm a PRD (the real PRD) */}
+      <Scene t={t} index={3} pad={false}>
+        <AppWindow
+          imgH={IMG_H}
+          t={t}
+          start={37.6}
+          title={URL}
+          src={shot('06')}
+          cam={[
+            { at: 39.0, x: 520, y: 560, s: 1.8, dur: 1.1 },
+            { at: 45.0, x: 1290, y: 560, s: 1.2, dur: 1.2 },
+          ]}
+          rings={[
+            { at: 43.68, until: 45.0, x: 280, y: 670, w: 284, h: 76, spot: true },
+            { at: 46.8, until: 47.5, x: 696, y: 305, w: 1180, h: 112 },
+            { at: 47.52, until: 48.6, x: 696, y: 597, w: 1180, h: 92 },
+            { at: 48.64, x: 696, y: 750, w: 778, h: 207, spot: true },
+          ]}
+        />
+        <Cap
+          t={t}
+          step={1}
+          items={[
+            { at: 38.1, text: 'Brainstorm the app with Copilot' },
+            { at: 41.72, text: 'Copilot drafts a Product Requirements Document' },
+            { at: 46.8, text: 'What to build' },
+            { at: 47.52, text: "Who it's for" },
+            { at: 48.64, text: 'How it should work' },
+          ]}
+        />
       </Scene>
 
       {/* 4 — Share the Matrix */}
@@ -539,39 +510,32 @@ const CopilotCoworkAppBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
         />
       </Scene>
 
-      {/* 6 — What this version does */}
-      <Scene t={t} index={6}>
-        <div className="kit-label" style={enter(t, 60.2, { y: 14 })}>This version</div>
-        <div style={{ display: 'flex', gap: 40, marginTop: 20 }}>
-          <div className="kit-card" style={{ flex: 1, padding: '44px 44px', ...enter(t, 61.0, { y: 40, easing: BACK }) }}>
-            <div className="kit-ui" style={{ fontSize: 170, fontWeight: 700, lineHeight: 1, color: GREEN, fontVariantNumeric: 'tabular-nums' }}>
-              {Math.round(12 * prog(t, 61.2, 0.9, Easing.out(Easing.quad)))}
-            </div>
-            <div className="kit-h3" style={{ marginTop: 24 }}>behavior-based questions</div>
-            <div className="kit-ui" style={{ fontSize: 24, color: MUTED, marginTop: 12, ...enter(t, 62.4, { y: 10 }) }}>About how you actually work with AI</div>
-          </div>
-          <div className="kit-card" style={{ flex: 1, padding: '44px 44px', ...enter(t, 63.9, { y: 40, easing: BACK }) }}>
-            <div style={{ height: 170, display: 'flex', alignItems: 'center' }}>
-              <Envelope t={t} at={66.48} />
-            </div>
-            <div className="kit-h3" style={{ marginTop: 24 }}>Results immediately</div>
-            <div className="kit-ui" style={{ fontSize: 24, color: MUTED, marginTop: 12, ...enter(t, 65.96, { y: 10 }) }}>No email asked for</div>
-          </div>
-          <div className="kit-card" style={{ flex: 1, padding: '44px 44px', ...enter(t, 67.7, { y: 40, easing: BACK }) }}>
-            <div style={{ height: 170, display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 14 }}>
-              {[0, 1, 2].map((i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, ...enter(t, 68.3 + i * 0.3, { x: -20, y: 0, dur: 0.4 }) }}>
-                  <div className="kit-ui" style={{ width: 36, height: 36, borderRadius: 18, background: GREEN, color: '#fff', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: 20 }}>{i + 1}</div>
-                  <Bar w={[240, 200, 260][i]} h={14} />
-                </div>
-              ))}
-            </div>
-            <div className="kit-h3" style={{ marginTop: 24 }}>
-              <span className="kit-mark" style={markStyle(t, 68.08)}>Personalized</span> next steps
-            </div>
-            <div className="kit-ui" style={{ fontSize: 24, color: MUTED, marginTop: 12, ...enter(t, 69.0, { y: 10 }) }}>Based on your weakest areas</div>
-          </div>
-        </div>
+      {/* 6 — What this version does (the real welcome screen) */}
+      <Scene t={t} index={6} pad={false}>
+        <AppWindow
+          imgH={IMG_H}
+          t={t}
+          start={60.0}
+          title={URL}
+          src={shot('10')}
+          cam={[{ at: 60.3, x: 1250, y: 380, s: 1.55, dur: 1.0 }]}
+          rings={[
+            { at: 61.2, until: 65.8, x: 808, y: 247, w: 448, h: 70, spot: true },
+            { at: 65.96, until: 67.9, x: 808, y: 366, w: 128, h: 20, spot: true },
+            { at: 68.08, x: 1296, y: 318, w: 490, h: 180, spot: true },
+          ]}
+        />
+        <Cap
+          t={t}
+          tag="THE APP"
+          items={[
+            { at: 60.4, text: 'What this version does' },
+            { at: 61.2, text: '12 behavior-based questions' },
+            { at: 64.32, text: 'Results immediately' },
+            { at: 65.96, text: 'No email requested' },
+            { at: 68.08, text: 'Personalized next steps for your level' },
+          ]}
+        />
       </Scene>
 
       {/* 7 — Scoring note + PRD */}
@@ -665,60 +629,58 @@ const CopilotCoworkAppBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
         <Cap t={t} step={2} items={[{ at: 89.84, text: 'The built-in App skill' }, { at: 91.92, text: 'Reviewed PRD → interactive app' }]} />
       </Scene>
 
-      {/* 11 — The build request */}
-      <Scene t={t} index={11}>
-        <div className="kit-label" style={enter(t, 107.0, { y: 14 })}>Step 2 · The build request</div>
-        <div className="kit-h2" style={enter(t, 107.2, { dur: 0.8, y: 30 })}>
-          With the <span className="kit-mark" style={markStyle(t, 107.9)}>PRD as the brief</span>
+      {/* 11 — The build request (real prompt), then Cowork flagging gaps (real reply) */}
+      <Scene t={t} index={11} pad={false}>
+        <AppWindow
+          imgH={IMG_H}
+          t={t}
+          start={106.8}
+          title={URL}
+          src={shot('07')}
+          cam={[{ at: 107.0, x: 1150, y: 280, s: 2.0, dur: 1.0 }]}
+          rings={[
+            { at: 107.12, until: 109.3, x: 720, y: 186, w: 520, h: 26 },
+            { at: 109.44, until: 117.1, x: 720, y: 266, w: 455, h: 26 },
+            { at: 115.44, until: 117.1, x: 720, y: 293, w: 118, h: 24 },
+          ]}
+        />
+        <div style={{ position: 'absolute', inset: 0, opacity: prog(t, 117.4, 0.4) }}>
+          <AppWindow
+            imgH={IMG_H}
+            t={t}
+            start={100}
+            title={URL}
+            src={shot('13')}
+            cam={[{ at: 100, x: 470, y: 380, s: 1.9, dur: 0.01 }]}
+            rings={[
+              { at: 118.24, until: 119.6, x: 280, y: 300, w: 368, h: 95, spot: true },
+              { at: 119.7, x: 280, y: 413, w: 368, h: 125, spot: true },
+            ]}
+          />
         </div>
-        <div style={{ display: 'flex', gap: 26, marginTop: 50 }}>
-          <Tile t={t} at={109.44} label="Welcome screen">
-            <Bar w="45%" h={10} />
-            <Bar w="85%" h={18} c={INK} />
-            <Bar w="70%" h={10} />
-            <div style={{ marginTop: 'auto', width: 80, height: 30, borderRadius: 8, background: GREEN }} />
-          </Tile>
-          <Tile t={t} at={110.64} label="Multiple-choice questions">
-            <Bar w="80%" h={14} c={INK} />
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} style={{ height: 24, borderRadius: 6, border: `2px solid ${i === 2 && t > 111.6 ? GREEN : LINE}`, background: i === 2 && t > 111.6 ? LIME_SOFT : '#fff' }} />
-            ))}
-          </Tile>
-          <Tile t={t} at={112.56} label="Progress indicators">
-            <div className="kit-ui" style={{ fontSize: 18, color: MUTED }}>Question {Math.max(1, Math.round(12 * prog(t, 112.8, 3.5, Easing.linear)))} of 12</div>
-            <div style={{ height: 12, borderRadius: 6, background: '#EEF0EA' }}>
-              <div style={{ height: 12, borderRadius: 6, background: GREEN, width: `${Math.max(1, Math.round(12 * prog(t, 112.8, 3.5, Easing.linear))) * (100 / 12)}%` }} />
+        <div style={{ position: 'absolute', left: 1330, top: 300, zIndex: 4, display: 'flex', flexDirection: 'column', gap: 16 }}>
+          {[
+            ['Welcome screen', 109.44],
+            ['Multiple-choice questions', 110.64],
+            ['Progress indicators', 112.56],
+            ['Answer review', 114.24],
+            ['Immediate results', 115.44],
+          ].map(([w, at]) => (
+            <div key={w as string} className="kit-pill" style={{ fontSize: 26, padding: '10px 22px', boxShadow: '0 10px 26px rgba(0,0,0,.12)', opacity: enter(t, at as number, { x: 30, y: 0 }).opacity as number * (1 - prog(t, 117.2, 0.3)), transform: enter(t, at as number, { x: 30, y: 0 }).transform }}>
+              <Check size={26} color={GREEN} /> {w as string}
             </div>
-            <Bar w="80%" h={14} c={INK} />
-            <Bar w="60%" h={10} />
-          </Tile>
-          <Tile t={t} at={114.24} label="Answer review">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span className="kit-ui" style={{ fontSize: 14, fontWeight: 700 }}>Q{i + 1}</span>
-                <Bar w="60%" h={10} />
-                <span className="kit-ui" style={{ marginLeft: 'auto', fontSize: 13, padding: '2px 8px', border: `1.5px solid ${LINE}`, borderRadius: 6 }}>Edit</span>
-              </div>
-            ))}
-          </Tile>
-          <Tile t={t} at={115.44} label="Immediate results">
-            <div className="kit-ui" style={{ fontSize: 20, fontWeight: 700 }}>Level 2 · Collaborating</div>
-            <div style={{ flex: 1, display: 'flex', alignItems: 'flex-end' }}>
-              <Ladder t={t} at={115.6} w={262} h={110} you={2} youAt={116.4} labels={false} />
-            </div>
-          </Tile>
+          ))}
         </div>
-        <div className="kit-card kit-ui" style={{ marginTop: 44, alignSelf: 'flex-start', padding: '18px 28px', display: 'flex', alignItems: 'center', gap: 22, fontSize: 30, borderColor: '#E9D58A', background: '#FFF9E6', ...enter(t, 118.24, { y: 20, easing: BACK }) }}>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-            <path d="M5 21V4M5 4h12l-2.5 4L17 12H5" stroke="#B7791F" strokeWidth="2.4" strokeLinejoin="round" strokeLinecap="round" />
-          </svg>
-          <b>Flag missing rules</b>
-          <span style={{ color: MUTED }}>rather than</span>
-          <span style={{ position: 'relative', color: MUTED }}>
-            invent them
-            <span style={{ position: 'absolute', left: 0, top: '55%', height: 4, background: RED, width: `${prog(t, 120.4, 0.5, IN_OUT) * 100}%` }} />
-          </span>
-        </div>
+        <Cap
+          t={t}
+          step={2}
+          items={[
+            { at: 107.12, text: 'The PRD is the brief' },
+            { at: 109.44, text: 'Ask for the screens you need' },
+            { at: 118.24, text: 'Cowork flags rules the PRD leaves open' },
+            { at: 120.4, text: "…instead of inventing them" },
+          ]}
+        />
       </Scene>
 
       {/* 12 — Step 3: the app loads */}
@@ -739,32 +701,40 @@ const CopilotCoworkAppBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
         <Cap t={t} step={3} items={[{ at: 122.3, text: 'The app loads in preview' }, { at: 124.72, text: 'Test different answer patterns' }]} />
       </Scene>
 
-      {/* 13 — Three answer patterns */}
-      <Scene t={t} index={13}>
-        <div className="kit-label" style={enter(t, 127.0, { y: 14 })}>Step 3 · Three test patterns</div>
-        <div style={{ display: 'flex', gap: 34, marginTop: 20 }}>
-          {[
-            { at: 126.96, who: 'Rarely uses AI', n: '14', y: 158, res: 128.4, tag: 'Level 1 · Chatting', score: '8 of 36', warn: false },
-            { at: 129.36, who: 'Collaborates with it effectively', n: '15', y: 158, res: 130.92, tag: 'Level 2 · Collaborating', score: '24 of 36', warn: false },
-            { at: 132.04, who: 'Uses AI a lot, but skips verification', n: '17', y: 46, res: 134.8, tag: 'Capped at Chatting', score: '18 of 36', warn: true },
-          ].map((p) => (
-            <div key={p.n} className="kit-card kit-ui" style={{ flex: 1, padding: '30px 30px 28px', borderColor: p.warn && t >= p.res ? RED : LINE, ...enter(t, p.at, { y: 40, easing: BACK }) }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                <div style={{ width: 64, height: 64, borderRadius: 32, background: '#F1F2EE', display: 'grid', placeItems: 'center', flex: 'none' }}>
-                  <Person size={40} color={INK} />
-                </div>
-                <div style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.2 }}>{p.who}</div>
-              </div>
-              <div style={{ marginTop: 26, ...enter(t, p.res - 0.3, { y: 16 }) }}>
-                <Crop n={p.n} x={1280} y={p.y} w={505} h={190} width={480} />
-              </div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 20, ...enter(t, p.res, { y: 0, scale: 0.7, easing: BACK }) }}>
-                <span className="kit-tag" style={{ fontSize: 17, background: p.warn ? '#FCE3D6' : LIME_SOFT, color: p.warn ? RED : INK }}>{p.tag}</span>
-                <span style={{ fontSize: 20, color: MUTED }}>Score {p.score}</span>
-              </div>
-            </div>
-          ))}
-        </div>
+      {/* 13 — Three answer patterns (real result screens) */}
+      <Scene t={t} index={13} pad={false}>
+        {[
+          { n: '14', at: 126.8, res: 128.4, cam: { x: 1300, y: 300 }, head: { x: 808, y: 200, w: 370, h: 44 } },
+          { n: '15', at: 129.36, res: 130.92, cam: { x: 1300, y: 300 }, head: { x: 808, y: 200, w: 420, h: 44 } },
+          { n: '17', at: 132.04, res: 134.8, cam: { x: 1300, y: 230 }, head: { x: 801, y: 86, w: 280, h: 44 } },
+        ].map((p, i) => (
+          <div key={p.n} style={{ position: 'absolute', inset: 0, opacity: i === 0 ? 1 : prog(t, p.at, 0.35) }}>
+            <AppWindow
+              imgH={IMG_H}
+              t={t}
+              start={i === 0 ? 126.8 : 100}
+              title={URL}
+              src={shot(p.n)}
+              cam={[{ at: i === 0 ? 127.0 : 100, x: p.cam.x, y: p.cam.y, s: 1.4, dur: i === 0 ? 1.0 : 0.01 }]}
+              rings={[
+                { at: p.res, x: p.head.x, y: p.head.y, w: p.head.w, h: p.head.h },
+                ...(p.n === '17' ? [{ at: 135.4, x: 802, y: 255, w: 976, h: 102 }] : []),
+              ]}
+            />
+          </div>
+        ))}
+        <Cap
+          t={t}
+          step={3}
+          items={[
+            { at: 126.96, text: 'Rarely uses AI' },
+            { at: 128.4, text: 'Rarely uses AI → Level 1 · Chatting' },
+            { at: 129.36, text: 'Collaborates effectively' },
+            { at: 130.92, text: 'Collaborates effectively → Level 2 · Collaborating' },
+            { at: 132.04, text: 'Uses AI a lot, skips verification' },
+            { at: 134.8, text: 'Uses AI a lot, skips verification → capped at Chatting' },
+          ]}
+        />
       </Scene>
 
       {/* 14 — Level capped */}
