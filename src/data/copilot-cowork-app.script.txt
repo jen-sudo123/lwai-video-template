@@ -1,0 +1,37 @@
+<speak>
+<break time="500ms"/>Copilot Cowork is a dedicated workspace inside Microsoft three sixty five Copilot, designed to carry out complex, multi-step tasks. One of the things it can do is build interactive apps, using its built-in App skill.
+
+<break time="500ms"/>In this demo, I'll use Cowork to turn our AI Fluency Matrix into a short, interactive self-assessment for working professionals.
+
+<break time="500ms"/>I'll do it in three steps. First, clarify the idea and create a PRD. Second, build the app with Copilot Cowork. And third, test, refine, and publish.
+
+<break time="500ms"/>Step one. I brainstorm the app with Copilot to create a Product Requirements Document, or PRD. It's a clear brief: what to build, who it's for, and how it should work.
+
+<break time="500ms"/>I share my app idea and the AI Fluency Matrix. Then I work through Copilot's questions about the assessment, the scoring, and the results.
+
+<break time="500ms"/>This version uses twelve behavior-based questions. It gives results immediately, without asking for an email, and it offers personalized next steps.
+
+<break time="500ms"/>One note on scoring. It's inspired by the Matrix, but it's not official or validated. The PRD defines the scoring, how the level is calculated, and sample results for testing.
+
+<break time="500ms"/>Step two. I stay in Microsoft three sixty five Copilot and switch on Cowork. Now I'll use the App skill to turn the reviewed PRD into an interactive app.
+
+<break time="500ms"/>One thing to watch. The app saves as I work, but nobody else sees it until I publish. So I explicitly ask Cowork to keep it in preview, so I can test it first.
+
+<break time="500ms"/>With the PRD as the brief, I ask for a welcome screen, a multiple-choice question flow, progress indicators, an answer review, and immediate results. I also ask it to flag any missing rules, rather than invent them.
+
+<break time="500ms"/>Step three. Once the app loads, I test different answer patterns. Someone who rarely uses AI. Someone who collaborates with it effectively. And someone who uses AI a lot, but skips verification.
+
+<break time="500ms"/>Frequent use alone shouldn't earn an advanced level. The assessment needs to reflect judgment, safety, and how AI is actually used in real work.
+
+<break time="500ms"/>I also check the experience. Can I go back, change an answer, and review my choices? And when I edit an answer, do the scores update correctly?
+
+<break time="500ms"/>For one refinement, I ask Cowork to add a short explanation under each dimension score, and to leave the questions, scoring, and recommendations unchanged. Then I test it again in preview.
+
+<break time="500ms"/>When I'm happy with it, I select Publish. People only get the latest version after I publish, so I publish again after every change.
+
+<break time="500ms"/>If I want, I can create a link and share the app with others in my organization. They'll still need to sign in with Microsoft, and have any permissions the app's data sources require.
+
+<break time="500ms"/>The app can also use organizational data, subject to your organization's permissions and security policies.
+
+<break time="500ms"/>So treat this first version as a pilot. Vibe coding helps you make an idea tangible, fast. Turning it into a dependable product takes clear requirements, testing, and refinement.
+</speak>
