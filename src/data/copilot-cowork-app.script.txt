@@ -1,5 +1,7 @@
 Copilot Cowork is a dedicated workspace inside Microsoft three sixty five Copilot, designed to carry out complex, multi-step tasks. One of the things it can do is build interactive apps, using its built-in App skill.
 
+[pause] Before you start, check your access. Whether you can use Cowork depends on your organization. You need a Microsoft three sixty five Copilot license, access to Cowork, and usage-based billing turned on.
+
 [pause] In this demo, I'll use Cowork to turn our AI Fluency Matrix into a short, interactive self-assessment for working professionals.
 
 [pause] I'll do it in three steps. First, clarify the idea and create a PRD. Second, build the app with Copilot Cowork. And third, test, refine, and publish.
@@ -14,7 +16,7 @@ Copilot Cowork is a dedicated workspace inside Microsoft three sixty five Copilo
 
 [pause] Step two. I stay in Microsoft three sixty five Copilot and switch on Cowork. Now I'll use the App skill to turn the reviewed PRD into an interactive app.
 
-[pause] One thing to watch. The app saves as I work, but nobody else sees it until I publish. So I explicitly ask Cowork to keep it in preview, so I can test it first.
+[pause] One thing to watch. Cowork may publish the first build automatically. So I explicitly ask it to keep the app in preview until I've tested it.
 
 [pause] With the PRD as the brief, I ask for a welcome screen, a multiple-choice question flow, progress indicators, an answer review, and immediate results. I also ask it to flag any missing rules, rather than invent them.
 

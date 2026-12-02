@@ -46,7 +46,7 @@ loadSans();
 //  7  Scoring note + PRD        (06)         70.60   "One note on scoring."
 //  8  Step 2: switch on Cowork  (01)         83.30   "Step two. I stay in Microsoft 365 Copilot…"
 //  9  App skill                 (08)         89.30   "Now I'll use the App skill…"
-//  10 Saved is not shared                    95.00   "One thing to watch."
+//  10 (replaced by spliced clip B, see SpliceB below)
 //  11 The build request                      106.80  "With the PRD as the brief…"
 //  12 Step 3: app loads         (10)         122.00  "Step three. Once the app loads…"
 //  13 Three answer patterns     (14/15/17)   126.80  "Someone who rarely uses AI…"
@@ -64,7 +64,28 @@ loadSans();
 //  25 Organizational data                    191.60  "The app can also use organizational data…"
 //  26 Closing                                199.20  "So treat this first version as a pilot."
 
-export const COPILOT_COWORK_APP_DURATION_S = 213.4;
+// ── Spliced VO ──────────────────────────────────────────────────────────────
+// The audio is the original take with two lines spliced in (public/audio/splice/):
+//   clip A "Before you start, check your access…"  inserted at 15.25s (new prerequisites scene)
+//   clip B "One thing to watch. Cowork may publish the first build automatically…"  at 109.25s,
+//     replacing the original scene-10 line (old 94.6–106.3).
+// All scene cues below stay on the ORIGINAL VO clock (`t`); toOld() maps the new audio time onto it,
+// and the two spliced scenes run on their own clip clocks (seconds from the clip start).
+const A_IN = 14.9; // audio time where the original was cut for clip A
+const A_START = 15.25; // clip A first word
+const A_OUT = 29.15; // original resumes (old 14.9)
+const B_IN = 108.85; // original cut (old 94.6)
+const B_START = 109.25; // clip B first word
+const B_OUT = 119.5; // original resumes (old 106.3)
+const toOld = (tv: number) => {
+  if (tv < A_IN) return tv;
+  if (tv < A_OUT) return A_IN;
+  if (tv < B_IN) return tv - (A_OUT - A_IN);
+  if (tv < B_OUT) return 94.6;
+  return tv - (B_OUT - 106.3);
+};
+
+export const COPILOT_COWORK_APP_DURATION_S = 213.4 + (B_OUT - 106.3);
 export const COPILOT_COWORK_APP_TITLE_FRAMES = 90;
 
 const STARTS = [
@@ -96,6 +117,7 @@ const SHOTS: Record<string, string> = {
   '22': '22-refined-app-published',
   '23': '23-organization-sharing-options',
   '24': '24-published-app-live',
+  '05': '05-official-app-skill-requirements',
 };
 const shot = (n: string): string =>
   (globalThis as { COWORK_SHOTS?: Record<string, string> }).COWORK_SHOTS?.[n] ??
@@ -104,14 +126,14 @@ const shot = (n: string): string =>
 // ── Small pieces ────────────────────────────────────────────────────────────
 
 // Caption under a default-size AppWindow: "STEP n" tag + the latest text whose cue has passed.
-const Cap: React.FC<{ t: number; step: number; items: { at: number; text: string }[]; top?: number }> = ({ t, step, items, top = 898 }) => {
+const Cap: React.FC<{ t: number; step?: number; tag?: string; items: { at: number; text: string }[]; top?: number }> = ({ t, step, tag, items, top = 898 }) => {
   const cur = [...items].reverse().find((i) => t >= i.at);
   if (!cur) return null;
   const idx = items.indexOf(cur);
   return (
     <div key={idx} style={{ position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', zIndex: 5, ...enter(t, cur.at, { dur: 0.45, y: 12 }) }}>
       <div className="kit-ui" style={{ display: 'flex', alignItems: 'center', gap: 16, padding: '12px 26px 12px 14px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
-        <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>STEP {step}</span>
+        <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>{tag ?? `STEP ${step}`}</span>
         {cur.text}
       </div>
     </div>
@@ -195,11 +217,125 @@ const Crop: React.FC<{ n: string; x: number; y: number; w: number; h: number; wi
   );
 };
 
+// ── Spliced scenes (clip clocks) ───────────────────────────────────────────
+
+// Clip A (13.55s): "Before you start, check your access. Whether you can use Cowork depends on your
+// organization. You need a Microsoft 365 Copilot license, access to Cowork, and usage-based billing turned on."
+const SpliceA: React.FC<{ tl: number; op: number }> = ({ tl, op }) => {
+  if (op <= 0) return null;
+  const reqs = [
+    { at: 6.72, h: 'Microsoft 365 Copilot license', y: 637 },
+    { at: 9.76, h: 'Access to Cowork', y: 665 },
+    { at: 11.44, h: 'Usage-based billing turned on', y: 694 },
+  ];
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#fff', opacity: op, zIndex: 40 }}>
+      <div style={{ position: 'absolute', left: 80, top: 0, bottom: 150, width: 700, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+        <div className="kit-label" style={enter(tl, -0.2, { y: 14 })}>Before you start</div>
+        <div className="kit-h2" style={enter(tl, 0.0, { dur: 0.8, y: 30 })}>
+          Check your <span className="kit-mark" style={markStyle(tl, 1.68)}>access.</span>
+        </div>
+        <p className="kit-body" style={{ marginTop: 26, fontSize: 32, ...enter(tl, 2.88, { y: 14 }) }}>
+          Cowork availability depends on <span className="kit-mark" style={markStyle(tl, 4.96)}>your organization's settings.</span>
+        </p>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginTop: 44 }}>
+          {reqs.map((r) => (
+            <div key={r.h} className="kit-ui" style={{ display: 'flex', alignItems: 'center', gap: 18, fontSize: 32, fontWeight: 600, ...enter(tl, r.at, { x: -24, y: 0 }) }}>
+              <Check size={36} color={GREEN} /> {r.h}
+            </div>
+          ))}
+        </div>
+      </div>
+      <AppWindow
+        imgH={IMG_H}
+        t={tl}
+        start={-0.4}
+        title="learn.microsoft.com"
+        src={shot('05')}
+        left={840}
+        top={230}
+        width={1000}
+        cam={[{ at: 0.4, x: 800, y: 640, s: 2.1, dur: 1.2 }]}
+        rings={reqs.map((r, i) => ({ at: r.at, until: i < 2 ? reqs[i + 1].at : undefined, x: 630, y: r.y, w: 305, h: 26, spot: true }))}
+      />
+    </AbsoluteFill>
+  );
+};
+
+// Clip B (9.85s): "One thing to watch. Cowork may publish the first build automatically.
+// So I explicitly ask it to keep the app in preview until I've tested it."
+const SpliceB: React.FC<{ tl: number; op: number }> = ({ tl, op }) => {
+  if (op <= 0) return null;
+  const auto = tl >= 2.56 && tl < 7.92; // the risky path: build goes straight to colleagues
+  const held = tl >= 7.92;
+  return (
+    <AbsoluteFill style={{ backgroundColor: '#fff', opacity: op, zIndex: 40 }}>
+      <div className="kit-pad">
+        <div className="kit-label" style={enter(tl, -0.2, { y: 14 })}>One thing to watch</div>
+        <div className="kit-h2" style={enter(tl, 0.0, { dur: 0.8, y: 30 })}>
+          Cowork may <span className="kit-mark" style={markStyle(tl, 2.56)}>publish the first build automatically.</span>
+        </div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 30, marginTop: 64 }}>
+          <div className="kit-card kit-ui" style={{ width: 420, padding: '24px 26px', borderColor: held ? LIME : LINE, boxShadow: held ? `0 0 0 6px ${LIME_SOFT}` : '0 12px 30px rgba(0,0,0,.06)', ...enter(tl, 1.68, { y: 30 }) }}>
+            <div style={{ fontSize: 24, fontWeight: 700 }}>AI Fluency Self-Assessment</div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 18 }}>
+              {held ? (
+                <span className="kit-tag" style={{ fontSize: 15, background: LIME, color: '#fff' }}>Preview</span>
+              ) : auto ? (
+                <span className="kit-tag" style={{ fontSize: 15, background: '#FCE3D6', color: RED }}>Publishing…</span>
+              ) : (
+                <span className="kit-tag" style={{ fontSize: 15, background: '#F1F2EE' }}>First build</span>
+              )}
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 21, color: MUTED, marginTop: 18 }}>
+              {held ? <Lock size={22} color={GREEN} /> : <Person size={22} />} {held ? 'Only you, until tested' : 'Visible to people with access'}
+            </div>
+          </div>
+          {/* the path to colleagues */}
+          <div style={{ position: 'relative', width: 340, height: 60, ...enter(tl, 2.3, { y: 0 }) }}>
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                right: 0,
+                top: 28,
+                height: 5,
+                borderRadius: 3,
+                background: auto ? `repeating-linear-gradient(90deg, ${RED} 0 18px, transparent 18px 28px)` : `repeating-linear-gradient(90deg, ${LINE} 0 12px, transparent 12px 22px)`,
+                backgroundPosition: `${auto ? tl * 120 : 0}px 0`,
+              }}
+            />
+            {held && (
+              <div style={{ position: 'absolute', left: '50%', top: 0, marginLeft: -32, width: 64, height: 64, borderRadius: 32, background: '#fff', border: `3px solid ${GREEN}`, display: 'grid', placeItems: 'center', ...enter(tl, 8.68, { y: 0, scale: 0.5, easing: BACK }) }}>
+                <Lock size={30} />
+              </div>
+            )}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, ...enter(tl, 2.0, { y: 20 }) }}>
+            <div style={{ display: 'flex', gap: 4, opacity: auto ? 1 : 0.45 }}>
+              <Person size={54} color={auto ? RED : MUTED} />
+              <Person size={54} color={auto ? RED : MUTED} />
+              <Person size={54} color={auto ? RED : MUTED} />
+            </div>
+            <div className="kit-ui" style={{ fontSize: 21, color: MUTED }}>Your colleagues</div>
+          </div>
+        </div>
+        <div className="kit-card kit-ui" style={{ marginTop: 50, width: 900, padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 16, fontSize: 26, ...enter(tl, 5.3, { y: 20 }) }}>
+          <div style={{ width: 34, height: 34, borderRadius: 9, background: '#F1F2EE', display: 'grid', placeItems: 'center', color: MUTED, fontSize: 24 }}>+</div>
+          <span>{typed(tl, 5.6, "Keep the app in preview until I've tested it.", 2.6)}</span>
+          {tl >= 9.64 && <span style={{ marginLeft: 'auto', ...enter(tl, 9.64, { y: 0, scale: 0.6, easing: BACK }) }}><Check size={30} color={GREEN} /></span>}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 // ── Body ────────────────────────────────────────────────────────────────────
 const CopilotCoworkAppBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = frame / fps;
+  const tv = frame / fps; // time in the (spliced) audio
+  const t = toOld(tv); // original VO clock used by every scene cue
 
   return (
     <AbsoluteFill style={{ backgroundColor: '#fff' }}>
@@ -527,49 +663,6 @@ const CopilotCoworkAppBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
           ]}
         />
         <Cap t={t} step={2} items={[{ at: 89.84, text: 'The built-in App skill' }, { at: 91.92, text: 'Reviewed PRD → interactive app' }]} />
-      </Scene>
-
-      {/* 10 — Saved is not shared */}
-      <Scene t={t} index={10}>
-        <div className="kit-label" style={enter(t, 95.2, { y: 14 })}>One thing to watch</div>
-        <div className="kit-h2" style={enter(t, 95.4, { dur: 0.8, y: 30 })}>
-          Saved is not <span className="kit-mark" style={markStyle(t, 98.59)}>shared.</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 30, marginTop: 60 }}>
-          {/* app card */}
-          <div className="kit-card kit-ui" style={{ width: 400, padding: '24px 26px', borderColor: t >= 103.84 ? LIME : LINE, boxShadow: t >= 103.84 ? `0 0 0 6px ${LIME_SOFT}` : '0 12px 30px rgba(0,0,0,.06)', ...enter(t, 96.48, { y: 30 }) }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div style={{ fontSize: 24, fontWeight: 700 }}>AI Fluency Self-Assessment</div>
-            </div>
-            <div style={{ display: 'flex', gap: 10, marginTop: 18 }}>
-              <span className="kit-tag" style={{ fontSize: 15, background: t >= 103.84 ? LIME : LIME_SOFT, color: t >= 103.84 ? '#fff' : INK }}>Preview</span>
-              <span className="kit-tag" style={{ fontSize: 15, background: '#F1F2EE', ...enter(t, 97.04, { y: 0, scale: 0.6, easing: BACK }) }}>
-                <span style={{ marginRight: 6 }}>✓</span> Saved
-              </span>
-            </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 21, color: MUTED, marginTop: 18 }}>
-              <Lock size={22} color={MUTED} /> Only you
-            </div>
-          </div>
-          <Arrow t={t} at={99.68} w={110} dashed />
-          <div className="kit-ui" style={{ padding: '18px 30px', borderRadius: 14, background: GREEN, color: '#fff', fontSize: 28, fontWeight: 700, transform: `scale(${1 + 0.08 * Math.sin(Math.min(1, prog(t, 100.08, 0.5)) * Math.PI)})`, ...enter(t, 99.9, { y: 0, scale: 0.6, easing: BACK }) }}>
-            Publish
-          </div>
-          <Arrow t={t} at={100.4} w={110} dashed />
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 10, ...enter(t, 98.59, { y: 20 }) }}>
-            <div style={{ display: 'flex', gap: 4, opacity: 0.45 }}>
-              <Person size={54} />
-              <Person size={54} />
-              <Person size={54} />
-            </div>
-            <div className="kit-ui" style={{ fontSize: 21, color: MUTED }}>Your colleagues</div>
-          </div>
-        </div>
-        <div className="kit-card kit-ui" style={{ marginTop: 50, width: 880, padding: '18px 24px', display: 'flex', alignItems: 'center', gap: 16, fontSize: 26, ...enter(t, 101.3, { y: 20 }) }}>
-          <div style={{ width: 34, height: 34, borderRadius: 9, background: '#F1F2EE', display: 'grid', placeItems: 'center', color: MUTED, fontSize: 24 }}>+</div>
-          <span>{typed(t, 101.6, 'Keep it in preview so I can test it first.', 2.2)}</span>
-          {t >= 105.0 && <span style={{ marginLeft: 'auto', ...enter(t, 105.0, { y: 0, scale: 0.6, easing: BACK }) }}><Check size={30} color={GREEN} /></span>}
-        </div>
       </Scene>
 
       {/* 11 — The build request */}
@@ -1034,6 +1127,8 @@ const CopilotCoworkAppBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
         </div>
       </Scene>
 
+      <SpliceA tl={tv - A_START} op={prog(tv, A_IN, 0.5, IN_OUT) * (1 - prog(tv, A_OUT + 0.7, 0.4, IN_OUT))} />
+      <SpliceB tl={tv - B_START} op={prog(tv, B_IN, 0.5, IN_OUT) * (1 - prog(tv, B_OUT + 0.8, 0.4, IN_OUT))} />
       <div style={{ position: 'absolute', inset: 0, zIndex: 60, pointerEvents: 'none' }}>
         <LogoFooter />
       </div>
