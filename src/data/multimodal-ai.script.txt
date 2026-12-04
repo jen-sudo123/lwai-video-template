@@ -1,32 +1,29 @@
-<speak>
-<break time="500ms"/>Most leaders still use AI kind of like a polite vending machine. You type in a prompt, you get an output, you clean it up, and repeat. And the friction is obvious, right? You spend way more time explaining the situation than solving it.
+[pause] Most leaders still use AI kind of like a polite vending machine. You type in a prompt, you get an output, you clean it up, and repeat. And the friction is obvious, right? You spend way more time explaining the situation than solving it.
 
-<break time="500ms"/>In our AI Fluency Matrix, Level 1, Chatting, means using AI for isolated tasks. At Level 2, Collaborating, we bring AI into our thinking, give it richer context, and refine our work together.
+[pause] In our AI Fluency Matrix, Level 1, Chatting, means using AI for isolated tasks. At Level 2, Collaborating, we bring AI into our thinking, give it richer context, and refine our work together.
 
-<break time="500ms"/>One way to make that collaboration more effective is knowing when to switch interaction modes.
+[pause] One way to make that collaboration more effective is knowing when to switch interaction modes.
 
-<break time="500ms"/>Today's leading AI platforms let us interact through text, images, documents, voice, and, where supported, live video and screen sharing. This is multimodal AI. And each mode gives you a different way to share context.
+[pause] Today's leading AI platforms let us interact through text, images, documents, voice, and, where supported, live video and screen sharing. This is multimodal AI. And each mode gives you a different way to share context.
 
-<break time="500ms"/>Let's start with images and documents. Instead of writing paragraphs to explain the context, just drop in the thing itself. A slide, a screenshot, or a PDF.
+[pause] Let's start with images and documents. Instead of writing paragraphs to explain the context, just drop in the thing itself. A slide, a screenshot, or a PDF.
 
-<break time="500ms"/>For example, upload a screenshot of a dashboard and ask AI to spot emerging trends, flag potential concerns, or suggest questions for your next leadership meeting.
+[pause] For example, upload a screenshot of a dashboard and ask AI to spot emerging trends, flag potential concerns, or suggest questions for your next leadership meeting.
 
-<break time="500ms"/>Then there's voice mode, one of the most underrated upgrades in AI. It feels like a nice-to-have, maybe even a little uncanny, until the moment it clicks. And then you'll wonder why you ever tried to think by typing.
+[pause] Then there's voice mode, one of the most underrated upgrades in AI. It feels like a nice-to-have, maybe even a little uncanny, until the moment it clicks. And then you'll wonder why you ever tried to think by typing.
 
-<break time="500ms"/>When your thoughts are still forming, typing makes you edit yourself too early. With voice, you just start talking, correct yourself along the way, and shift priorities as you speak.
+[pause] When your thoughts are still forming, typing makes you edit yourself too early. With voice, you just start talking, correct yourself along the way, and shift priorities as you speak.
 
-<break time="500ms"/>You can explore a difficult decision, talk through an emerging idea, or rehearse an important conversation, while AI asks follow-up questions and challenges your assumptions.
+[pause] You can explore a difficult decision, talk through an emerging idea, or rehearse an important conversation, while AI asks follow-up questions and challenges your assumptions.
 
-<break time="500ms"/>And then there's live video and screen sharing, where available. You bring AI directly into your work and get feedback in real time.
+[pause] And then there's live video and screen sharing, where available. You bring AI directly into your work and get feedback in real time.
 
-<break time="500ms"/>For example: watch me walk through this deck, and tell me where the story breaks.
+[pause] For example: watch me walk through this deck, and tell me where the story breaks.
 
-<break time="500ms"/>Now, some watch-outs. Multimodal AI can still be confidently wrong. It can infer details it can't clearly see, or miss something that's off-screen. And the more natural the interaction feels, the easier it is to overtrust it.
+[pause] Now, some watch-outs. Multimodal AI can still be confidently wrong. It can infer details it can't clearly see, or miss something that's off-screen. And the more natural the interaction feels, the easier it is to overtrust it.
 
-<break time="500ms"/>So set clear guardrails upfront. Ask it to flag its assumptions, not to invent details, and to ask when something is missing. Be mindful of sensitive information on your screen. And remember, you remain accountable for the result.
+[pause] So set clear guardrails upfront. Ask it to flag its assumptions, not to invent details, and to ask when something is missing. Be mindful of sensitive information on your screen. And remember, you remain accountable for the result.
 
-<break time="500ms"/>As you get more comfortable, switching modes becomes natural. You might use voice to explore an idea, share a document to develop it, and use screen sharing to get feedback on your work in progress.
+[pause] As you get more comfortable, switching modes becomes natural. You might use voice to explore an idea, share a document to develop it, and use screen sharing to get feedback on your work in progress.
 
-<break time="500ms"/>This is how multimodal AI supports Level 2 fluency: Collaborating.
-
-</speak>
+[pause] This is how multimodal AI supports Level 2 fluency: Collaborating.
