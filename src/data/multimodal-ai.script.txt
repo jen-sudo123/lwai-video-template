@@ -29,5 +29,4 @@
 
 <break time="500ms"/>This is how multimodal AI supports Level 2 fluency: Collaborating.
 
-<break time="500ms"/>In the next lessons, we'll explore these modes across the major AI platforms, so you can start using them in your everyday work.
 </speak>
