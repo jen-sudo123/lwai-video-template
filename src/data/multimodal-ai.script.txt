@@ -1,4 +1,4 @@
-[pause] Most leaders still use AI kind of like a polite vending machine. You type in a prompt, you get an output, you clean it up, and repeat. And the friction is obvious, right? You spend way more time explaining the situation than solving it.
+Most leaders still use AI kind of like a polite vending machine. You type in a prompt, you get an output, you clean it up, and repeat. And the friction is obvious, right? You spend way more time explaining the situation than solving it.
 
 [pause] In our AI Fluency Matrix, Level 1, Chatting, means using AI for isolated tasks. At Level 2, Collaborating, we bring AI into our thinking, give it richer context, and refine our work together.
 
