@@ -15,6 +15,11 @@ Generate voiceover audio for LWAI videos using ElevenLabs TTS, following the hou
 
 Use this unless the user names a different voice.
 
+## Default model and takes (house standard)
+
+- **Model: `eleven_v4`** for every voiceover unless the user names another model.
+- **1 take only**: `generations_count: 1` on the ElevenLabs connector (`creative_generate_speech`). Never generate extra variations unless asked.
+
 ## Voice roster (fallback / alternates)
 
 | Voice | ID | Style |
@@ -42,53 +47,38 @@ curl -s "https://api.elevenlabs.io/v1/voices/<voice_id>" -H "xi-api-key: $ELEVEN
 
 Split the raw script into paragraphs — one paragraph per video scene. Drop VO for pure title/section-header cards (visual only, no audio). Present a storyboard table (scene # / title / VO line) for approval before generating audio. Suggest edits for spoken readability: cut quoted-command examples that read awkwardly aloud, remove written-doc-style rhetorical questions, simplify fill-in-the-blank templates.
 
-### 2. Write the script file as plain text + `<break>` tags only
+### 2. Write the script file (v4 format)
 
-**Do not use heavy SSML** (`<prosody>`, `<emphasis>`, pitch/rate tags) — testing showed this makes ElevenLabs sound *more* monotone, not less. Plain text lets the model's own prosody engine drive natural expression.
-
-Use `<break>` tags only for:
-- Silence between scenes — wrap the whole script in `<speak>...</speak>` and put `<break time="500ms"/>` (or `"50ms"` for a tighter gap) at the start of each paragraph.
-- Extra pause at punctuation ElevenLabs tends to rush past — insert `<break time="150ms"/>`–`"400ms"` after commas/periods if pacing still feels too fast.
+Plain text, one paragraph per scene. **No `<break>`, no `<speak>`, no SSML** — v4 ignores or reads them. Use v4 audio tags instead:
+- Scene gaps: `[pause]` at the start of each paragraph after the first (`[short pause]` for tighter, `[long pause]` for section changes).
+- Delivery: optional and sparing, only where tone shifts (`[warmly]`, `[curious]`, `[softly]`). A tag holds until the next one.
+- Emphasis: capitalize a key word sparingly. Ellipses give a thoughtful beat.
 
 Example:
-```xml
-<speak>
-<break time="500ms"/>Your first scene's line goes here.
+```
+Your first scene's line goes here.
 
-<break time="500ms"/>Your second scene's line goes here.
-</speak>
+[pause] Your second scene's line goes here.
 ```
 
 ### 3. Generate audio
 
+Preferred: ElevenLabs connector `creative_generate_speech` with `model_id: "eleven_v4"`, `voice_id: "mY3gNkLi7iAw6IzipDpw"`, `generations_count: 1`.
+Poll `creative_get_flow_run_status`, then download the `media[0].url` to `public/audio/<id>.mp3`.
+
+REST fallback:
 ```bash
 curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/mY3gNkLi7iAw6IzipDpw?output_format=mp3_44100_128" \
-  -H "xi-api-key: $ELEVENLABS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "text": "<script text with <break> tags>",
-    "model_id": "eleven_multilingual_v2",
-    "voice_settings": {
-      "stability": 0.10,
-      "similarity_boost": 0.85,
-      "style": 0.55,
-      "use_speaker_boost": true,
-      "speed": 0.95
-    }
-  }' \
+  -H "xi-api-key: $ELEVENLABS_API_KEY" -H "Content-Type: application/json" \
+  -d '{"text": "<script with [pause] tags>", "model_id": "eleven_v4"}' \
   --output voiceover.mp3
 ```
 
-Or with the `with-timestamps` endpoint to also get word-level alignment:
-```bash
-curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/mY3gNkLi7iAw6IzipDpw/with-timestamps?output_format=mp3_44100_128" \
-  -H "xi-api-key: $ELEVENLABS_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"text": "...", "model_id": "eleven_multilingual_v2", "voice_settings": {...}}' \
-  | python3 -c "import sys,json,base64; d=json.load(sys.stdin); open('voiceover.mp3','wb').write(base64.b64decode(d['audio_base64']))"
-```
+v4 has no `speed`, `stability` or `use_speaker_boost` controls: shape pace and tone with tags (`[slowly]`, `[pause]`, `[warmly]`).
 
-### Voice settings for expressive, non-monotone delivery
+### Legacy: `eleven_multilingual_v2` (only if the user asks for it)
+
+Uses `<break time="500ms"/>` tags inside `<speak>...</speak>` (no other SSML) and these settings:
 
 | Setting | Value | Why |
 |---|---|---|
@@ -96,8 +86,6 @@ curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/mY3gNkLi7iAw6IzipDpw/w
 | `style` | `0.55` | Higher = more expressive/dramatic. |
 | `similarity_boost` | `0.85` | Stay close to the target voice's timbre. |
 | `speed` | `0.95` | Slightly unhurried, matches a natural presenter pace. |
-
-Model: `eleven_multilingual_v2` for TTS (works well even for English-only).
 
 ### 4. Optional: clone a more expressive delivery onto Daan via Voice Changer
 
