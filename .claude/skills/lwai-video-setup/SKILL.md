@@ -34,7 +34,7 @@ with the Lead with AI logo means rendering works.
 
 In under 10 lines tell them:
 - Their part: bring a script and any screen recordings, approve three times (storyboard, preview, "render it").
-- Claude's part: storyboard, voiceover, building scenes, syncing to the VO, previews.
+- Claude's part: storyboard, voiceover, building scenes, syncing to the VO, previews (always a Claude artifact link with picture and VO in sync).
 - Two styles: **slide video** (branded scenes, quick) or **demo video** (screen recordings with zoom/clicks, slower).
 - Media goes in `public/<video-name>/` (`video/`, `images/`, `audio/`). Getting files there is up to them.
 - Nothing renders until they say so. Work is saved by committing and pushing before the session ends.

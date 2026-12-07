@@ -43,10 +43,11 @@ A missing-asset render error almost always means the pull was skipped.
    (`clipSrc: 'video/<name>/<name>.mp4'`, `avatarSrc: '<name>/avatar.mp4'`).
 3. Create `src/data/<name>.ts`, register in `src/Root.tsx`. **Check for composition-ID and filename collisions first**
    (e.g. `AiSkills` vs the old `Skills`).
-4. Verify with CLI stills across scenes (Studio isn't available in cloud sessions):
+4. Check your own work with CLI stills across scenes (Studio isn't available in cloud sessions):
    `npx remotion still src/index.ts <CompId> out/stills/<n>.png --frame=N`
-5. **Never render without the user's explicit go-ahead**, even after they approve a preview. Approving ≠ render.
-6. Render, then `scripts/assets-push.sh --renders` so the user can get the file from Drive.
+5. **Show the user every preview as a Claude artifact** (see "Previews" below), never as stills or files in chat.
+6. **Never render without the user's explicit go-ahead**, even after they approve a preview. Approving ≠ render.
+7. Render, then `scripts/assets-push.sh --renders` so the user can get the file from Drive.
 
 Render command (local Mac: 8 GB RAM, so concurrency 1; close Studio first):
 ```
@@ -76,6 +77,20 @@ Use the `lwai-voiceover` skill. **Generate through the ElevenLabs connector, not
 - Scripts in `src/data/<id>.script.txt`; audio saved to `public/audio/<id>.mp3`.
 - Transcribe for timing with the connector's `creative_transcribe_audio` (word timestamps).
 
+## Previews (always a Claude artifact)
+
+Every preview the user reviews opens as a Claude artifact: a live Remotion `Player` with the VO, scene list and seek bar.
+- Data-file videos: `node preview/build.mjs <data-name>` → `out/previews/<data-name>.html`, then publish it with the artifacts
+  `publish_files` tool (`as: "index.html"`, title `<Video Title> · Video Preview`, icon `video`). Republish to the same slug for
+  later rounds (pass `base_version`) so the user keeps one link per video.
+- The page inlines all media as data URIs and drives the player from a plain `<audio>` element (seeked to `audio.currentTime`
+  each frame), so picture and VO can't drift. Works before the VO exists (plays silently on a timer track).
+- Pages are capped at 16 MiB. Background clips are re-encoded small; if the builder warns about size, shorten/drop clips or split.
+- `audioInserts` aren't played in the preview (main VO only). Pull assets first: missing media is listed as a warning.
+- Custom compositions (`src/compositions/`): copy the entry in `preview/build.mjs`, swap `Video`/data for the composition
+  component and its duration, keep the `<audio>` clock and the `remotion-shim.ts` staticFile alias.
+- Stills (`remotion still`) are for Claude's own checks; show them only if the user asks for a specific frame.
+
 ## Demo style (custom compositions)
 
 For screenshot walkthroughs and concept-heavy videos, build a custom composition with `src/kit` instead of
@@ -86,9 +101,7 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
   STEP caption underneath. Coordinates are the screenshot's pixels — pass its real `imgW`/`imgH`, verify with stills.
 - Concept scenes animate the idea itself (folder tree builds, toggle switches, document fills in) rather than bullet cards.
 - For a data-file video, the same screenshot treatment is the `app-window` scene layout (times from scene start).
-- Preview for the user: a live Remotion `Player` bundle (esbuild) in an Artifact. Inline screenshots as data URIs
-  (artifact pages don't load sibling image files) and drive the player from a plain `<audio>` element
-  (seek the player to `audio.currentTime` each animation frame) so picture and VO can't drift.
+- Preview for the user: a Claude artifact, see "Previews" below.
 
 ## Brand + layout rules
 

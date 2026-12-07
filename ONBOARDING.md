@@ -81,7 +81,8 @@ Claude creates `src/data/<name>.ts` (or a custom composition for demo videos), r
 on-screen reveal up with the word in the VO that names it.
 
 ### Step 5: Preview ✅ *Approval 2*
-Claude shows you **stills** of key frames and, for demo videos, a **live preview page** with picture and VO in sync.
+Claude publishes a **preview as a Claude artifact**: a link that opens a player with picture and voiceover in sync,
+a seek bar and a scene list you can click. Each feedback round updates the same link.
 Check:
 - Text appears when it's said (not early, not late)
 - Nothing touches the edges or overlaps
@@ -110,7 +111,7 @@ Say "render it" when you're ready. The MP4 lands in `out/<name>.mp4`.
 
 - "Storyboard this script as a slide video. Show me the table before doing anything else."
 - "Generate the voiceover with the LWAI voiceover skill."
-- "Show me stills of scenes 2, 5 and 8."
-- "Build a live preview I can play with the audio."
+- "Publish the preview."
+- "Show me a still of scene 5." (for one exact frame)
 - "Audit all the timings against the transcript."
 - "Render it." *(only when you mean it)*
