@@ -136,7 +136,9 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
 
 ## Cloud sessions (Claude Code on the web)
 
-- Setup script: `bash scripts/cloud-setup.sh`. Env vars: `RCLONE_CONFIG_GDRIVE_TOKEN`. ElevenLabs comes from the connector (no key needed).
+- Setup script: `bash scripts/cloud-setup.sh`. Env var: `RCLONE_CONFIG_GDRIVE_TOKEN`, **each person's own** (from `rclone authorize "drive"`
+  on their computer, Drive folder shared with their Google account). Never share or reuse someone else's token: it opens their whole Drive.
+  Keep it in a personal (not organization) environment. ElevenLabs comes from the connector (no key needed).
 - Network must allow: `www.googleapis.com`, `oauth2.googleapis.com`, `downloads.rclone.org`, `api.elevenlabs.io`,
   `storage.googleapis.com` + `remotion.media` (Chrome download), plus npm/GitHub defaults.
 - No Remotion Studio and no Whisper: verify with `remotion still`, transcribe with the ElevenLabs connector's `creative_transcribe_audio` (word timestamps).
