@@ -8,15 +8,37 @@ and timing rules from `CLAUDE.md` and the skills in `.claude/skills/`.
 
 ---
 
+## 0. Quick start: let Claude set you up
+
+1. Get access to the GitHub repo `jen-sudo123/lwai-video-template`.
+2. Open **Claude Code** on that repo (claude.ai/code → new session → pick the repo, or `claude` in a local clone).
+3. Paste this as your first message:
+
+```
+Set me up to make Lead with AI videos. Run /lwai-video-setup: check this machine, fix what you can,
+ask me for anything you need (like my ElevenLabs key) through the secure prompt, not in chat,
+then start my first video with me.
+```
+
+Claude runs a check, installs what's missing, asks for your ElevenLabs key securely, does a test render
+(a green "Setup check" title card) and then asks about your first video. The rest of this guide explains what happens after that.
+
+---
+
 ## 1. Before your first video
+
+What Claude can't do for you:
 
 - [ ] Access to this GitHub repo (`jen-sudo123/lwai-video-template`)
 - [ ] An ElevenLabs API key (for the voiceover), with access to the **Daan** voice
-- [ ] A Claude Code on the web environment for this repo:
+
+What the setup step handles (for reference if you set it up by hand):
+
+- A Claude Code on the web environment for this repo:
   - Setup script: `bash scripts/cloud-setup.sh`
   - Secret: `ELEVENLABS_API_KEY`
   - Network allowlist: `api.elevenlabs.io`, `storage.googleapis.com`, `remotion.media` (plus the npm/GitHub defaults)
-- [ ] Read `CLAUDE.md` once (10 minutes). You don't need to memorise it, but it tells you what "good" looks like.
+- Check anytime with `bash scripts/setup-check.sh`.
 
 ---
 
