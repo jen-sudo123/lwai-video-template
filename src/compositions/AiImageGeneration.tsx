@@ -17,7 +17,6 @@ import {
   Arrow,
   BACK,
   Check,
-  Composer,
   Cross,
   FileIcon,
   GREEN,
@@ -29,7 +28,6 @@ import {
   LINE,
   MUTED,
   RED,
-  Spark,
   Toggle,
   enter,
   makeScene,
@@ -77,6 +75,29 @@ const pop = (t: number, at: number) => enter(t, at - LEAD, { y: 0, scale: 0.85, 
 
 const card: React.CSSProperties = { background: '#fff', border: `2px solid ${LINE}`, borderRadius: 22, boxSizing: 'border-box' };
 const STEPS = ['Sign', 'Set up', 'Train', 'Go live'];
+
+// Brand-neutral icons and prompt box (the kit's Spark and Composer read as Claude; this video is tool-agnostic)
+const Bulb: React.FC<{ size?: number }> = ({ size = 30 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={GREEN} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" style={{ flex: 'none' }}>
+    <path d="M9 18h6M10 21h4" />
+    <path d="M12 3a6 6 0 00-3.6 10.8c.7.5 1.1 1.3 1.1 2.2h5c0-.9.4-1.7 1.1-2.2A6 6 0 0012 3z" fill={LIME_SOFT} />
+  </svg>
+);
+const AssistantDot: React.FC<{ size?: number }> = ({ size = 34 }) => (
+  <div style={{ width: size, height: size, borderRadius: '50%', background: INK, color: '#fff', display: 'grid', placeItems: 'center', fontFamily: 'Public Sans', fontWeight: 700, fontSize: size * 0.38, flex: 'none' }}>AI</div>
+);
+const PromptBox: React.FC<{ text: string; caret?: boolean; w?: number }> = ({ text, caret, w = 470 }) => (
+  <div className="kit-card kit-ui" style={{ width: w, padding: '20px 22px 16px', borderRadius: 20, boxShadow: '0 10px 30px rgba(0,0,0,.06)' }}>
+    <div style={{ fontSize: 26, minHeight: 36, color: text ? INK : '#A8A8A8' }}>
+      {text || 'Describe the visual you need'}
+      {caret && <span style={{ display: 'inline-block', width: 2, height: 28, background: INK, marginLeft: 2, verticalAlign: -4 }} />}
+    </div>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 18 }}>
+      <div style={{ width: 38, height: 38, borderRadius: 10, border: `2px solid ${LINE}`, display: 'grid', placeItems: 'center', fontSize: 28, color: MUTED, lineHeight: 1 }}>+</div>
+      <div style={{ width: 38, height: 38, borderRadius: 10, background: GREEN, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 22 }}>↑</div>
+    </div>
+  </div>
+);
 
 // ── Example visuals ─────────────────────────────────────────────────────────
 
@@ -432,7 +453,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
             return (
               <>
                 <div className="kit-pill" style={{ position: 'absolute', left: 0, top: 40, borderColor: GREEN, background: LIME_SOFT }}>
-                  <Spark size={30} /> Your idea
+                  <Bulb size={30} /> Your idea
                 </div>
                 <div style={{ position: 'absolute', left: 290, top: 68, width: 1100, height: 6, background: `linear-gradient(90deg, ${GREEN} 0%, ${GREEN} ${30 - 10 * far}%, rgba(63,122,31,0) ${60 - 20 * far}%)`, borderRadius: 3 }} />
                 <div className="kit-pill" style={{ position: 'absolute', right: 0, top: 40, filter: `blur(${blur}px)`, opacity: 1 - 0.35 * far, color: MUTED }}>
@@ -455,7 +476,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 40, marginTop: 56 }}>
           <div style={e(t, 33.8)}>
-            <Composer w={560} text={typed(t, 35.3, 'Turn our 4-step onboarding process into a clean diagram', 1.8)} caret={t > 35.2 && t < 37.3} />
+            <PromptBox w={560} text={typed(t, 35.3, 'Turn our 4-step onboarding process into a clean diagram', 1.8)} caret={t > 35.2 && t < 37.3} />
           </div>
           <div style={e(t, 36.9, { y: 0 })}>
             <Arrow t={t} at={36.9} w={110} />
@@ -961,7 +982,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
                 Turn these notes into a diagram
               </div>
               <div className="kit-row" style={{ gap: 12, alignItems: 'flex-start', ...e(t, 177.48, { y: 8 }) }}>
-                <Spark size={30} />
+                <AssistantDot size={34} />
                 <div style={{ ...card, padding: 14, borderRadius: 14 }}>
                   <Diagram w={340} brand={1} />
                 </div>
@@ -1044,7 +1065,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
               <div className="kit-label" style={e(t, 250.9, { y: 14 })}>Used well</div>
               <div className="kit-row" style={{ gap: 0, justifyContent: 'center', marginTop: 20, ...e(t, 252.2, { y: 0 }) }}>
                 <span className="kit-pill" style={{ fontSize: 36, padding: '22px 40px', borderColor: GREEN, background: LIME_SOFT }}>
-                  <Spark size={32} /> Thinking
+                  <Bulb size={32} /> Thinking
                 </span>
                 <div style={{ width: gapW, height: 6, background: GREEN, margin: '0 20px', position: 'relative' }}>
                   <div className="kit-ui" style={{ position: 'absolute', top: -46, width: '100%', textAlign: 'center', fontSize: 24, color: GREEN, fontWeight: 600, ...e(t, 254.08, { y: 6 }) }}>
