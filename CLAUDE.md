@@ -43,10 +43,11 @@ A missing-asset render error almost always means the pull was skipped.
    (`clipSrc: 'video/<name>/<name>.mp4'`, `avatarSrc: '<name>/avatar.mp4'`).
 3. Create `src/data/<name>.ts`, register in `src/Root.tsx`. **Check for composition-ID and filename collisions first**
    (e.g. `AiSkills` vs the old `Skills`).
-4. Verify with CLI stills across scenes (Studio isn't available in cloud sessions):
+4. Check your own work with CLI stills across scenes (Studio isn't available in cloud sessions):
    `npx remotion still src/index.ts <CompId> out/stills/<n>.png --frame=N`
-5. **Never render without the user's explicit go-ahead**, even after they approve a preview. Approving ≠ render.
-6. Render, then `scripts/assets-push.sh --renders` so the user can get the file from Drive.
+5. **Show the user every preview as a Claude artifact** (see "Previews" below), never as stills or files in chat.
+6. **Never render without the user's explicit go-ahead**, even after they approve a preview. Approving ≠ render.
+7. Render, then `scripts/assets-push.sh --renders` so the user can get the file from Drive.
 
 Render command (local Mac: 8 GB RAM, so concurrency 1; close Studio first):
 ```
@@ -67,10 +68,28 @@ npx remotion render src/index.ts <CompId> out/<name>.mp4 --chrome-mode=chrome-fo
 
 ## Voiceover (ElevenLabs)
 
-Use the `lwai-voiceover` skill. Key: `ELEVENLABS_API_KEY` env var (cloud) / macOS Keychain service `11labs-use` (local Mac).
-Default voice **Daan** `mY3gNkLi7iAw6IzipDpw`. Plain text + `<break>` tags only — no heavy SSML. Settings:
-stability 0.10, style 0.55, similarityBoost 0.85, speed 0.95. Show a storyboard table (scene / title / VO line) for approval before generating.
-Scripts in `src/data/<id>.script.txt`; audio to `public/audio/<id>.mp3`.
+Use the `lwai-voiceover` skill. **Generate through the ElevenLabs connector, not the REST API/curl.**
+- Tool: `creative_generate_speech`, `model_id: "eleven_v4"`, **`generations_count: 1` (one take only)**.
+- Default voice **Daan** `mY3gNkLi7iAw6IzipDpw` (confirm it appears in `creative_list_voices`).
+- v4 has no `voice_settings`, no `speed` and no `<break>` tags. Pace with punctuation, ellipses and `[pause]` / `[short pause]` tags;
+  keep audio tags sparing (plain text sounds most natural). Never call it twice to retry: each call charges a new generation.
+- Show a storyboard table (scene / title / VO line) for approval before generating.
+- Scripts in `src/data/<id>.script.txt`; audio saved to `public/audio/<id>.mp3`.
+- Transcribe for timing with the connector's `creative_transcribe_audio` (word timestamps).
+
+## Previews (always a Claude artifact)
+
+Every preview the user reviews opens as a Claude artifact: a live Remotion `Player` with the VO, scene list and seek bar.
+- Data-file videos: `node preview/build.mjs <data-name>` → `out/previews/<data-name>.html`, then publish it with the artifacts
+  `publish_files` tool (`as: "index.html"`, title `<Video Title> · Video Preview`, icon `video`). Republish to the same slug for
+  later rounds (pass `base_version`) so the user keeps one link per video.
+- The page inlines all media as data URIs and drives the player from a plain `<audio>` element (seeked to `audio.currentTime`
+  each frame), so picture and VO can't drift. Works before the VO exists (plays silently on a timer track).
+- Pages are capped at 16 MiB. Background clips are re-encoded small; if the builder warns about size, shorten/drop clips or split.
+- `audioInserts` aren't played in the preview (main VO only). Pull assets first: missing media is listed as a warning.
+- Custom compositions (`src/compositions/`): copy the entry in `preview/build.mjs`, swap `Video`/data for the composition
+  component and its duration, keep the `<audio>` clock and the `remotion-shim.ts` staticFile alias.
+- Stills (`remotion still`) are for Claude's own checks; show them only if the user asks for a specific frame.
 
 ## Demo style (custom compositions)
 
@@ -82,9 +101,7 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
   STEP caption underneath. Coordinates are the screenshot's pixels — pass its real `imgW`/`imgH`, verify with stills.
 - Concept scenes animate the idea itself (folder tree builds, toggle switches, document fills in) rather than bullet cards.
 - For a data-file video, the same screenshot treatment is the `app-window` scene layout (times from scene start).
-- Preview for the user: a live Remotion `Player` bundle (esbuild) in an Artifact. Inline screenshots as data URIs
-  (artifact pages don't load sibling image files) and drive the player from a plain `<audio>` element
-  (seek the player to `audio.currentTime` each animation frame) so picture and VO can't drift.
+- Preview for the user: a Claude artifact, see "Previews" below.
 
 ## Brand + layout rules
 
@@ -119,11 +136,10 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
 
 ## Cloud sessions (Claude Code on the web)
 
-- Setup script: `bash scripts/cloud-setup.sh`. Env vars: `RCLONE_CONFIG_GDRIVE_TOKEN`, `ELEVENLABS_API_KEY`.
+- Setup script: `bash scripts/cloud-setup.sh`. Env vars: `RCLONE_CONFIG_GDRIVE_TOKEN`. ElevenLabs comes from the connector (no key needed).
 - Network must allow: `www.googleapis.com`, `oauth2.googleapis.com`, `downloads.rclone.org`, `api.elevenlabs.io`,
   `storage.googleapis.com` + `remotion.media` (Chrome download), plus npm/GitHub defaults.
-- No Remotion Studio and no Whisper: verify with `remotion still`, transcribe with the `speech-to-text` skill (ElevenLabs Scribe, word timestamps).
-  If the REST call is rejected for auth, use the ElevenLabs connector's `creative_transcribe_audio` instead.
+- No Remotion Studio and no Whisper: verify with `remotion still`, transcribe with the ElevenLabs connector's `creative_transcribe_audio` (word timestamps).
 - Stills/renders fail on fonts (`ERR_CERT_AUTHORITY_INVALID`) because Remotion's Chrome bypasses the session proxy:
   add `--browser-executable=scripts/chrome-via-proxy.sh` to `remotion still` / `remotion render`.
 - Nothing on the cloud machine survives the session: push media and renders to Drive, commit code before finishing.

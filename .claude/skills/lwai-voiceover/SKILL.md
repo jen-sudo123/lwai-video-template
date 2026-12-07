@@ -2,12 +2,18 @@
 name: lwai-voiceover
 description: Generate LWAI-style voiceover audio with ElevenLabs — scene breakdown, script prep, plain-text delivery, and the LWAI voice roster. Use when generating a voiceover/VO for a video, tutorial, or narration and the user wants the LWAI house style (expressive, HBR-tutorial tone, not monotone).
 license: MIT
-compatibility: Requires internet access and an ElevenLabs API key (ELEVENLABS_API_KEY). Works with any agent that can call the ElevenLabs REST API (curl) or SDK — Claude Code, Codex, etc.
+compatibility: Requires the ElevenLabs connector (creative_generate_speech, creative_transcribe_audio). The REST API is a legacy fallback only.
 ---
 
 # LWAI Voiceover Generation
 
 Generate voiceover audio for LWAI videos using ElevenLabs TTS, following the house style refined over multiple video productions.
+
+## House rules (current)
+
+- **Connector only:** generate with the ElevenLabs connector's `creative_generate_speech`, not curl/REST.
+- **Model `eleven_v4`.**
+- **One take:** `generations_count: 1`. Never call it again to retry; each call is charged. If the take is bad, show the user and ask before generating again.
 
 ## Default voice
 
@@ -40,9 +46,62 @@ curl -s "https://api.elevenlabs.io/v1/voices/<voice_id>" -H "xi-api-key: $ELEVEN
 
 ### 1. Break the script into scenes
 
+Split the raw script into paragraphs, one per video scene. Drop VO for pure title/section-header cards (visual only).
+Present a storyboard table (scene # / title / VO line) for approval before generating audio. Suggest edits for spoken
+readability: cut quoted-command examples that read awkwardly aloud, remove written-doc rhetorical questions,
+simplify fill-in-the-blank templates.
+
+### 2. Prepare the text for v4
+
+- **Plain text first.** It lets the model's own prosody drive natural expression; heavy direction makes it sound worse.
+- **No `<break>` or SSML tags.** v4 doesn't use them. Pause between scenes with a `[pause]` tag (or `[short pause]`) at the
+  start of each paragraph; use ellipses for a thoughtful beat inside a line.
+- **Audio tags sparingly**, only where the delivery should change (e.g. `[warmly]` on a closing line). A tag holds until the next one.
+- **Numbers and URLs:** keep them as written; v4 reads them naturally.
+- Save the final text to `src/data/<composition-id>.script.txt`.
+
+Example:
+```
+Your first scene's line goes here.
+
+[pause] Your second scene's line goes here... and the point lands here.
+```
+
+### 3. Generate (one take)
+
+1. `creative_list_voices`: confirm **Daan** (`mY3gNkLi7iAw6IzipDpw`) is listed. If it isn't, stop and tell the user (their ElevenLabs account needs access to the voice).
+2. `creative_create_flow` once, and reuse its `flow_id` for the generation and the transcription.
+3. Optionally `creative_generate_speech` with `estimate_only: true` for a long script, so the user can approve the credit cost.
+4. `creative_generate_speech` with `model_id: "eleven_v4"`, `voice_id: "mY3gNkLi7iAw6IzipDpw"`, `generations_count: 1`, `prompt`: the prepared text, `flow_id`.
+5. Poll `creative_get_flow_run_status` (wait `poll_after_seconds` between calls) until `all_completed` or `has_failures`.
+6. Download the finished audio to `public/audio/<composition-id>.mp3` and give the user the flow `url` so they can listen on the canvas.
+
+v4 has no `voice_settings`, `speed` or speaker boost. For a slower or calmer read use `[slowly]`, `[softly]` or more `[pause]` tags, not settings.
+
+### 4. Get word timing
+
+Transcribe the final audio with `creative_transcribe_audio` on the same flow (connect it to the speech node), with word timestamps.
+Save the result next to the data file as `src/data/<composition-id>.transcript.json`. Scene timing rules are in `CLAUDE.md` (VO timing).
+
+## File conventions (when working inside lwai-video-template)
+
+- Scripts: `src/data/<composition-id>.script.txt`
+- Final audio: `public/audio/<composition-id>.mp3`
+- Transcript: `src/data/<composition-id>.transcript.json`
+- A/B voice comparisons: `public/audio/voice-tests/` (never treat these as final assets)
+
+---
+
+## Legacy: REST API with eleven_multilingual_v2 (only if the connector is unavailable and the user agrees)
+
+Older videos were made this way; kept for reference. Uses `<break>` tags and voice settings
+stability 0.10, style 0.55, similarity_boost 0.85, speed 0.95.
+
+#### 1. Break the script into scenes
+
 Split the raw script into paragraphs — one paragraph per video scene. Drop VO for pure title/section-header cards (visual only, no audio). Present a storyboard table (scene # / title / VO line) for approval before generating audio. Suggest edits for spoken readability: cut quoted-command examples that read awkwardly aloud, remove written-doc-style rhetorical questions, simplify fill-in-the-blank templates.
 
-### 2. Write the script file as plain text + `<break>` tags only
+#### 2. Write the script file as plain text + `<break>` tags only
 
 **Do not use heavy SSML** (`<prosody>`, `<emphasis>`, pitch/rate tags) — testing showed this makes ElevenLabs sound *more* monotone, not less. Plain text lets the model's own prosody engine drive natural expression.
 
@@ -59,7 +118,7 @@ Example:
 </speak>
 ```
 
-### 3. Generate audio
+#### 3. Generate audio
 
 ```bash
 curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/mY3gNkLi7iAw6IzipDpw?output_format=mp3_44100_128" \
@@ -88,7 +147,7 @@ curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/mY3gNkLi7iAw6IzipDpw/w
   | python3 -c "import sys,json,base64; d=json.load(sys.stdin); open('voiceover.mp3','wb').write(base64.b64decode(d['audio_base64']))"
 ```
 
-### Voice settings for expressive, non-monotone delivery
+#### Voice settings for expressive, non-monotone delivery
 
 | Setting | Value | Why |
 |---|---|---|
@@ -99,7 +158,7 @@ curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/mY3gNkLi7iAw6IzipDpw/w
 
 Model: `eleven_multilingual_v2` for TTS (works well even for English-only).
 
-### 4. Optional: clone a more expressive delivery onto Daan via Voice Changer
+#### 4. Optional: clone a more expressive delivery onto Daan via Voice Changer
 
 If Daan still sounds flatter than desired, generate the same script with a more naturally expressive voice (e.g. Lucan Rook `15CVCzDByBinCIoCblXo`), then convert that performance to Daan's timbre with the ElevenLabs Voice Changer (speech-to-speech). The voice-changer preserves the source's emotional delivery — a flat source produces a flat result regardless of target voice, so pick an expressive source.
 
@@ -112,15 +171,9 @@ curl -X POST "https://api.elevenlabs.io/v1/speech-to-speech/mY3gNkLi7iAw6IzipDpw
   --output daan_final.mp3
 ```
 
-### 5. Get scene timing (after VO is finalized)
+#### 5. Get scene timing (after VO is finalized)
 
 Run Whisper on the final audio to get word-level timestamps for aligning video scenes:
 ```bash
 whisper voiceover.mp3 --model small --word_timestamps True
 ```
-
-## File conventions (when working inside lwai-video-template)
-
-- Scripts: `src/data/<composition-id>.script.txt`
-- Final audio + alignment: `public/audio/<composition-id>.mp3` / `.alignment.json`
-- A/B voice comparisons: `public/audio/voice-tests/` (never treat these as final assets)
