@@ -87,8 +87,9 @@ Every preview the user reviews opens as a Claude artifact: a live Remotion `Play
   each frame), so picture and VO can't drift. Works before the VO exists (plays silently on a timer track).
 - Pages are capped at 16 MiB. Background clips are re-encoded small; if the builder warns about size, shorten/drop clips or split.
 - `audioInserts` aren't played in the preview (main VO only). Pull assets first: missing media is listed as a warning.
-- Custom compositions (`src/compositions/`): copy the entry in `preview/build.mjs`, swap `Video`/data for the composition
-  component and its duration, keep the `<audio>` clock and the `remotion-shim.ts` staticFile alias.
+- Custom compositions (`src/compositions/`): `node preview/build-composition.mjs <Name>` (e.g. `AiDataAnalysis`) if the module
+  exports `<Name>`, `<NAME>_DURATION_S`, `<NAME>_TITLE_FRAMES` and optionally `<NAME>_SCENES` (see `AiDataAnalysis.tsx`).
+  Otherwise copy the entry in `preview/build.mjs`, keep the `<audio>` clock and the `remotion-shim.ts` staticFile alias.
 - Stills (`remotion still`) are for Claude's own checks; show them only if the user asks for a specific frame.
 
 ## Demo style (custom compositions)
