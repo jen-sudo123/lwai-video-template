@@ -1,7 +1,6 @@
 # Making a Lead with AI video: onboarding
 
-This guide covers how to **create** a video in this repo with Claude Code.
-Moving files to and from Google Drive is not covered here; handle that however you prefer.
+This guide covers how to create a video in this repo with Claude Code, from first-time setup to the final render.
 
 You mostly direct and approve. Claude does the building: it already knows the brand rules, scene layouts
 and timing rules from `CLAUDE.md` and the skills in `.claude/skills/`.
@@ -16,38 +15,70 @@ and timing rules from `CLAUDE.md` and the skills in `.claude/skills/`.
 
 ```
 Set me up to make Lead with AI videos. Run /lwai-video-setup: check this machine, fix what you can,
-check my ElevenLabs connector, then start my first video with me.
+check my Google Drive access and ElevenLabs connector, then start my first video with me.
 ```
 
-Claude runs a check, installs what's missing, confirms ElevenLabs is connected, does a test render
+Claude runs a check, installs what's missing, confirms Google Drive and ElevenLabs are connected, does a test render
 (a green "Setup check" title card) and then asks about your first video. The rest of this guide explains what happens after that.
 
 ---
 
 ## 1. Before your first video
 
-What Claude can't do for you:
+What Claude can't do for you (one-time, about 15 minutes):
 
-- [ ] Access to this GitHub repo (`jen-sudo123/lwai-video-template`)
-- [ ] The **ElevenLabs connector** added in Claude (Settings → Connectors), signed in to an ElevenLabs account with access to the **Daan** voice
+- [ ] **GitHub:** access to this repo (`jen-sudo123/lwai-video-template`). Ask the repo owner.
+- [ ] **ElevenLabs:** see "ElevenLabs access" below.
+- [ ] **Google Drive:** see "Google Drive access" below.
 
-What the setup step handles (for reference if you set it up by hand):
+### ElevenLabs access (voiceover)
+
+No API key needed. Voiceovers are made through the ElevenLabs connector in Claude.
+
+1. Ask the Lead with AI admin to **invite you to the Lead with AI ElevenLabs workspace** with your own login,
+   with the **Daan** voice shared to you. Daan is the team's voice and only works inside that workspace.
+2. In Claude: **Settings → Connectors → ElevenLabs → Connect**, and sign in with that login.
+
+### Google Drive access (images, audio and clips)
+
+All media lives in Google Drive, not GitHub. You use **your own** Drive access. Never use someone else's token:
+it opens their entire Google Drive, not only the video folder.
+
+1. Ask the folder owner to **share the LWAI video media folder** with your Google account as **Editor**.
+2. On your own computer, install rclone and create your token (a browser opens, sign in with that same Google account, click Allow):
+   - Mac: `brew install rclone`, then `rclone authorize "drive"`
+   - Windows: `winget install Rclone.Rclone`, then `rclone authorize "drive"`
+3. The terminal prints a block between `Paste the following into your remote machine --->` and `<---End paste`.
+   Copy **only the `{...}` part**. That's your token.
+4. Save it in your **personal** Claude Code cloud environment (claude.ai/code → environment settings → Environment variables):
+   name `RCLONE_CONFIG_GDRIVE_TOKEN`, value: the token. Don't paste it into a chat, and don't put it in an environment shared with your organization
+   (environment variables are visible to anyone who can edit that environment).
+5. Start a new session. The setup check confirms "Google Drive: media folder reachable".
+
+If Drive stops working later, the token has probably expired: repeat steps 2 to 4.
+
+### What the setup step handles (for reference if you set it up by hand)
 
 - A Claude Code on the web environment for this repo:
-  - Setup script: `bash scripts/cloud-setup.sh`
-  - Network allowlist: `storage.googleapis.com`, `remotion.media` (plus the npm/GitHub defaults)
+  - Setup script: `bash scripts/cloud-setup.sh` (installs rclone, ffmpeg, npm packages, Chrome)
+  - Environment variable: `RCLONE_CONFIG_GDRIVE_TOKEN` (yours, see above)
+  - Network allowlist: `www.googleapis.com`, `oauth2.googleapis.com`, `downloads.rclone.org`, `storage.googleapis.com`, `remotion.media` (plus the npm/GitHub defaults)
 - Check anytime with `bash scripts/setup-check.sh`.
 
 ---
 
 ## 2. What you start with
 
-| You bring | Where it goes |
+Drop your raw files into the Drive folder **`dumping/`**. Claude pulls them and sorts them into the project.
+
+| You bring | Where Claude puts it |
 |---|---|
 | The script (text) | Paste it into the chat, Claude saves it to `src/data/<name>.script.txt` |
 | Screen recordings / screenshots / images | `public/<video-name>/video/`, `images/` |
 | Avatar clip (optional) | `public/<video-name>/avatar.mp4` |
 | An existing voiceover (optional) | `public/audio/<name>.mp3`; otherwise Claude generates one |
+
+New voiceovers and media are pushed back to Drive (`public/`), and the finished MP4 to Drive `renders/`.
 
 Pick a short kebab-case name for the video (e.g. `claude-projects`). Claude checks it doesn't clash with an existing one.
 
@@ -58,7 +89,7 @@ Pick a short kebab-case name for the video (e.g. `claude-projects`). Claude chec
 ### Step 1: Kick off
 Open a session on the repo and say something like:
 
-> New video: `claude-projects`. Script below. Screen recordings are in `public/claude-projects/video/`.
+> New video: `claude-projects`. Script below. Screen recordings are in Drive `dumping/`.
 > It's a demo walkthrough. Storyboard it first.
 
 Tell Claude which **style** you want:
@@ -93,7 +124,7 @@ Give feedback in plain words ("card 3 comes in too early", "zoom into the Share 
 
 ### Step 6: Render ✅ *Approval 3*
 Claude **never renders without you explicitly saying so.** Approving the preview is not the same as "render".
-Say "render it" when you're ready. The MP4 lands in `out/<name>.mp4`.
+Say "render it" when you're ready. The MP4 lands in `out/<name>.mp4` and Claude uploads it to Drive `renders/`.
 
 ---
 
@@ -102,7 +133,7 @@ Say "render it" when you're ready. The MP4 lands in `out/<name>.mp4`.
 - **Approve the storyboard properly.** Most rework comes from changing scenes after the VO exists.
 - **Timing is the slow part.** If something feels off-sync, say which scene and which word. Claude fixes it to the frame.
 - **When you correct Claude on a preference, ask it to add the rule to `CLAUDE.md`.** That's how the process gets better for the next person.
-- **Ask Claude to commit and push your work before you end the session.** Nothing on the cloud machine survives.
+- **Before you end a session, ask Claude to push media to Drive and commit and push the code.** Nothing on the cloud machine survives.
 - Stuck or something looks broken? Tell Claude what you see. Most errors (missing file, font error) are covered in `CLAUDE.md`.
 
 ---

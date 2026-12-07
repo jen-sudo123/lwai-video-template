@@ -1,6 +1,6 @@
 ---
 name: lwai-video-setup
-description: First-run setup and kickoff for someone new to making Lead with AI videos in this repo. Checks the machine (tools, npm packages, ElevenLabs connector, a test render), fixes what it can, then walks the person into their first video. Use when someone says "set me up", "first time", "get me ready to make a video", pastes the setup prompt from ONBOARDING.md, or invokes /lwai-video-setup.
+description: First-run setup and kickoff for someone new to making Lead with AI videos in this repo. Checks the machine (tools, npm packages, Google Drive access, ElevenLabs connector, a test render), fixes what it can, then walks the person into their first video. Use when someone says "set me up", "first time", "get me ready to make a video", pastes the setup prompt from ONBOARDING.md, or invokes /lwai-video-setup.
 ---
 
 # LWAI video setup
@@ -14,7 +14,9 @@ Run `bash scripts/setup-check.sh` and read the PASS/FAIL lines.
 
 | Failure | Fix |
 |---|---|
-| ffmpeg / npm packages / test render | Run `bash scripts/cloud-setup.sh` (cloud) or `npm ci` (local), then re-run the check. The script warns that Google Drive isn't connected. Ignore that: Drive is handled outside this workflow. |
+| ffmpeg / npm packages / test render | Run `bash scripts/cloud-setup.sh` (cloud) or `npm ci` (local), then re-run the check.  |
+| `Google Drive: RCLONE_CONFIG_GDRIVE_TOKEN not set` | They need their **own** token (never someone else's: it opens that person's whole Drive). Walk them through ONBOARDING.md "Google Drive access": folder shared with them, `rclone authorize "drive"` on their own computer, token saved as the environment variable `RCLONE_CONFIG_GDRIVE_TOKEN` in their **personal** cloud environment's settings. Never ask them to paste the token into chat. The variable applies from the next session start, so they start a new session after saving it. |
+| `Google Drive: ... can't be read` | The media folder isn't shared with the Google account they signed in with (ask the folder owner for Editor access), or the token expired (run `rclone authorize "drive"` again and replace the variable). |
 | Test render fails on fonts / `ERR_CERT_AUTHORITY_INVALID` | Cloud only: the check already uses `scripts/chrome-via-proxy.sh`; confirm `HTTPS_PROXY` is set. |
 | Test render fails on network to `storage.googleapis.com` / `remotion.media` | The environment's network blocks the Chrome download. In a cloud session, propose adding those hosts (environment tools: `get_environment` then `update_environment` / `create_environment`). Locally, check the internet connection. |
 
@@ -36,7 +38,7 @@ In under 10 lines tell them:
 - Their part: bring a script and any screen recordings, approve three times (storyboard, preview, "render it").
 - Claude's part: storyboard, voiceover, building scenes, syncing to the VO, previews (always a Claude artifact link with picture and VO in sync).
 - Two styles: **slide video** (branded scenes, quick) or **demo video** (screen recordings with zoom/clicks, slower).
-- Media goes in `public/<video-name>/` (`video/`, `images/`, `audio/`). Getting files there is up to them.
+- Media lives in Google Drive. New raw files go in the Drive `dumping/` folder; Claude pulls them into `public/<video-name>/`, and pushes new voiceovers and finished renders back to Drive.
 - Nothing renders until they say so. Work is saved by committing and pushing before the session ends.
 
 Point them to `ONBOARDING.md` for the full guide.
