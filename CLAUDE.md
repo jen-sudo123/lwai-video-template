@@ -67,10 +67,14 @@ npx remotion render src/index.ts <CompId> out/<name>.mp4 --chrome-mode=chrome-fo
 
 ## Voiceover (ElevenLabs)
 
-Use the `lwai-voiceover` skill. Key: `ELEVENLABS_API_KEY` env var (cloud) / macOS Keychain service `11labs-use` (local Mac).
-Default voice **Daan** `mY3gNkLi7iAw6IzipDpw`. Plain text + `<break>` tags only — no heavy SSML. Settings:
-stability 0.10, style 0.55, similarityBoost 0.85, speed 0.95. Show a storyboard table (scene / title / VO line) for approval before generating.
-Scripts in `src/data/<id>.script.txt`; audio to `public/audio/<id>.mp3`.
+Use the `lwai-voiceover` skill. **Generate through the ElevenLabs connector, not the REST API/curl.**
+- Tool: `creative_generate_speech`, `model_id: "eleven_v4"`, **`generations_count: 1` (one take only)**.
+- Default voice **Daan** `mY3gNkLi7iAw6IzipDpw` (confirm it appears in `creative_list_voices`).
+- v4 has no `voice_settings`, no `speed` and no `<break>` tags. Pace with punctuation, ellipses and `[pause]` / `[short pause]` tags;
+  keep audio tags sparing (plain text sounds most natural). Never call it twice to retry: each call charges a new generation.
+- Show a storyboard table (scene / title / VO line) for approval before generating.
+- Scripts in `src/data/<id>.script.txt`; audio saved to `public/audio/<id>.mp3`.
+- Transcribe for timing with the connector's `creative_transcribe_audio` (word timestamps).
 
 ## Demo style (custom compositions)
 
@@ -119,11 +123,10 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
 
 ## Cloud sessions (Claude Code on the web)
 
-- Setup script: `bash scripts/cloud-setup.sh`. Env vars: `RCLONE_CONFIG_GDRIVE_TOKEN`, `ELEVENLABS_API_KEY`.
+- Setup script: `bash scripts/cloud-setup.sh`. Env vars: `RCLONE_CONFIG_GDRIVE_TOKEN`. ElevenLabs comes from the connector (no key needed).
 - Network must allow: `www.googleapis.com`, `oauth2.googleapis.com`, `downloads.rclone.org`, `api.elevenlabs.io`,
   `storage.googleapis.com` + `remotion.media` (Chrome download), plus npm/GitHub defaults.
-- No Remotion Studio and no Whisper: verify with `remotion still`, transcribe with the `speech-to-text` skill (ElevenLabs Scribe, word timestamps).
-  If the REST call is rejected for auth, use the ElevenLabs connector's `creative_transcribe_audio` instead.
+- No Remotion Studio and no Whisper: verify with `remotion still`, transcribe with the ElevenLabs connector's `creative_transcribe_audio` (word timestamps).
 - Stills/renders fail on fonts (`ERR_CERT_AUTHORITY_INVALID`) because Remotion's Chrome bypasses the session proxy:
   add `--browser-executable=scripts/chrome-via-proxy.sh` to `remotion still` / `remotion render`.
 - Nothing on the cloud machine survives the session: push media and renders to Drive, commit code before finishing.

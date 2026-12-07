@@ -1,6 +1,6 @@
 ---
 name: lwai-video-setup
-description: First-run setup and kickoff for someone new to making Lead with AI videos in this repo. Checks the machine (tools, npm packages, ElevenLabs key, a test render), fixes what it can, then walks the person into their first video. Use when someone says "set me up", "first time", "get me ready to make a video", pastes the setup prompt from ONBOARDING.md, or invokes /lwai-video-setup.
+description: First-run setup and kickoff for someone new to making Lead with AI videos in this repo. Checks the machine (tools, npm packages, ElevenLabs connector, a test render), fixes what it can, then walks the person into their first video. Use when someone says "set me up", "first time", "get me ready to make a video", pastes the setup prompt from ONBOARDING.md, or invokes /lwai-video-setup.
 ---
 
 # LWAI video setup
@@ -17,12 +17,15 @@ Run `bash scripts/setup-check.sh` and read the PASS/FAIL lines.
 | ffmpeg / npm packages / test render | Run `bash scripts/cloud-setup.sh` (cloud) or `npm ci` (local), then re-run the check. The script warns that Google Drive isn't connected. Ignore that: Drive is handled outside this workflow. |
 | Test render fails on fonts / `ERR_CERT_AUTHORITY_INVALID` | Cloud only: the check already uses `scripts/chrome-via-proxy.sh`; confirm `HTTPS_PROXY` is set. |
 | Test render fails on network to `storage.googleapis.com` / `remotion.media` | The environment's network blocks the Chrome download. In a cloud session, propose adding those hosts (environment tools: `get_environment` then `update_environment` / `create_environment`). Locally, check the internet connection. |
-| `ELEVENLABS_API_KEY not set` | Cloud: ask for it with `request_credential` (host `api.elevenlabs.io`, header `xi-api-key`) if that tool exists, else tell them to add it as an environment secret. Local: tell them to `export ELEVENLABS_API_KEY=...` in their shell profile. Skip if they'll always bring their own voiceover. |
-| ElevenLabs 401 "Received both headers" | A connected ElevenLabs connector already authenticates this host. Voiceover generation works through the connector (`creative_generate_speech`, `creative_transcribe_audio`); note that and move on. |
-| ElevenLabs 401 / 403 otherwise, or 404 on the voice | The key is wrong or the account can't see the **Daan** voice (`mY3gNkLi7iAw6IzipDpw`). They need access on the Lead with AI ElevenLabs account. |
 
 If this is a cloud session and `scripts/cloud-setup.sh` had to be run by hand, suggest saving it as the environment's
 setup script (`bash scripts/cloud-setup.sh`) so the next session starts ready.
+
+Then check **ElevenLabs** (voiceovers are generated through the connector, model `eleven_v4`, one take):
+- Search for the ElevenLabs connector tools (ToolSearch `ElevenLabs creative_list_voices`).
+- Not connected: tell them to add the ElevenLabs connector in Claude (Settings → Connectors) and sign in with the Lead with AI ElevenLabs account, then start a new session. Skip if they'll always bring their own voiceover.
+- Connected: call `creative_list_voices` and confirm **Daan** (`mY3gNkLi7iAw6IzipDpw`) is there. If not, their ElevenLabs account needs access to that voice.
+- Don't generate any audio as a test; it costs credits.
 
 Re-run the check until everything they need passes. Show them `out/stills/setup-check.png`: a green title card
 with the Lead with AI logo means rendering works.

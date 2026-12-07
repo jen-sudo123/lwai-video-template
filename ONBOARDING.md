@@ -16,11 +16,10 @@ and timing rules from `CLAUDE.md` and the skills in `.claude/skills/`.
 
 ```
 Set me up to make Lead with AI videos. Run /lwai-video-setup: check this machine, fix what you can,
-ask me for anything you need (like my ElevenLabs key) through the secure prompt, not in chat,
-then start my first video with me.
+check my ElevenLabs connector, then start my first video with me.
 ```
 
-Claude runs a check, installs what's missing, asks for your ElevenLabs key securely, does a test render
+Claude runs a check, installs what's missing, confirms ElevenLabs is connected, does a test render
 (a green "Setup check" title card) and then asks about your first video. The rest of this guide explains what happens after that.
 
 ---
@@ -30,14 +29,13 @@ Claude runs a check, installs what's missing, asks for your ElevenLabs key secur
 What Claude can't do for you:
 
 - [ ] Access to this GitHub repo (`jen-sudo123/lwai-video-template`)
-- [ ] An ElevenLabs API key (for the voiceover), with access to the **Daan** voice
+- [ ] The **ElevenLabs connector** added in Claude (Settings → Connectors), signed in to an ElevenLabs account with access to the **Daan** voice
 
 What the setup step handles (for reference if you set it up by hand):
 
 - A Claude Code on the web environment for this repo:
   - Setup script: `bash scripts/cloud-setup.sh`
-  - Secret: `ELEVENLABS_API_KEY`
-  - Network allowlist: `api.elevenlabs.io`, `storage.googleapis.com`, `remotion.media` (plus the npm/GitHub defaults)
+  - Network allowlist: `storage.googleapis.com`, `remotion.media` (plus the npm/GitHub defaults)
 - Check anytime with `bash scripts/setup-check.sh`.
 
 ---
@@ -74,8 +72,9 @@ Check: does each scene say one thing? Is on-screen text short? Does the order fl
 Push back freely. This is the cheapest point to change anything.
 
 ### Step 3: Voiceover
-Once the storyboard is approved, Claude generates the VO with ElevenLabs (Daan voice, house settings) and transcribes it
-to get the timestamp of every word. If you already have a VO, it skips generation and just transcribes it.
+Once the storyboard is approved, Claude generates the VO through the ElevenLabs connector (Daan voice, `eleven_v4` model, one take) and transcribes it
+to get the timestamp of every word. If the take isn't right, Claude asks before generating another (each take costs credits).
+If you already have a VO, it skips generation and just transcribes it.
 
 ### Step 4: Build + timing
 Claude creates `src/data/<name>.ts` (or a custom composition for demo videos), registers it, and lines every
