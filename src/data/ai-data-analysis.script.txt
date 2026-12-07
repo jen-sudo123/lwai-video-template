@@ -1,0 +1,57 @@
+AI tools have become remarkably capable at working with data. They can analyze datasets, generate formulas, build spreadsheets, and carry out complex analytical tasks, all from natural-language instructions.
+
+[pause] Think of AI as your analyst assistant. It takes on the time-consuming work and reduces friction... so you can focus on interpreting the data and making decisions.
+
+[pause] So how does AI fit into your data workflow? There are a few ways to bring them together.
+
+[pause] You can bring your data to an AI assistant. Upload an existing spreadsheet, explore a dataset, or create a new workbook you can edit.
+
+[pause] You can bring AI into your spreadsheet. There, it can work with formulas, create visualizations, and make changes, without you switching between applications.
+
+[pause] And increasingly, AI can work across multiple applications. It gathers information from connected sources, combines datasets, and runs multi-step analytical workflows.
+
+[pause] The right approach depends on your task, the tools you have, and your permissions.
+
+[pause] Let's look at five practical ways to use AI for data analysis.
+
+[pause] One. Summarizing data and finding insights. Instead of sorting and filtering rows by hand, ask AI to identify trends, flag anomalies, and highlight what matters.
+
+[pause] Then go further. Ask follow-up questions, explore specific segments, or test your assumptions. You spend less time digging... and more time interpreting insights and acting on them.
+
+[pause] Two. Generating and explaining formulas. Describe a calculation in plain language, and AI can generate it, insert it, or troubleshoot it.
+
+[pause] It works the other way too. AI can explain an existing formula in plain language, so you understand the logic and assumptions behind the calculation.
+
+[pause] Three. Building and editing spreadsheets. AI can build an entire working spreadsheet, with multiple worksheets, formulas, and formatting.
+
+[pause] It can also modify what you already have: restructure tables, or update assumptions.
+
+[pause] For more advanced analysis, ask AI to model scenarios... how changes in key assumptions could affect your business outcomes.
+
+[pause] Four. Creating charts and pivot tables. AI can handle much of the work of grouping, aggregating, and visualizing data.
+
+[pause] With supported integrations, these outputs are created directly in your spreadsheet, and they stay editable.
+
+[pause] You can also ask AI to recommend the right visualization, and help you interpret what it reveals.
+
+[pause] Five. Streamlining repetitive tasks. AI can categorize customer feedback, standardize entries, identify duplicates, and summarize text across many rows.
+
+[pause] Some spreadsheet apps also offer AI-powered functions that do this directly inside cells.
+
+[pause] For recurring work, reusable Skills or standing instructions help AI follow consistent processes and business rules.
+
+[pause] And with agentic capabilities, you can go further: delegate entire analytical workflows, from gathering and preparing data, to updating spreadsheets and generating reports.
+
+[pause] Now, what should you watch out for? AI changes where you spend your effort. But human judgment and validation remain essential. Keep three principles in mind.
+
+[pause] First, data quality. AI can help clean and restructure messy data. But inconsistent headers, missing values, complex dependencies, and large datasets can all affect how reliable its analysis is.
+
+[pause] Second, accuracy. Always verify important calculations, formulas, assumptions, and conclusions against your source data. Pay particular attention to interconnected calculations in business-critical spreadsheets.
+
+[pause] Third, control. Define which data sources, worksheets, and formulas AI can access or change. For important workbooks, keep a copy, or review proposed changes before they run. And always use the tools your organization has approved for your data.
+
+[pause] As AI becomes part of how we work, the opportunity grows... from speeding up individual spreadsheet tasks, to delegating entire analytical workflows.
+
+[pause] The key is knowing what to delegate, what to verify, and where your judgment adds the most value.
+
+[pause] [warmly] Because you remain responsible for the analysis, the interpretation, and the decisions that follow.
