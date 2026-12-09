@@ -163,17 +163,19 @@ const Ring: React.FC<{ t: number; at: number; until?: number; x: number; y: numb
   );
 };
 
+// Copilot mark: two interlocking gradient ribbons, redrawn as SVG from the reference the user shared
 const CopilotMark: React.FC<{ size?: number }> = ({ size = 34 }) => (
-  <svg width={size} height={size} viewBox="0 0 32 32" style={{ flex: 'none' }}>
+  <svg width={size} height={size} viewBox="0 0 100 100" style={{ flex: 'none' }}>
     <defs>
-      <linearGradient id="cpg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#2AA0F5" />
-        <stop offset=".5" stopColor="#7B61FF" />
-        <stop offset="1" stopColor="#F05A9A" />
-      </linearGradient>
+      <linearGradient id="cpa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1AA3F0" /><stop offset=".5" stopColor="#3AAE7A" /><stop offset="1" stopColor="#F2C200" /></linearGradient>
+      <linearGradient id="cpb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A24DE8" /><stop offset=".5" stopColor="#EE5A8C" /><stop offset="1" stopColor="#FDA75A" /></linearGradient>
+      <linearGradient id="cpc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1B3FC9" /><stop offset="1" stopColor="#2E8BE8" /></linearGradient>
+      <linearGradient id="cpd" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#C8332B" /><stop offset="1" stopColor="#FF7A3D" /></linearGradient>
     </defs>
-    <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#cpg)" />
-    <path d="M10 20c2.5 2.6 9.5 2.6 12 0M11.5 12.5h.01M20.5 12.5h.01" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+    <path d="M52 9H64C72 9 75 14 77 21L81 37H60Z" fill="url(#cpc)" />
+    <path d="M48 91H36C28 91 25 86 23 79L19 63H40Z" fill="url(#cpd)" />
+    <path d="M34 14H58L41 62H17Z" fill="url(#cpa)" stroke="url(#cpa)" strokeWidth="10" strokeLinejoin="round" />
+    <path d="M66 38H83L66 86H42Z" fill="url(#cpb)" stroke="url(#cpb)" strokeWidth="10" strokeLinejoin="round" />
   </svg>
 );
 
