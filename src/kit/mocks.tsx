@@ -5,7 +5,7 @@ import { GREEN, INK, LIME_SOFT, LINE, MUTED } from './theme';
 // Part of the LWAI demo kit — see src/kit/README.md.
 // Generic chat-app UI pieces for concept scenes (prompt box, dropdown menu).
 
-export const Composer: React.FC<{ text: string; caret?: boolean; plusOn?: number; w?: number; children?: React.ReactNode }> = ({ text, caret, plusOn = 0, w = 470, children }) => (
+export const Composer: React.FC<{ text: string; caret?: boolean; plusOn?: number; w?: number; sendColor?: string; children?: React.ReactNode }> = ({ text, caret, plusOn = 0, w = 470, sendColor = '#D97757', children }) => (
   <div className="kit-card kit-ui" style={{ width: w, padding: '20px 22px 16px', borderRadius: 20, boxShadow: '0 10px 30px rgba(0,0,0,.06)', position: 'relative' }}>
     <div style={{ fontSize: 26, minHeight: 36, color: text ? INK : '#A8A8A8' }}>
       {text || 'How can I help you today?'}
@@ -13,7 +13,7 @@ export const Composer: React.FC<{ text: string; caret?: boolean; plusOn?: number
     </div>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 18 }}>
       <div style={{ width: 38, height: 38, borderRadius: 10, border: `2px solid ${plusOn > 0.5 ? GREEN : LINE}`, background: plusOn > 0.5 ? LIME_SOFT : '#fff', display: 'grid', placeItems: 'center', fontSize: 28, color: MUTED, lineHeight: 1 }}>+</div>
-      <div style={{ width: 38, height: 38, borderRadius: 10, background: '#D97757', display: 'grid', placeItems: 'center', color: '#fff', fontSize: 22 }}>↑</div>
+      <div style={{ width: 38, height: 38, borderRadius: 10, background: sendColor, display: 'grid', placeItems: 'center', color: '#fff', fontSize: 22 }}>↑</div>
     </div>
     {children}
   </div>

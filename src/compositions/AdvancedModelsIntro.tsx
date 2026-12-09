@@ -20,7 +20,6 @@ import {
   LINE,
   MUTED,
   RED,
-  Spark,
   Toggle,
   clamp,
   enter,
@@ -99,6 +98,21 @@ const Lines: React.FC<{ n: number; p: number; w?: number[] }> = ({ n, p, w = [10
   </div>
 );
 
+// Brand-neutral icons (no AI-vendor marks: this video is tool-agnostic).
+const Bolt: React.FC<{ size?: number }> = ({ size = 34 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" style={{ flex: 'none' }}>
+    <path d="M13.5 2 4.5 13.5h6L9.5 22l10-12.5h-6.2L13.5 2Z" fill={LIME} stroke={GREEN} strokeWidth="1.2" strokeLinejoin="round" />
+  </svg>
+);
+const Depth: React.FC<{ size?: number }> = ({ size = 34 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" style={{ flex: 'none' }}>
+    <circle cx="12" cy="12" r="10.5" fill={LIME_SOFT} stroke={GREEN} strokeWidth="1.5" />
+    {[7.5, 12, 16.5].map((y, i) => (
+      <rect key={y} x="6.5" y={y - 1} width={5 + i * 2.75} height="2" rx="1" fill={GREEN} />
+    ))}
+  </svg>
+);
+
 const Dot: React.FC<{ c: string }> = ({ c }) => <span style={{ display: 'inline-block', width: 18, height: 18, borderRadius: '50%', background: c }} />;
 
 // ── Body ────────────────────────────────────────────────────────────────────
@@ -135,7 +149,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
               const fast = prog(t, 7.2 + ((at as number) - 2.08) * 0.15, 0.35);
               return (
                 <div key={q as string} className="kit-card kit-ui" style={{ display: 'flex', alignItems: 'center', gap: 22, padding: '24px 30px', ...enter(t, at as number, { x: 50, y: 0, easing: BACK }) }}>
-                  <Spark size={34} />
+                  <Bolt size={34} />
                   <div style={{ fontSize: 32, fontWeight: 600 }}>{q as string}</div>
                   <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12, opacity: fast, transform: `scale(${0.7 + 0.3 * fast})` }}>
                     <span style={{ fontSize: 24, color: GREEN, fontWeight: 600 }}>{done as string}</span>
@@ -161,10 +175,10 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
                 <Check size={34} /> <span>Opening paragraph: <b>straightforward</b></span>
               </div>
               <div className="kit-ui" style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 30, ...enter(t, 21.6, { x: -24, y: 0 }) }}>
-                <Spark size={34} /> <span>Comparing options: <b>takes more thought</b></span>
+                <Depth size={34} /> <span>Comparing options: <b>takes more thought</b></span>
               </div>
               <div className="kit-ui" style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 30, ...enter(t, 24.32, { x: -24, y: 0 }) }}>
-                <Spark size={34} /> <span>AI has to <span className="kit-mark" style={markStyle(t, 24.4)}>weigh</span> and <span className="kit-mark" style={markStyle(t, 25.6)}>explain</span></span>
+                <Depth size={34} /> <span>AI has to <span className="kit-mark" style={markStyle(t, 24.4)}>weigh</span> and <span className="kit-mark" style={markStyle(t, 25.6)}>explain</span></span>
               </div>
             </div>
           </div>
@@ -314,7 +328,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
                 ['Making sense of conflicting information', 69.92],
               ].map(([w, at]) => (
                 <div key={w as string} style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 30, ...enter(t, at as number, { x: -20, y: 0 }) }}>
-                  <Spark size={34} /> {w as string}
+                  <Depth size={34} /> {w as string}
                 </div>
               ))}
             </div>
@@ -383,7 +397,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
               })}
             </div>
             <div style={enter(t, 83.6, { y: 30 })}>
-              <Composer text="" w={760}>
+              <Composer text="" w={760} sendColor={GREEN}>
                 <div style={{ display: 'flex', gap: 10, marginTop: 14, flexWrap: 'wrap' }}>
                   {[
                     ['Pilot results', 89.12],
@@ -492,7 +506,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
 export const AdvancedModelsIntro: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => (
   <AbsoluteFill style={{ backgroundColor: '#fff' }}>
     <Sequence durationInFrames={ADVANCED_MODELS_INTRO_TITLE_FRAMES}>
-      <TitleCardGreen label="CHOOSING THE RIGHT MODEL" title="When to Use Advanced Models" />
+      <TitleCardGreen label="CHOOSING THE RIGHT MODEL" title="Getting Out of Auto Mode" />
     </Sequence>
     <Sequence from={ADVANCED_MODELS_INTRO_TITLE_FRAMES}>
       <Body audioSrc={audioSrc} />
