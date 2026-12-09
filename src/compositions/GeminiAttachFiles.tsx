@@ -720,7 +720,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           </div>
         </div>
         {/* document with a chart, cropped to just the chart */}
-        <div className="kit-card kit-ui" style={{ position: 'absolute', left: 1000, top: 130, width: 760, height: 780, padding: '40px 46px', ...enter(t, 131.6, { y: 30 }) }}>
+        <div className="kit-card kit-ui" style={{ position: 'absolute', left: 1000, top: 130, width: 760, height: 780, padding: '40px 46px', overflow: 'hidden', ...enter(t, 131.6, { y: 30 }) }}>
           {[0.9, 0.75, 0.82].map((w, i) => (
             <div key={i} style={{ height: 16, width: `${w * 100}%`, borderRadius: 8, background: '#ECECE6', marginBottom: 16 }} />
           ))}
