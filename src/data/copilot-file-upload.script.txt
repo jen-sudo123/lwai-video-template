@@ -2,19 +2,17 @@ Microsoft Copilot can work with material you already have, like a screenshot, a 
 
 [pause] I've been brainstorming indicators for each level of our AI Fluency Matrix. I have a page of handwritten ideas, and I'd like Copilot to help me come up with a few more.
 
-[pause] For this demo, I'm working on my computer. I open Copilot Chat, click the plus icon next to the message box, and choose Upload images and files. Then I select the image of my notes... and check that it appears as an attachment.
+[pause] For this demo, I'm working on my computer. I open Copilot Chat, click the plus icon in the message box, and choose Upload images and files. Then I select the image of my notes... and check that it appears as an attachment.
 
 [pause] If you're working from your phone, open the Copilot app and tap the attachment button next to the message box. If you see a Camera option, select it, take a photo of the page, and confirm it to attach it to the chat. You can also take the photo with your phone's camera app, and then attach it from your photo library.
 
-[pause] Once the image is attached, I give Copilot a little context, and ask it to transcribe the page first.
-
-[pause] These are brainstorming notes for the indicators in an AI Fluency Matrix. Transcribe the text you can read, in the order it appears. Mark any words you can't make out as illegible. Keep the original wording.
+[pause] Once the image is attached, I tell Copilot these are brainstorming notes for an AI Fluency Matrix... and ask it to transcribe the page first. In the order it appears, in my original wording, with anything it can't read marked as illegible.
 
 [pause] Then I compare the transcription with the original. I look for words Copilot may have misread, lines it may have skipped, and anything it marked as unclear. If an important detail is missing or incorrect, I clarify it in the chat before moving on.
 
 [pause] Once I've checked the notes, I can ask Copilot to build on them.
 
-[pause] Using these notes, suggest three additional indicators for each level. Describe each one as a behavior someone could observe at work.
+[pause] I ask for three more indicators for each level... each one described as a behavior you could observe at work.
 
 [pause] I could also attach the current version of the matrix, and ask Copilot to use it alongside my notes, so the suggestions fit the existing levels.
 
