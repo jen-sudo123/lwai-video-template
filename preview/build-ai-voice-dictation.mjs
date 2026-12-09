@@ -58,8 +58,8 @@ const scenes = [
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 const secs = D / FPS;
 let page = fs.readFileSync('preview/page.tpl.html', 'utf8')
-  .replaceAll('Gemini Video Preview', 'Voice Conversation and Dictation · Video Preview')
-  .replace('<h1>Gemini</h1>', '<h1>Voice Conversation and Dictation</h1>')
+  .replaceAll('Gemini Video Preview', 'Voice AI as a Thinking Partner and Capturing Modality · Video Preview')
+  .replace('<h1>Gemini</h1>', '<h1>Voice AI as a Thinking Partner and Capturing Modality</h1>')
   .replace('28 scenes · 4:15 · 1920×1080', `${scenes.length} scenes · ${fmt(secs)} · 1920×1080`)
   .replace('max="255"', `max="${secs}"`).replace('0:00 / 4:15', `0:00 / ${fmt(secs)}`).replace('a.duration || 255', `a.duration || ${secs}`)
   .replace('with the eleven_v4 voiceover (Daan, 1 take)', 'with the eleven_v4 voiceover (Daan, 1 take)')

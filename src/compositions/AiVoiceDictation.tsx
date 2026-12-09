@@ -686,7 +686,7 @@ const AiVoiceDictationBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
 export const AiVoiceDictation: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => (
   <AbsoluteFill style={{ backgroundColor: '#fff' }}>
     <Sequence durationInFrames={AI_VOICE_DICTATION_TITLE_FRAMES}>
-      <TitleCardGreen label="VOICE" title="Voice Conversation and Dictation" />
+      <TitleCardGreen label="VOICE" title="Voice AI as a Thinking Partner and Capturing Modality" />
     </Sequence>
     <Sequence from={AI_VOICE_DICTATION_TITLE_FRAMES}>
       <AiVoiceDictationBody audioSrc={audioSrc} />
