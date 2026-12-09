@@ -1,0 +1,74 @@
+// Preview page for the custom GeminiAttachFiles composition (same <audio>-clock player as build.mjs).
+//   node preview/build-gemini-attach-files.mjs  ->  out/previews/gemini-attach-files.html
+import * as esbuild from 'esbuild';
+import { execFileSync } from 'child_process';
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+
+const ROOT = process.cwd();
+const out = path.resolve('out/previews/gemini-attach-files.html');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lwai-preview-'));
+const FPS = 30, TITLE = 90, DUR_S = 176.6;
+const D = TITLE + Math.ceil(DUR_S * FPS);
+const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
+
+// Images (staticFile paths) inlined as JPEG data URIs.
+const assets = {};
+for (const n of ['notes', 'phone-home', 'phone-menu', 'phone-menu-more']) {
+  const p = `gemini-attach-files/images/${n}.png`;
+  ff('-i', path.join(ROOT, 'public', p), '-vf', "scale='min(1400,iw)':-2", '-q:v', '3', `${tmp}/${n}.jpg`);
+  assets[p] = 'data:image/jpeg;base64,' + fs.readFileSync(`${tmp}/${n}.jpg`).toString('base64');
+}
+// VO, pre-padded with the title card's 3s so the <audio> clock matches composition frames.
+ff('-i', path.join(ROOT, 'public/audio/gemini-attach-files.mp3'), '-af', `adelay=${(TITLE / FPS) * 1000}:all=1,apad=pad_dur=2`, '-ac', '1', '-b:a', '160k', `${tmp}/vo.mp3`);
+const audio = fs.readFileSync(`${tmp}/vo.mp3`).toString('base64');
+
+const shim = path.resolve('preview/remotion-shim.ts');
+const entry = `
+import React, { useEffect, useRef } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Player } from '@remotion/player';
+import { GeminiAttachFiles } from ${JSON.stringify(path.resolve('src/compositions/GeminiAttachFiles'))};
+const D = ${D}, FPS = ${FPS};
+const App = () => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const a = document.getElementById('vo'); let raf = 0;
+    const tick = () => {
+      const f = Math.min(D - 1, Math.round(a.currentTime * FPS));
+      if (ref.current && ref.current.getCurrentFrame() !== f) ref.current.seekTo(f);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, []);
+  return <Player ref={ref} component={GeminiAttachFiles} inputProps={{ audioSrc: 'none' }}
+    durationInFrames={D} fps={FPS} compositionWidth={1920} compositionHeight={1080}
+    style={{ width: '100%', aspectRatio: '16 / 9' }} controls={false} />;
+};
+createRoot(document.getElementById('player')).render(<App />);`;
+await esbuild.build({
+  stdin: { contents: entry, loader: 'tsx', resolveDir: ROOT }, bundle: true, minify: true, format: 'iife', target: 'es2020',
+  define: { 'process.env.NODE_ENV': '"production"' }, outfile: `${tmp}/bundle.js`, logLevel: 'error',
+  plugins: [{ name: 'remotion-shim', setup(b) { b.onResolve({ filter: /^remotion$/ }, (a) => a.importer === shim ? undefined : { path: shim }); } }],
+});
+
+const labels = ['Title', 'Work starts messy', 'Attach it directly', 'The demo', 'The page', 'Mobile: + > Camera', 'Mobile: other sources',
+  'Desktop', 'Prompt 1: transcribe', 'Compare + fix', 'Prompt 2 + suggestions', 'Supporting files', 'File types + limits', 'Check your policy', 'Always check'];
+const starts = [0, 0, 8.9, 20.4, 28.1, 39.3, 51.5, 68.9, 81.9, 96.8, 107.5, 121.9, 137.7, 148.8, 161.6].map((s, i) => (i === 0 ? 0 : s + TITLE / FPS));
+const scenes = labels.map((l, i) => [Math.round(starts[i] * 100) / 100, l]);
+const secs = D / FPS;
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+const title = 'Gemini: Attach Files and Photos';
+let page = fs.readFileSync('preview/page.tpl.html', 'utf8')
+  .replaceAll('Gemini Video Preview', `${title} · Video Preview`).replace('<h1>Gemini</h1>', `<h1>${title}</h1>`)
+  .replace('28 scenes · 4:15 · 1920×1080', `${scenes.length} scenes · ${fmt(secs)} · 1920×1080`)
+  .replace('max="255"', `max="${secs}"`).replace('0:00 / 4:15', `0:00 / ${fmt(secs)}`).replace('a.duration || 255', `a.duration || ${secs}`)
+  .replace('window.GEM_ASSETS', 'window.LWAI_ASSETS')
+  .replace('__AUDIO__"', () => audio + '"')
+  .replace('__SCENES__', JSON.stringify(scenes)).replace('__ASSETS__', JSON.stringify(assets));
+page = page.replace('__BUNDLE__', () => fs.readFileSync(`${tmp}/bundle.js`, 'utf8').replace(/<\/script/g, '<\\/script'));
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, page);
+fs.rmSync(tmp, { recursive: true, force: true });
+console.log(`Preview: ${path.relative(ROOT, out)} (${(fs.statSync(out).size / 1048576).toFixed(1)} MB, ${fmt(secs)})`);
