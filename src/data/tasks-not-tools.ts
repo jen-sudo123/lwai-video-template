@@ -44,7 +44,7 @@ export const tasksNotTools: VideoData = {
       text: 'Most teams start in the wrong place:\nwith tools.',
       highlight: 'with tools.',
       animation: 'fade',
-      lineTimings: [at(0, 2.08), at(0, 5.0)],
+      lineTimings: [0, at(0, 5.0)],
       durationInFrames: dur(0),
     },
 
