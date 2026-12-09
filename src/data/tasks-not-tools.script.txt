@@ -16,13 +16,13 @@ When it comes to AI adoption, most teams start in the wrong place... with tools.
 
 [pause] A hybrid workflow lets you hand specific steps to AI, while decisions and review stay with the people responsible for the work.
 
-[pause] That said, even these limits are shifting. Tools like Claude Cowork and ChatGPT Work can now carry out multi-step tasks across apps and websites. Cost still makes that impractical for everything... but the line between human-only and AI-capable work is shrinking fast.
+[pause] That said, even these limits are shifting. Tools like Claude Cowork and ChatGPT's agent mode can now carry out multi-step tasks across apps and websites. Cost still makes that impractical for everything... but the line between human-only and AI-capable work is shrinking fast.
 
 [pause] So for now, the goal isn't to hand over the whole project. It's to pass work back and forth. Let AI handle the small, repeatable steps. Let people keep the judgment, the context, and the accountability.
 
 [pause] Once you start thinking in tasks, the next mistake is hunting for a specialized tool for each one.
 
-[pause] Most leaders can already do almost everything they need with a core platform like ChatGPT, Gemini, Copilot, or Claude. Yet most use only about 10 percent of what these platforms offer.
+[pause] Most leaders can already do almost everything they need with a core platform like ChatGPT, Gemini, Copilot, or Claude. Yet most use only a fraction of what these platforms offer.
 
 [pause] And over time, specialized tools get absorbed into them. ChatPDF was a breakout hit. Now, chatting with documents is built in everywhere. When ChatGPT added image creation, whole categories of third-party tools became unnecessary overnight.
 
