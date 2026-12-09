@@ -57,7 +57,7 @@ import { copilotInExcel } from './data/copilot-in-excel';
 import { geminiVideoGeneration } from './data/gemini-video-generation';
 import { judgingAi } from './data/judging-ai';
 import { failureModes } from './data/failure-modes';
-import { tasksNotTools } from './data/tasks-not-tools';
+import { TasksNotTools, TASKS_NOT_TOOLS_DURATION_S, TASKS_NOT_TOOLS_TITLE_FRAMES } from './compositions/TasksNotTools';
 import { draftCheck } from './data/draft-check';
 import { personalizationPart1 } from './data/personalization-part1';
 import { personalizationPart2 } from './data/personalization-part2';
@@ -911,13 +911,11 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="TasksNotTools"
-        component={Video}
-        durationInFrames={calculateTotalFrames(tasksNotTools.scenes)}
+        component={TasksNotTools}
+        durationInFrames={TASKS_NOT_TOOLS_TITLE_FRAMES + Math.ceil(TASKS_NOT_TOOLS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={tasksNotTools}
       />
     </>
   );
