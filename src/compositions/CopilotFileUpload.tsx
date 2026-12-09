@@ -909,7 +909,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
 export const CopilotFileUpload: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => (
   <AbsoluteFill style={{ backgroundColor: '#fff' }}>
     <Sequence durationInFrames={COPILOT_FILE_UPLOAD_TITLE_FRAMES}>
-      <TitleCardGreen label="MICROSOFT COPILOT" title="Upload files and images" />
+      <TitleCardGreen label="MICROSOFT COPILOT" title="Prompting with artifacts in Copilot" />
     </Sequence>
     <Sequence from={COPILOT_FILE_UPLOAD_TITLE_FRAMES}>
       <Body audioSrc={audioSrc} />

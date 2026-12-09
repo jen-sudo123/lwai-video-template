@@ -63,7 +63,7 @@ const scenes = [
 ].map(([t, l]) => [Math.round(t * 100) / 100, l]);
 const secs = D / FPS;
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-const title = 'Copilot: Upload Files and Images';
+const title = 'Prompting with Artifacts in Copilot';
 let page = fs.readFileSync('preview/page.tpl.html', 'utf8')
   .replaceAll('Gemini Video Preview', `${title} · Video Preview`).replace('<h1>Gemini</h1>', `<h1>${title}</h1>`)
   .replace('28 scenes · 4:15 · 1920×1080', `${scenes.length} scenes · ${fmt(secs)} · 1920×1080`)
