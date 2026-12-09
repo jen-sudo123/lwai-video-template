@@ -57,14 +57,14 @@ const Scene = makeScene(STARTS, 0.5);
 
 // ── Small concept pieces ────────────────────────────────────────────────────
 
-// Two-segment model picker; `adv` 0→1 slides the highlight from Fast to Advanced.
+// Two-segment model picker; `adv` 0→1 slides the highlight from Default to Advanced.
 const ModelSwitch: React.FC<{ adv: number; w?: number }> = ({ adv, w = 520 }) => {
   const half = (w - 12) / 2;
   return (
     <div className="kit-ui" style={{ position: 'relative', width: w, height: 84, borderRadius: 999, border: `2px solid ${LINE}`, background: '#F6F6F3', padding: 6, boxSizing: 'border-box' }}>
       <div style={{ position: 'absolute', top: 6, left: 6 + adv * half, width: half, height: 68, borderRadius: 999, background: adv > 0.5 ? LIME_SOFT : '#fff', border: `2px solid ${adv > 0.5 ? GREEN : LINE}`, boxSizing: 'border-box', boxShadow: '0 4px 12px rgba(0,0,0,.06)' }} />
       <div style={{ position: 'relative', display: 'flex', height: '100%' }}>
-        {['Fast', 'Advanced'].map((l, i) => (
+        {['Default', 'Advanced'].map((l, i) => (
           <div key={l} style={{ width: half, display: 'grid', placeItems: 'center', fontSize: 28, fontWeight: 600, color: (i === 1) === adv > 0.5 ? INK : MUTED }}>
             {l}
           </div>
