@@ -4,7 +4,7 @@ import { loadFont as loadSerif } from '@remotion/google-fonts/IBMPlexSerif';
 import { loadFont as loadSans } from '@remotion/google-fonts/PublicSans';
 import { LogoFooter } from '../Logo';
 import { TitleCardGreen } from '../scenes/TitleCardGreen';
-import { Arrow, BACK, Check, Cross, GREEN, INK, IN_OUT, KIT_CSS, LIME, LIME_SOFT, LINE, MUTED, RED, Spark, enter, makeScene, markStyle, prog } from '../kit';
+import { Arrow, BACK, Check, Cross, GREEN, INK, IN_OUT, KIT_CSS, LIME, LIME_SOFT, LINE, MUTED, RED, enter, makeScene, markStyle, prog } from '../kit';
 
 loadSerif();
 loadSans();
@@ -56,6 +56,13 @@ const Tile: React.FC<{ label: string; i: number; size?: number; style?: React.CS
     </div>
     <div style={{ fontSize: size * 0.13, fontWeight: 600, textAlign: 'center', lineHeight: 1.15, padding: '0 8px' }}>{label}</div>
   </div>
+);
+
+// Generic AI sparkle (brand-neutral; not any vendor's logo)
+const AiStar: React.FC<{ size?: number }> = ({ size = 40 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" style={{ flex: 'none' }}>
+    <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill={LIME} />
+  </svg>
 );
 
 const Person: React.FC<{ size?: number; color?: string }> = ({ size = 120, color = INK }) => (
@@ -417,7 +424,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
               ].map(([top, name, bg, at]) => (
                 <div key={name as string} style={{ position: 'absolute', left: 80, top: top as number, width: 1760, height: 140, borderRadius: 24, background: bg as string, ...enter(t, at as number, { x: -30, y: 0 }) }}>
                   <div className="kit-ui" style={{ position: 'absolute', left: 34, top: 40, display: 'flex', alignItems: 'center', gap: 14, fontSize: 40, fontWeight: 700 }}>
-                    {name === 'AI' ? <Spark size={44} /> : <Person size={50} />} {name as string}
+                    {name === 'AI' ? <AiStar size={44} /> : <Person size={50} />} {name as string}
                   </div>
                 </div>
               ))}
