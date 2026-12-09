@@ -845,7 +845,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
 export const GeminiAttachFiles: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => (
   <AbsoluteFill style={{ backgroundColor: '#fff' }}>
     <Sequence durationInFrames={GEMINI_ATTACH_TITLE_FRAMES}>
-      <TitleCardGreen label="GEMINI" title="Attach Files and Photos" />
+      <TitleCardGreen label="GEMINI" title="Prompting with Artifacts in Gemini" />
     </Sequence>
     <Sequence from={GEMINI_ATTACH_TITLE_FRAMES}>
       <Body audioSrc={audioSrc} />
