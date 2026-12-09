@@ -1,0 +1,33 @@
+When it comes to AI adoption, most teams start in the wrong place... with tools.
+
+[pause] Everyone is pitching the next big AI app, model, or feature. And leaders are left trying to make sense of it all. Which one should we use? Where should we invest? Do we really need all of these?
+
+[pause] This is Level 1 AI leadership. You know AI matters, but you're overwhelmed by choice, and unsure where to focus.
+
+[pause] The shift we need to make is simple. AI adoption isn't about chasing tools. It's about the tasks you're trying to get done... and choosing the right tool or feature to support them.
+
+[pause] A Stanford and Carnegie Mellon study on AI in the workplace put a name to what makes this possible: workflow literacy.
+
+[pause] Before you can bring AI into your work, you need to understand how that work actually gets done. What the steps are. Where the time goes. What needs judgment, and what's just repetition.
+
+[pause] With that understanding, you can make precise, high-leverage choices about where AI fits.
+
+[pause] The same study found that when people used AI to support specific steps in their workflow, they finished work about 24 percent faster. But when teams tried to automate entire tasks end to end, performance dropped. Tasks took nearly 18 percent longer.
+
+[pause] A hybrid workflow lets you hand specific steps to AI, while decisions and review stay with the people responsible for the work.
+
+[pause] That said, even these limits are shifting. Tools like Claude Cowork and ChatGPT Work can now carry out multi-step tasks across apps and websites. Cost still makes that impractical for everything... but the line between human-only and AI-capable work is shrinking fast.
+
+[pause] So for now, the goal isn't to hand over the whole project. It's to pass work back and forth. Let AI handle the small, repeatable steps. Let people keep the judgment, the context, and the accountability.
+
+[pause] Once you start thinking in tasks, the next mistake is hunting for a specialized tool for each one.
+
+[pause] Most leaders can already do almost everything they need with a core platform like ChatGPT, Gemini, Copilot, or Claude. Yet most use only about 10 percent of what these platforms offer.
+
+[pause] And over time, specialized tools get absorbed into them. ChatPDF was a breakout hit. Now, chatting with documents is built in everywhere. When ChatGPT added image creation, whole categories of third-party tools became unnecessary overnight.
+
+[pause] So when you evaluate any AI tool, ask one question. Does it offer a genuinely game-changing capability... or is it just a wrapper around a large language model? If it's the latter, your smartest move is to pick a core platform, and go deeper, not wider.
+
+[pause] In short: start with tasks, not tools. It's the most future-proof way to tap into AI.
+
+[pause] And to do that, you need workflow literacy... a clear understanding of how your work actually gets done.
