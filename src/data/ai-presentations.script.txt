@@ -1,0 +1,33 @@
+Every leader has lived the presentation tax. We build decks for decisions, decks for alignment, and decks for updates... often under deadlines, and often with very incomplete inputs.
+
+[pause] The time sink is real. In a 2020 survey of more than a thousand employees, people reported spending an average of seven hours a week in PowerPoint. And more than a third of that time went to formatting.
+
+[pause] Presentations are work we do all the time, and a lot of that work is low leverage. AI can help in two ways. First, the thinking: crafting the story. Second, producing the slides. The goal is to spend less time drafting and formatting... and more time getting the decision right.
+
+[pause] Here's a simple truth. A deck can look polished and still be hard to follow. Too many points. No spine to the story. Weak sequencing. Or the audience reaches the last slide and still doesn't know what you're asking them to do.
+
+[pause] This is where AI is especially useful. Give it raw notes or source material, and it can propose an outline, draft an executive summary, or show you where the argument needs more evidence. Ask it to compress a section that takes too long to get to the point... or expand one where you've skipped a step in the logic.
+
+[pause] Then, once the story is clear, AI can help you turn it into slides. It can suggest layouts, generate slides and custom visuals, keep the theme consistent, and handle quick rewrites. That's where a lot of the manual formatting comes off your plate.
+
+[pause] For the thinking, work in an AI chat. That's where you develop the outline, test the logic, and figure out what the audience needs to hear.
+
+[pause] For producing the slides, you have a few options. Stay in the same tool, if it can generate a deck. Use the AI built into your presentation software. Or use a dedicated tool that turns an outline or source documents into slides. The practical question is: where do you want to edit, share, and present the finished deck?
+
+[pause] The interfaces vary, but the underlying workflow is pretty consistent. Five steps.
+
+[short pause] One. Set a target. Who's the audience? What decision are you trying to drive? And what's the one action you want them to take?
+
+[short pause] Two. Provide inputs. Give the AI your notes, documents, and constraints. Tell it what to include and what to leave out, just like any good prompt.
+
+[short pause] Three. Get a slide-by-slide outline. Ask for the headline and intent of each slide... then stress-test it. Where's the evidence thin? What objections might come up? What would a skeptical executive challenge? You can even describe the people who'll be in the room.
+
+[short pause] Four. Generate the slides. Once the outline holds up, ask for layouts, visuals, and formatting help. This is where you might switch tools.
+
+[short pause] Five. Finalize with accountability. Verify the facts, check that the tone fits the audience, and make sure you own the message on every slide.
+
+[pause] Now, watch for the signals of bad output. Generic headlines. Lots of buzzwords. The sense that everything is important. And slides that look polished, but leave the audience with no clear ask.
+
+[pause] A quick test: read just the headlines. Can you follow the argument? Do you know what decision you're being asked to make?
+
+[pause] The payoff is a faster first draft and less time on manual formatting. Use that time to sharpen the recommendation and prepare for the questions you're likely to get. [warmly] The deck may be AI-assisted... but the judgment, and the consequences, remain yours.
