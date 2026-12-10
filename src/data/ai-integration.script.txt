@@ -1,0 +1,39 @@
+The most practical question you can answer about AI is a simple one... Where do I actually use AI in my day-to-day work? Until you can answer that clearly, everything else stays theoretical.
+
+[pause] On the Lead with AI Fluency Matrix, this is the shift from level one to level two. Level one is experimentation. You try AI occasionally, mostly out of curiosity. Level two is integration. AI stops being something you play with, and starts becoming part of how work actually gets done.
+
+[pause] Before we get into how to implement it, two mindset shifts matter.
+
+[pause] The first is a shift from AI as a tool... to AI as a team member. The top one percent of AI leaders we work with don't treat AI as a one-off utility they open from time to time. They treat it as a digital teammate. Something they work with regularly, and sometimes even assign responsibilities to.
+
+[pause] That leads to the second shift. High-fluency leaders don't think in terms of a single AI tool, or even a single AI assistant. They think in terms of a team of AI. Not dozens of products, but clearly defined AI roles, each aligned to a different part of their work.
+
+[pause] Put those two shifts together, and the question changes. It's no longer, which AI tool should I use today? It becomes, which part of my work deserves AI support... and what kind of AI is best suited for it?
+
+[pause] This is where our AI adoption framework comes in. G, E, D, R, T. Before you choose a tool or a feature, you choose the task.
+
+[pause] General. Does it rely on broadly understood context, rather than hidden or highly specialized knowledge?
+
+[short pause] Error-friendly. Can mistakes be reviewed and edited without serious consequences?
+
+[short pause] Digital. Does the work live in documents, messages, spreadsheets, or systems?
+
+[short pause] Repetitive. Does it show up often, or eat an outsized amount of your time?
+
+[short pause] Toil. Is it low-joy work you wouldn't miss doing yourself?
+
+[pause] Tasks that meet these criteria are strong candidates for AI. And once a task passes the filter, choosing the right AI becomes far simpler.
+
+[pause] If the task is fast thinking, drafting, or rewriting, a chat-based AI is usually enough.
+
+[short pause] If the work lives inside your emails or documents, AI built into those tools, like Gemini or Copilot, often makes more sense.
+
+[short pause] If the workflow repeats every week or every month, AI-powered automation may be the right fit.
+
+[short pause] If you need answers from across many internal documents, a retrieval-style AI, like NotebookLM, works well.
+
+[short pause] And if the work needs heavy comparison or structured analysis, look at analyst-style AI built for deep research.
+
+[pause] Level two AI leadership means AI is consistently built into your GEDRT work. AI prepares, organizes, and speeds up the steps... and then you step back in to apply judgment and give feedback.
+
+[pause] From there, the next shift is even bigger: rethinking entire workflows, now that AI is part of the system. But the foundation stays the same. [warmly] Know the work. Choose the right tasks. Match each task to the right kind of AI. And put AI directly into the flow of work.
