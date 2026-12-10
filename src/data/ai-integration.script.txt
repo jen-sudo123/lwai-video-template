@@ -30,7 +30,7 @@ The most practical question you can answer about AI is a simple one... Where do 
 
 [short pause] If the workflow repeats every week or every month, AI-powered automation may be the right fit.
 
-[short pause] If you need answers from across many internal documents, a retrieval-style AI, like NotebookLM, works well.
+[short pause] If you need answers from across many internal documents, a retrieval-style AI, like Gemini Notebook, works well.
 
 [short pause] And if the work needs heavy comparison or structured analysis, look at analyst-style AI built for deep research.
 
