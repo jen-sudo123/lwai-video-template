@@ -70,6 +70,7 @@ import { skills } from './data/skills';
 import { AiFluency, AI_FLUENCY_DURATION_S, AI_FLUENCY_TITLE_FRAMES } from './compositions/AiFluency';
 import { AiAgentic, AI_AGENTIC_DURATION_S, AI_AGENTIC_TITLE_FRAMES } from './compositions/AiAgentic';
 import { ChoosingWork, CHOOSING_WORK_DURATION_S, CHOOSING_WORK_TITLE_FRAMES } from './compositions/ChoosingWork';
+import { AiPresentations, AI_PRESENTATIONS_DURATION_S, AI_PRESENTATIONS_TITLE_FRAMES } from './compositions/AiPresentations';
 import { AutonomyDial, AUTONOMY_DIAL_DURATION_S, AUTONOMY_DIAL_TITLE_FRAMES } from './compositions/AutonomyDial';
 import { SmallestAgent, SMALLEST_AGENT_DURATION_S, SMALLEST_AGENT_VO_FROM } from './compositions/SmallestAgent';
 import { AdvancedModelsChatGPT, ADVANCED_MODELS_DURATION_S, ADVANCED_MODELS_TITLE_FRAMES } from './compositions/AdvancedModelsChatGPT';
@@ -734,6 +735,14 @@ export const RemotionRoot: React.FC = () => {
         id="AiAgentic"
         component={AiAgentic}
         durationInFrames={AI_AGENTIC_TITLE_FRAMES + Math.ceil(AI_AGENTIC_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiPresentations"
+        component={AiPresentations}
+        durationInFrames={AI_PRESENTATIONS_TITLE_FRAMES + Math.ceil(AI_PRESENTATIONS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
