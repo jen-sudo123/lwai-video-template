@@ -1,6 +1,6 @@
 Every leader has lived the presentation tax. We build decks for decisions, decks for alignment, and decks for updates... often under deadlines, and often with very incomplete inputs.
 
-[pause] The time sink is real. In a 2020 survey of more than a thousand employees, people reported spending an average of seven hours a week in PowerPoint. And more than a third of that time went to formatting.
+[pause] The time sink is real. Research shows people spend hours every week in PowerPoint... and a big share of that time goes to formatting alone.
 
 [pause] Presentations are work we do all the time, and a lot of that work is low leverage. AI can help in two ways. First, the thinking: crafting the story. Second, producing the slides. The goal is to spend less time drafting and formatting... and more time getting the decision right.
 
