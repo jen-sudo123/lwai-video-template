@@ -561,15 +561,16 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
                   border: job2 > 4 ? `3px solid ${LIME}` : 'none',
                   display: 'flex',
                   alignItems: 'center',
-                  padding: '0 30px',
+                  padding: job2 > 60 ? '0 30px' : 0,
                   fontSize: 28,
                   fontWeight: 600,
                   boxSizing: 'border-box',
                   overflow: 'hidden',
                   whiteSpace: 'nowrap',
+                  opacity: prog(t, 86.1, 0.3),
                 }}
               >
-                Job 2 · Everything after
+                <span style={{ opacity: prog(t, 86.8, 0.5) }}>Job 2 · Everything after</span>
               </div>
               <div style={{ position: 'absolute', left: job1 + 40, top: 150, display: 'flex', gap: 22 }}>
                 {[
