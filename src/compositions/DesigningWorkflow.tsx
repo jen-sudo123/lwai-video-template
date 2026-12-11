@@ -953,7 +953,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
 export const DesigningWorkflow: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => (
   <AbsoluteFill style={{ backgroundColor: '#fff' }}>
     <Sequence durationInFrames={DESIGNING_WORKFLOW_TITLE_FRAMES}>
-      <TitleCardGreen label="DAY 4" title="Designing the workflow" />
+      <TitleCardGreen title="GED-RT: Prioritizing AI Workflows" />
     </Sequence>
     <Sequence from={DESIGNING_WORKFLOW_TITLE_FRAMES}>
       <Body audioSrc={audioSrc} />
