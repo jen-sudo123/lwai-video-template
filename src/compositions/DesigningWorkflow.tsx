@@ -791,7 +791,7 @@ const SceneLevel2: React.FC<{ t: number }> = ({ t }) => (
   <>
     <div className="kit-label" style={abs(80, 90, enter(t, 182.9, { y: 12 }))}>Level 2 · Collaboration</div>
     <div className="kit-h2" style={abs(80, 150, { width: 1760, ...enter(t, 183.4, { y: 20 }) })}>
-      AI is <span className="kit-mark" style={markStyle(t, 185.6)}>consistently integrated</span> in your GED-RT work.
+      AI is a <span className="kit-mark" style={markStyle(t, 185.6)}>consistent collaborator</span> in your GED-RT work.
     </div>
     <Lane tl={t} y={600} />
     <div className="kit-body" style={abs(80, 800, { width: 1760, textAlign: 'center', fontSize: 34, color: MUTED, ...enter(t, 194.2, { y: 10 }) })}>

@@ -18,7 +18,7 @@ Tasks that meet those criteria are strong candidates for AI involvement. And onc
 
 If the task requires fast thinking, drafting, or rewriting, a chat-based AI is usually enough. If the task lives inside emails or documents, AI embedded where you already work makes more sense. So we're thinking here Gemini, we're thinking here Copilot. If it's the same workflow every week or every month, automation with AI may be appropriate. If the task involves answering questions from many internal documents, you may need a retrieval style AI, such as Gemini Notebook. And if the work is heavy on comparison or structured analysis, an analyst style AI could be the right fit, like deep research tools.
 
-Level two AI leadership means that AI is consistently integrated in your GED-RT work, preparing, organizing, and accelerating steps before you, as the leader, need to step back in to judge and feedback.
+Level two AI leadership means that AI is a consistent collaborator in your GED-RT work, preparing, organizing, and accelerating steps before you, as the leader, need to step back in to judge and feedback.
 
 And from here, the next shift is even bigger. We're gonna be rethinking the entire workflow itself now that AI is part of the system.
 
