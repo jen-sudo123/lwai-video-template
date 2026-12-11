@@ -215,7 +215,7 @@ const SceneQuestion: React.FC<{ t: number }> = ({ t }) => {
 };
 
 const SceneFluency: React.FC<{ t: number }> = ({ t }) => {
-  const names = ['Experimentation', 'Integration'];
+  const names = ['Experimentation', 'Collaboration'];
   const on1 = prog(t, 16.8, 0.5);
   const on2 = prog(t, 19.46, 0.5);
   const thread = prog(t, 25.26, 1.6, IN_OUT);
@@ -789,7 +789,7 @@ const Lane: React.FC<{ tl: number; y: number; shuffle?: number; order?: number[]
 
 const SceneLevel2: React.FC<{ t: number }> = ({ t }) => (
   <>
-    <div className="kit-label" style={abs(80, 90, enter(t, 182.9, { y: 12 }))}>Level 2 · Integration</div>
+    <div className="kit-label" style={abs(80, 90, enter(t, 182.9, { y: 12 }))}>Level 2 · Collaboration</div>
     <div className="kit-h2" style={abs(80, 150, { width: 1760, ...enter(t, 183.4, { y: 20 }) })}>
       AI is <span className="kit-mark" style={markStyle(t, 185.6)}>consistently integrated</span> in your GED-RT work.
     </div>

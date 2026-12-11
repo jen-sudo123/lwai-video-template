@@ -1,0 +1,25 @@
+The most practical question we should answer about AI is this: where do I actually use AI in my day-to-day work? And until you can answer that question clearly, everything else stays very theoretical.
+
+On the Lead with AI Fluency matrix, this is the shift from experimentation in level one to real collaboration in level two. AI stops being something that you try occasionally and starts becoming part of how work actually gets done.
+
+But before we get to the how of implementing AI, we need to make two major shifts in how we think about it.
+
+The first shift is from AI as a tool to AI as a team member. Top one percent AI leaders we've worked with don't think of AI as a one-off tool that they use from time to time, but they see it as a digital teammate, something or maybe even someone that they collaborate with.
+
+And that also leads to our second big shift. Instead of thinking in terms of one AI tool or team member, high AI fluency leaders think in terms of teams of AI, not again as dozens of products, but as AI roles aligned to different parts of their work.
+
+These two shifts together change the question from which AI tool should I be using today to which part of my work and workflows deserve AI support and what kind of AI is best for it?
+
+And this all leads to our framework for AI adoption, which is GED-RT. Before choosing a tool or a feature, you need to choose the task, and the GED-RT framework helps you by asking:
+
+Is it G, general, not dependent on any hidden or highly specialized context or skills? Is it E, error-friendly, meaning that mistakes are reviewable and editable? Is it D, digital? Is it happening in documents, messages, spreadsheets, and systems? Is it R, something that shows up often or that you otherwise spend outsized amounts of time on? And is it T, toil, low joy work that you wouldn't miss doing yourself?
+
+Tasks that meet those criteria are strong candidates for AI involvement. And once a task passes that filter, choosing the AI tool or feature becomes much simpler.
+
+If the task requires fast thinking, drafting, or rewriting, a chat-based AI is usually enough. If the task lives inside emails or documents, AI embedded where you already work makes more sense. So we're thinking here Gemini, we're thinking here Copilot. If it's the same workflow every week or every month, automation with AI may be appropriate. If the task involves answering questions from many internal documents, you may need a retrieval style AI, such as Gemini Notebook. And if the work is heavy on comparison or structured analysis, an analyst style AI could be the right fit, like deep research tools.
+
+Level two AI leadership means that AI is consistently integrated in your GED-RT work, preparing, organizing, and accelerating steps before you, as the leader, need to step back in to judge and feedback.
+
+And from here, the next shift is even bigger. We're gonna be rethinking the entire workflow itself now that AI is part of the system.
+
+But the foundation remains this: know the work, choose the right tasks, match the tasks to the right kind of AI, and then place AI into the flow.
