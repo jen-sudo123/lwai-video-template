@@ -4,22 +4,24 @@ import { loadFont as loadSerif } from '@remotion/google-fonts/IBMPlexSerif';
 import { loadFont as loadSans } from '@remotion/google-fonts/PublicSans';
 import { LogoFooter } from '../Logo';
 import { TitleCardGreen } from '../scenes/TitleCardGreen';
+import { VO_WARP } from './designing-workflow-warp';
 import { BACK, Check, Cross, FileIcon, GREEN, INK, IN_OUT, KIT_CSS, LIME, LIME_SOFT, LINE, MUTED, RED, clamp, enter, makeScene, markStyle, prog, typed } from '../kit';
 
 loadSerif();
 loadSans();
 
 // Day 4 · Designing the workflow. Built from the transcript only (storyboard:
-// src/data/day4-designing-the-workflow.storyboard.md). VO: public/audio/day4-designing-the-workflow.mp3 (218.41s).
+// src/data/day4-designing-the-workflow.storyboard.md). VO: public/audio/day4-designing-the-workflow.mp3 (229.72s, Daan, eleven_v4).
 // Every cue is in SECONDS of the VO, from the word timestamps in src/data/day4-designing-the-workflow.transcript.json.
 // A 90-frame green title card precedes the VO.
 //
 // One visual thread: a leader's week of task cards -> two mindset shifts -> GED-RT filter -> matched to a team of AI -> placed in a workflow.
 
-export const DESIGNING_WORKFLOW_DURATION_S = 218.41;
+export const DESIGNING_WORKFLOW_DURATION_S = 229.72;
 export const DESIGNING_WORKFLOW_TITLE_FRAMES = 90;
 
-export const DESIGNING_WORKFLOW_SCENES: [number, string][] = [
+// Scene starts in CUE seconds (the first VO's clock, which every cue below is written in).
+const SCENE_CUES: [number, string][] = [
   [0, 'Where do I use AI?'],
   [13.3, 'Level 1 to Level 2'],
   [28.1, 'Two shifts'],
@@ -34,7 +36,37 @@ export const DESIGNING_WORKFLOW_SCENES: [number, string][] = [
   [197.5, 'The next shift'],
   [205.5, 'The foundation'],
 ];
-const Scene = makeScene(DESIGNING_WORKFLOW_SCENES.map((s) => s[0]));
+const Scene = makeScene(SCENE_CUES.map((s) => s[0]));
+
+// The VO was re-recorded after the cues were written. VO_WARP maps each word of the current VO (seconds)
+// to the same word in the first one, so `t` below stays in cue seconds and every reveal lands on its word.
+const warp = (x: number, pairs: [number, number][]) => {
+  if (x <= pairs[0][0]) return pairs[0][1] + (x - pairs[0][0]);
+  for (let i = 1; i < pairs.length; i++) {
+    const [a0, b0] = pairs[i - 1], [a1, b1] = pairs[i];
+    if (x <= a1) return b0 + ((x - a0) / (a1 - a0)) * (b1 - b0);
+  }
+  const [aL, bL] = pairs[pairs.length - 1];
+  return bL + (x - aL);
+};
+const toCue = (voSeconds: number) => warp(voSeconds, VO_WARP);
+
+// Scene starts in VO seconds (for the preview's scene list). Regenerated with the warp table.
+export const DESIGNING_WORKFLOW_SCENES: [number, string][] = [
+  [0.0, 'Where do I use AI?'],
+  [14.66, 'Level 1 to Level 2'],
+  [31.82, 'Two shifts'],
+  [39.59, 'Shift 1: tool to team member'],
+  [59.15, 'Shift 2: a team of AI'],
+  [77.53, 'The question changes'],
+  [91.5, 'GED-RT'],
+  [106.96, 'The five questions'],
+  [138.95, 'The filter'],
+  [150.38, 'Task to AI'],
+  [192.43, 'Level 2 in practice'],
+  [209.15, 'The next shift'],
+  [218.57, 'The foundation'],
+];
 
 // ---------- small pieces ----------
 
@@ -252,7 +284,7 @@ const SceneFluency: React.FC<{ t: number }> = ({ t }) => {
       <svg width={1920} height={1080} style={{ position: 'absolute', left: 0, top: 0 }}>
         <path d={`M ${250} ${600 - 160} C ${330} ${330}, ${520} ${300}, ${580} ${600 - 230}`} fill="none" stroke={GREEN} strokeWidth={5} strokeLinecap="round" strokeDasharray="460" strokeDashoffset={460 * (1 - prog(t, 18.6, 0.9, IN_OUT))} />
         <line x1={80} y1={790} x2={1840} y2={790} stroke={LINE} strokeWidth={6} strokeLinecap="round" opacity={prog(t, 21.7)} />
-        <line x1={80} y1={790} x2={80 + 1760 * thread} y2={790} stroke={LIME} strokeWidth={10} strokeLinecap="round" />
+        {thread > 0.01 && <line x1={80} y1={790} x2={80 + 1760 * thread} y2={790} stroke={LIME} strokeWidth={10} strokeLinecap="round" />}
         {[0.12, 0.47, 0.83].map((f, i) => (
           <circle key={f} cx={80 + 1760 * f} cy={790} r={14 * prog(t, 23.7 + i * 0.25, 0.4, BACK)} fill={LIME} opacity={1 - thread * 0.0} />
         ))}
@@ -899,7 +931,7 @@ const SceneFoundation: React.FC<{ t: number }> = ({ t }) => {
 const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const t = frame / fps;
+  const t = toCue(frame / fps);
   const scenes = [SceneQuestion, SceneFluency, SceneTwoShifts, SceneShift1, SceneShift2, SceneQuestionChanges, SceneGedrt, SceneCriteria, SceneFilter, SceneMatch, SceneLevel2, SceneNext, SceneFoundation];
   return (
     <AbsoluteFill style={{ backgroundColor: '#fff' }}>
