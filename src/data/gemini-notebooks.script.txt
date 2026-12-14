@@ -1,0 +1,47 @@
+A notebook in Gemini is a dedicated workspace for a piece of work you'll come back to. It brings your chats, reference files, and instructions together... so Gemini has the context it needs when you pick the work up again.
+
+[pause] You'll see two similar names. Notebooks in Gemini is the feature inside the Gemini app, where you can chat with your sources and use Gemini's other tools as you work. Gemini Notebook, formerly NotebookLM, is the standalone app for exploring sources and creating things like Audio Overviews.
+
+[pause] The same notebook syncs between the two apps, so you can start working in Gemini and pick it up later in Gemini Notebook.
+
+[pause] What stands out about a notebook inside Gemini is that you can work from the same sources and instructions as the task changes. You might draft an update, turn it into talking points... or come back next week with fresh notes.
+
+[pause] Let's see how that works by building Larry, a reusable assistant for weekly leadership updates.
+
+[pause] Every week, I pull together a short update for the leadership team. The facts change... but the audience and the format stay the same.
+
+[pause] I'll open Notebooks in the Gemini sidebar, select New notebook, and name it Larry, The Weekly Leadership Update.
+
+[pause] You'll see two options here. I'll keep Organize your ideas selected, since I want to group related chats and work with my own reference materials. Then I'll click Create notebook.
+
+[pause] Next, I'll click Add sources. Here, I can upload files from my computer, add documents from Google Drive, include websites, or paste text directly.
+
+[pause] For this example, I'll upload two files. Last week's update shows Gemini the tone and level of detail I want. This week's team notes give it the facts for the new draft.
+
+[pause] Then I'll open the three-dot menu in the top-right corner and select Notebook settings. This is where I save the instructions I want Gemini to follow each week.
+
+[pause] I'll ask it to write a leadership update in under 200 words, with three sections: progress, risks, and decisions needed. I'll tell it to use the previous update as a style reference, take the current facts from the latest notes, and flag any details I need to confirm. Then I'll click Save.
+
+[pause] Now I can ask for the draft in one sentence. Draft this week's leadership update using This Week's Team Notes... and use Previous Leadership Update as a style reference.
+
+[pause] Gemini follows the structure I saved in the notebook instructions, and draws on the reference materials I've provided.
+
+[pause] Before I use the draft, I'll check it against the notes. The team needs approval for a backup reviewer by Friday, so I'll make sure the draft states that decision clearly... and gets the deadline right.
+
+[pause] The following week, I'll reopen Larry from the sidebar, click Sources, and add the new notes. Then I'll start a new chat and ask: Draft the next leadership update, using Next Week's Team Notes as the source for current facts.
+
+[pause] This time, the backup reviewer has already been approved, and all six lessons have passed review. Gemini has picked up those changes... and correctly identified that there are no outstanding decisions this week.
+
+[pause] The instructions and style example are already there, so I can focus on what changed, without explaining the task again.
+
+[pause] I can also open Larry in the standalone Gemini Notebook app, by clicking the Gemini Notebook icon in the top-right corner. My reference materials are already here, because the notebook syncs between the two apps.
+
+[pause] From here, I can explore the same information in different ways. For example, I could generate an Audio Overview, to listen to the key developments before a leadership meeting.
+
+[pause] A few practical things to keep in mind.
+
+[pause] First, keep your sources organized. For a notebook you use every week, put the date on each set of notes, and name the latest file in your prompt. That makes it easier for Gemini to tell the decisions that are still open from the ones already resolved.
+
+[pause] Second, know the current sharing limits. For now, notebooks that contain Gemini chats are private, and can't be shared with colleagues. So Larry works as your personal reusable assistant... but you can't share it with your team yet.
+
+[pause] Finally, be mindful of what you upload. When you work with company information, always check your organization's data policies, and what you're allowed to share with Gemini.
