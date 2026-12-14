@@ -18,7 +18,7 @@ const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
 
 // Media
 const assets = {};
-const imgs = [...Array.from({ length: 11 }, (_, i) => `gemini-deep-research/images/${String(i + 1).padStart(2, '0')}.jpg`), 'gemini-deep-research/images/bg.webp'];
+const imgs = [...Array.from({ length: 13 }, (_, i) => `gemini-deep-research/images/${String(i + 1).padStart(2, '0')}.jpg`), 'gemini-deep-research/images/bg.webp'];
 imgs.forEach((p, i) => {
   ff('-i', path.join(ROOT, 'public', p), '-vf', "scale='min(1600,iw)':-2", '-q:v', '4', `${tmp}/${i}.jpg`);
   assets[p] = 'data:image/jpeg;base64,' + fs.readFileSync(`${tmp}/${i}.jpg`).toString('base64');

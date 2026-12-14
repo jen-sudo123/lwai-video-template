@@ -46,7 +46,8 @@ loadSans();
 // One clock: t = VO seconds (audio/gemini-deep-research.mp3, Daan on ElevenLabs v4, 289.92s of speech). Every cue
 // is the start second of the word it names, from src/data/gemini-deep-research.transcript.json.
 // A 90-frame green title card opens the video; the VO and every scene start after it.
-// Screenshots: gemini-deep-research/images/01..11.jpg (2880x1556). 09-11 are already zoomed into the Canvas panel.
+// Screenshots: gemini-deep-research/images/01..11.jpg (2880x1556); 12.jpg (1784x1004, Share & Export) and 13.jpg
+// (1728x804, Create menu) are Canvas-panel captures at their own size. 09 and 10 are no longer used.
 // The screenshots already contain the presenter's cursor, so screenshot scenes use camera + rings, not the kit cursor.
 //
 //  #  scene                                 start   VO cue
@@ -63,10 +64,10 @@ loadSans();
 //  10 [07] Start research + timing          144.10  "I click Start research. A report typically…" STEP 8
 //  11 [08] Show thinking / Sources browsed  156.70  "While it runs…"                          STEP 9
 //  12 Canvas panel opens                    166.10  "Once the report is ready…"
-//  13 [11] Recommendation + citation check  172.80  "I'll go straight to the recommendation…"
+//  13 [12] Recommendation + citation check  172.80  "I'll go straight to the recommendation…"
 //  14 Revise: condense to one page          183.20  "I can also ask Gemini to revise…"
-//  15 [10] Share & Export                   194.50  "When I'm ready to share…"                STEP 10-11
-//  16 [09] Create > Audio Overview          211.10  "And if I'd prefer to listen…"           STEP 12
+//  15 [12] Share & Export                   194.50  "When I'm ready to share…"                STEP 10-11
+//  16 [13] Create > Audio Overview          211.10  "And if I'd prefer to listen…"           STEP 12
 //  17 Four things to keep in mind           218.40  "A few things to keep in mind…"
 //  18 1 Continue the research               222.10  "First, you can continue the research…"
 //  19 2 Visual content                      239.90  "Second, you can turn research into visual content…"
@@ -100,8 +101,10 @@ const Shot: React.FC<{
   left?: number;
   top?: number;
   width?: number;
-}> = ({ t, start, n, ...rest }) => (
-  <AppWindow t={t} start={start} src={shot(n)} imgW={IMG_W} imgH={IMG_H} title="gemini.google.com" {...rest} />
+  imgW?: number;
+  imgH?: number;
+}> = ({ t, start, n, imgW = IMG_W, imgH = IMG_H, ...rest }) => (
+  <AppWindow t={t} start={start} src={shot(n)} imgW={imgW} imgH={imgH} title="gemini.google.com" {...rest} />
 );
 
 // Small UI helpers for the concept scenes
@@ -582,11 +585,13 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         <Shot
           t={t}
           start={172.8}
-          n="11"
+          n="12"
+          imgW={1784}
+          imgH={1004}
           left={80}
-          top={110}
+          top={150}
           width={1080}
-          rings={[{ at: 173.92, x: 100, y: 1290, w: 2560, h: 250, spot: true }]}
+          rings={[{ at: 173.92, x: 108, y: 474, w: 1414, h: 92, spot: true }]}
         />
         <div style={{ position: 'absolute', left: 1220, top: 120, width: 620, zIndex: 5 }}>
           <div className="kit-label" style={enter(t, 173.0, { y: 14 })}>Go to the recommendation</div>
@@ -679,12 +684,15 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         <Shot
           t={t}
           start={194.5}
-          n="10"
-          cam={[{ at: 197.2, x: 1700, y: 760, s: 1.35, dur: 1.2 }]}
+          n="12"
+          imgW={1784}
+          imgH={1004}
+          width={1400}
+          cam={[{ at: 197.2, x: 1230, y: 250, s: 1.7, dur: 1.2 }]}
           rings={[
-            { at: 198.32, until: 201.1, x: 1140, y: 256, w: 1124, h: 872 },
-            { at: 201.36, until: 203.9, x: 1140, y: 496, w: 1124, h: 192, spot: true },
-            { at: 204.08, x: 1160, y: 696, w: 1104, h: 192, spot: true },
+            { at: 198.32, until: 201.1, x: 1112, y: 48, w: 274, h: 62 },
+            { at: 201.36, until: 203.9, x: 1046, y: 188, w: 334, h: 62, spot: true },
+            { at: 204.08, x: 1046, y: 252, w: 334, h: 62, spot: true },
           ]}
           steps={[{ at: 198.32, text: 'Share & Export, Export to Docs' }, { at: 204.08, text: 'Export to Notebook' }]}
           stepStart={13}
@@ -696,11 +704,13 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         <Shot
           t={t}
           start={211.1}
-          n="09"
-          cam={[{ at: 213.6, x: 2100, y: 760, s: 1.35, dur: 1.2 }]}
+          n="13"
+          imgW={1728}
+          imgH={804}
+          cam={[{ at: 213.6, x: 1300, y: 260, s: 1.6, dur: 1.2 }]}
           rings={[
-            { at: 215.2, until: 216.9, x: 1412, y: 0, w: 1388, h: 1420 },
-            { at: 217.04, x: 1412, y: 840, w: 1388, h: 192, spot: true },
+            { at: 215.2, until: 216.9, x: 1368, y: 14, w: 180, h: 60 },
+            { at: 217.04, x: 1056, y: 376, w: 484, h: 62, spot: true },
           ]}
           steps={[{ at: 215.2, text: 'Create, then Audio Overview' }]}
           stepStart={15}
