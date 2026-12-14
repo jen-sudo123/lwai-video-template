@@ -23,7 +23,6 @@ import {
   Spark,
   Toggle,
   enter,
-  lerpKeys,
   makeScene,
   markStyle,
   prog,
@@ -39,8 +38,8 @@ loadMono('normal', { weights: ['400', '500'], subsets: ['latin'] });
 // Daan on ElevenLabs v4, 263.9s), taken from src/data/claude-projects-larry.transcript.json.
 // A 90-frame green title card opens the video; the VO and every scene start after it.
 //
-// Screenshots (claude-projects-larry/images/0x-*.png, 1920x958) play in an AppWindow; steps with no
-// screenshot (new-project form, coordinator, access levels, chat test) are UI mocks.
+// Screenshots (claude-projects-larry/images/0x-*.png, 1920x958) play in an AppWindow. Every UI step uses a
+// real screenshot; concept scenes are diagrams, not mock UIs.
 //
 //  #  scene                               start   VO cue
 //  1  A home for recurring work           0.00    "If there's work you do every week…"
@@ -141,52 +140,9 @@ const Chip: React.FC<{ kind: 'instr' | 'files'; small?: boolean; style?: React.C
   </div>
 );
 
-// A mock cursor in plain screen pixels (for UI mocks that are not screenshots).
-type CurKey = { at: number; x: number; y: number; click?: boolean; dur?: number };
-const MockCursor: React.FC<{ t: number; keys: CurKey[] }> = ({ t, keys }) => {
-  const c = lerpKeys(t, keys, { x: keys[0].x, y: keys[0].y }, ['x', 'y'], 0.8);
-  const op = prog(t, keys[0].at - 0.4, 0.3);
-  const last = keys.filter((k) => k.click && t >= k.at + (k.dur ?? 0.8)).pop();
-  const ct = last ? t - (last.at + (last.dur ?? 0.8)) : 99;
-  const press = ct < 0.25 ? 1 - 0.18 * Math.sin((ct / 0.25) * Math.PI) : 1;
-  return (
-    <div style={{ position: 'absolute', left: c.x, top: c.y, opacity: op, zIndex: 30, pointerEvents: 'none' }}>
-      {ct < 0.6 && (
-        <div style={{ position: 'absolute', left: -36 * (0.3 + ct * 1.6), top: -36 * (0.3 + ct * 1.6), width: 72 * (0.3 + ct * 1.6), height: 72 * (0.3 + ct * 1.6), borderRadius: '50%', border: `4px solid ${LIME}`, opacity: 1 - ct / 0.6 }} />
-      )}
-      <svg width="40" height="40" viewBox="0 0 24 24" style={{ transform: `scale(${press})`, transformOrigin: '2px 2px', filter: 'drop-shadow(0 3px 4px rgba(0,0,0,.3))' }}>
-        <path d="M3 2l15.5 9.2-6.6 1.4 3.8 7.3-2.9 1.5-3.8-7.3-4.9 4.6z" fill="#111" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
-      </svg>
-    </div>
-  );
-};
-
-// A generic app frame for mocks (same chrome as AppWindow).
-const MockFrame: React.FC<{ t: number; at: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ t, at, style, children }) => (
-  <div style={{ position: 'absolute', borderRadius: 18, overflow: 'hidden', background: '#fff', boxShadow: '0 30px 80px rgba(20,40,10,.18), 0 0 0 2px #E6E8E1', ...enter(t, at, { y: 30 }), ...style }}>
-    <div style={{ height: 40, background: '#F4F5F1', borderBottom: '1px solid #E3E5DE', display: 'flex', alignItems: 'center', padding: '0 18px', gap: 9 }}>
-      {['#E46B5F', '#E8BC4A', '#62BF55'].map((col) => (
-        <div key={col} style={{ width: 13, height: 13, borderRadius: '50%', background: col }} />
-      ))}
-      <div style={{ fontFamily: 'Public Sans', marginLeft: 24, padding: '4px 18px', background: '#fff', border: '1px solid #E3E5DE', borderRadius: 8, fontSize: 16, color: MUTED }}>claude.ai</div>
-    </div>
-    <div style={{ position: 'relative', height: 'calc(100% - 40px)' }}>{children}</div>
-  </div>
-);
-
 const Btn: React.FC<{ children: React.ReactNode; dark?: boolean; on?: boolean; style?: React.CSSProperties }> = ({ children, dark, on, style }) => (
   <div className="kit-ui" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, padding: '12px 24px', borderRadius: 12, fontSize: 24, fontWeight: 600, background: dark ? INK : on ? LIME_SOFT : '#fff', color: dark ? '#fff' : INK, border: `2px solid ${dark ? INK : on ? GREEN : LINE}`, ...style }}>
     {children}
-  </div>
-);
-
-const Field: React.FC<{ label: string; value: string; caret?: boolean; h?: number; active?: boolean }> = ({ label, value, caret, h = 64, active }) => (
-  <div className="kit-ui" style={{ marginBottom: 26 }}>
-    <div style={{ fontSize: 22, fontWeight: 600, marginBottom: 10 }}>{label}</div>
-    <div style={{ minHeight: h, boxSizing: 'border-box', padding: '16px 20px', borderRadius: 12, background: '#F6F6F3', border: `2px solid ${active ? '#7BA7E0' : LINE}`, fontSize: 25, lineHeight: 1.4 }}>
-      {value}
-      {caret && <span style={{ display: 'inline-block', width: 2, height: 28, background: INK, marginLeft: 2, verticalAlign: -5 }} />}
-    </div>
   </div>
 );
 
@@ -302,54 +258,33 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         </div>
       </Scene>
 
-      {/* 4 — New project (mock) */}
+      {/* 4 — New project */}
       <Scene t={t} index={3} pad={false}>
-        <MockFrame t={t} at={38.3} style={{ left: 180, top: 70, width: 1560, height: 800 }}>
-          <div style={{ display: 'flex', height: '100%' }}>
-            <div className="kit-ui" style={{ width: 300, background: '#F7F7F4', borderRight: `1px solid ${LINE}`, padding: '28px 20px', boxSizing: 'border-box', fontSize: 24 }}>
-              {['New chat', 'Chats', 'Projects', 'Artifacts'].map((it) => (
-                <div key={it} style={{ padding: '12px 16px', borderRadius: 10, marginBottom: 6, background: it === 'Projects' && t >= 39.2 ? LIME_SOFT : 'transparent', fontWeight: it === 'Projects' && t >= 39.2 ? 600 : 400 }}>{it}</div>
-              ))}
-            </div>
-            <div style={{ flex: 1, padding: '44px 70px', position: 'relative' }}>
-              {t < 41.4 ? (
-                <div style={enter(t, 39.4, { y: 16 })}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <div className="kit-h3">Projects</div>
-                    <Btn dark>+ New project</Btn>
-                  </div>
-                  {['Board prep', 'Quarterly planning'].map((p) => (
-                    <div key={p} className="kit-card kit-ui" style={{ marginTop: 22, padding: '22px 26px', fontSize: 26, display: 'flex', alignItems: 'center', gap: 14 }}>
-                      <FolderIcon size={32} /> {p}
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div style={enter(t, 41.4, { y: 16, dur: 0.5 })}>
-                  <div className="kit-h3" style={{ marginBottom: 34 }}>Create a project</div>
-                  <Field label="What are you working on?" value={typed(t, 43.2, PROJECT, 1.8)} caret={t >= 42.3 && t < 46.4} active={t < 46.4} />
-                  <Field
-                    label="What are you trying to achieve?"
-                    h={110}
-                    value={typed(t, 46.64, 'Turn weekly notes into a concise leadership update with decisions, risks and next steps.', 1.9)}
-                    caret={t >= 46.4}
-                    active={t >= 46.4}
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-        </MockFrame>
-        <MockCursor
+        <AppWindow
+          imgH={IMG_H}
           t={t}
-          keys={[
-            { at: 38.4, x: 900, y: 600 },
-            { at: 38.4, x: 300, y: 296, click: true, dur: 0.9 },
-            { at: 40.1, x: 1640, y: 172, click: true, dur: 0.8 },
-            { at: 42.0, x: 1300, y: 330, dur: 0.6 },
+          start={38.22}
+          src={shot('01-project')}
+          cam={[
+            { at: 38.22, x: 700, y: 200, s: 1.4, dur: 0.01 },
+            { at: 42.0, x: 700, y: 110, s: 2.1, dur: 1.0 },
+          ]}
+          cursor={[
+            { at: 38.3, x: 500, y: 300 },
+            { at: 38.6, x: 82, y: 24, click: true, dur: 0.9 },
+            { at: 42.3, x: 860, y: 140, dur: 0.8 },
+          ]}
+          rings={[
+            { at: 38.72, until: 41.8, x: 50, y: 10, w: 64, h: 24 },
+            { at: 43.2, until: 46.5, x: 400, y: 66, w: 432, h: 40, spot: true },
+            { at: 46.64, x: 400, y: 107, w: 594, h: 24, spot: true },
+          ]}
+          steps={[
+            { at: 38.72, text: 'Projects → New project' },
+            { at: 43.2, text: 'Name: Larry - The weekly leadership update' },
+            { at: 46.64, text: 'Add a short description' },
           ]}
         />
-        <Caption t={t} items={[{ at: 38.72, text: 'Projects → New project' }, { at: 43.2, text: 'Name it and add a short description' }]} />
       </Scene>
 
       {/* 5 — Project coordinator */}
@@ -358,12 +293,8 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           <div>
             <div className="kit-label" style={enter(t, 49.8, { y: 14 })}>Project coordinator</div>
             <div className="kit-h2" style={enter(t, 50.0, { dur: 0.8, y: 30 })}>Splits bigger tasks into parallel pieces.</div>
-            <div className="kit-card kit-ui" style={{ marginTop: 50, padding: '26px 30px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', ...enter(t, 51.52, { y: 20 }) }}>
-              <div>
-                <div style={{ fontSize: 28, fontWeight: 600 }}>Project coordinator</div>
-                <div style={{ fontSize: 22, color: MUTED, marginTop: 6 }}>Break large tasks into parallel work</div>
-              </div>
-              <Toggle on={1 - prog(t, 59.6, 0.35, IN_OUT)} w={90} />
+            <div className="kit-pill" style={{ marginTop: 50, fontSize: 30, ...enter(t, 51.52, { y: 20 }) }}>
+              <Toggle on={1 - prog(t, 59.6, 0.35, IN_OUT)} w={70} /> Coordinator {t >= 59.8 ? 'off' : 'on'}
             </div>
             <div className="kit-ui" style={{ marginTop: 28, display: 'flex', alignItems: 'center', gap: 16, fontSize: 28, ...enter(t, 63.12, { x: -20, y: 0 }) }}>
               <Ico kind="lock" size={34} color={MUTED} /> Sharing isn't available while it's on.
@@ -400,51 +331,24 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
 
       {/* 6 — Private + Create project */}
       <Scene t={t} index={5} pad={false}>
-        <MockFrame t={t} at={66.55} style={{ left: 360, top: 90, width: 1200, height: 760 }}>
-          <div style={{ padding: '44px 64px' }}>
-            <div className="kit-h3" style={{ marginBottom: 30 }}>Create a project</div>
-            <Field label="What are you working on?" value={PROJECT} />
-            <div className="kit-ui" style={{ fontSize: 22, fontWeight: 600, marginBottom: 14 }}>Visibility</div>
-            {[
-              ['Private', 'Only you, and the people you invite', 67.28],
-              ['Your organisation', 'Everyone in your workspace can find it', -1],
-            ].map(([n, d, at]) => {
-              const on = (at as number) > 0 && t >= (at as number);
-              return (
-                <div key={n as string} className="kit-card kit-ui" style={{ padding: '18px 24px', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 18, borderColor: on ? GREEN : LINE, background: on ? '#F7FBF1' : '#fff' }}>
-                  <div style={{ width: 26, height: 26, borderRadius: '50%', border: `3px solid ${on ? GREEN : '#BDBDB5'}`, display: 'grid', placeItems: 'center' }}>
-                    {on && <div style={{ width: 12, height: 12, borderRadius: '50%', background: GREEN }} />}
-                  </div>
-                  <Ico kind={n === 'Private' ? 'lock' : 'user'} size={28} color={MUTED} />
-                  <div>
-                    <div style={{ fontSize: 26, fontWeight: 600 }}>{n as string}</div>
-                    <div style={{ fontSize: 20, color: MUTED }}>{d as string}</div>
-                  </div>
-                </div>
-              );
-            })}
-            <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 16, marginTop: 30 }}>
-              <Btn>Cancel</Btn>
-              <Btn dark style={{ transform: `scale(${t >= 71.36 && t < 71.6 ? 0.95 : 1})` }}>Create project</Btn>
-            </div>
-          </div>
-          {t >= 71.7 && (
-            <div style={{ position: 'absolute', inset: 0, background: 'rgba(255,255,255,.92)', display: 'grid', placeItems: 'center', ...enter(t, 71.7, { y: 0, dur: 0.4 }) }}>
-              <div className="kit-ui" style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 34, fontWeight: 600, ...enter(t, 71.8, { y: 0, scale: 0.7, easing: BACK }) }}>
-                <Check size={46} /> Project created
-              </div>
-            </div>
-          )}
-        </MockFrame>
-        <MockCursor
+        <AppWindow
+          imgH={IMG_H}
           t={t}
-          keys={[
-            { at: 66.6, x: 1100, y: 500 },
-            { at: 66.6, x: 460, y: 480, click: true, dur: 0.6 },
-            { at: 70.1, x: 1450, y: 760, click: true, dur: 0.85 },
+          start={66.53}
+          src={shot('01-project')}
+          cam={[
+            { at: 66.53, x: 1300, y: 300, s: 2.3, dur: 0.01 },
+            { at: 70.3, x: 1000, y: 300, s: 1.3, dur: 1.2 },
+          ]}
+          rings={[
+            { at: 67.28, until: 70.3, x: 1180, y: 390, w: 54, h: 22, spot: true },
+            { at: 71.36, x: 400, y: 66, w: 1110, h: 350 },
+          ]}
+          steps={[
+            { at: 67.28, text: 'Private: you decide who gets access' },
+            { at: 70.96, text: 'Create project' },
           ]}
         />
-        <Caption t={t} items={[{ at: 67.28, text: 'Keep it Private' }, { at: 70.48, text: 'Create project' }]} />
       </Scene>
 
       {/* 7 — Project page → Instructions */}
@@ -634,42 +538,44 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
 
       {/* 12 — Test it */}
       <Scene t={t} index={11} pad={false}>
-        <MockFrame t={t} at={126.3} style={{ left: 180, top: 70, width: 1560, height: 800 }}>
-          <div className="kit-ui" style={{ padding: '18px 34px', borderBottom: `1px solid ${LINE}`, fontSize: 20, color: MUTED }}>
-            Projects / <span style={{ color: INK }}>{PROJECT}</span>
-          </div>
-          <div style={{ padding: '40px 160px' }}>
-            <div className="kit-h3" style={{ textAlign: 'center', marginBottom: 30, ...enter(t, 127.6, { y: 10 }) }}>New chat in Larry</div>
-            <div className="kit-card kit-ui" style={{ padding: '24px 28px', borderRadius: 22, boxShadow: '0 10px 30px rgba(0,0,0,.06)', ...enter(t, 128.0, { y: 20 }) }}>
-              <div style={{ display: 'flex', gap: 14, ...enter(t, 129.92, { y: 10, scale: 0.8, easing: BACK }) }}>
-                <div style={{ width: 300, padding: '14px 18px', borderRadius: 14, border: `2px solid ${LINE}`, background: '#FBFBF8' }}>
-                  <div style={{ fontSize: 18, fontWeight: 700 }}>This week's notes</div>
-                  <div style={{ fontSize: 15, color: MUTED, marginTop: 2 }}>Pasted · 38 lines</div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 10 }}>
-                    <Line w="90%" h={8} />
-                    <Line w="70%" h={8} />
-                    <Line w="80%" h={8} />
+        <AppWindow
+          imgH={IMG_H}
+          t={t}
+          start={126.24}
+          src={shot('01-project')}
+          cam={[
+            { at: 126.24, x: 960, y: 300, s: 1.2, dur: 0.01 },
+            { at: 127.4, x: 765, y: 240, s: 2.0, dur: 1.0 },
+          ]}
+          cursor={[
+            { at: 126.4, x: 1000, y: 450 },
+            { at: 127.4, x: 640, y: 186, click: true, dur: 0.8 },
+            { at: 136.9, x: 1100, y: 290, click: true, dur: 0.8 },
+          ]}
+          steps={[
+            { at: 127.4, text: 'Start a new chat inside Larry' },
+            { at: 129.92, text: "Paste in this week's notes" },
+            { at: 131.76, text: 'Ask for the draft' },
+          ]}
+          overlay={
+            t >= 128.2 ? (
+              <div style={{ position: 'absolute', left: 404, top: 161, width: 720, height: 148, background: '#fff', border: '1px solid #D9D9D9', borderRadius: 12, boxSizing: 'border-box', padding: '10px 14px', fontFamily: 'Public Sans', color: INK, ...enter(t, 128.2, { y: 0, dur: 0.3 }) }}>
+                {t >= 129.92 && (
+                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 8, border: '1px solid #E2E2E2', background: '#FAFAF8', fontSize: 12, ...enter(t, 129.92, { y: 4, scale: 0.8, easing: BACK, dur: 0.4 }) }}>
+                    <FileIcon size={14} accent /> <b>This week's notes</b> <span style={{ color: MUTED }}>Pasted</span>
                   </div>
+                )}
+                <div style={{ fontSize: 15, lineHeight: '21px', marginTop: 8, minHeight: 42 }}>
+                  {t < 131.76 ? <span style={{ color: '#9A9A9A' }}>New session in {PROJECT}</span> : typed(t, 131.76, "Use the notes below to draft this week's leadership update. Follow the project instructions and flag anything that needs my confirmation.", 4.6)}
+                </div>
+                <div style={{ position: 'absolute', left: 14, right: 14, bottom: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 18, color: MUTED }}>
+                  <span>+</span>
+                  <div style={{ width: 26, height: 26, borderRadius: 7, background: t >= 136.4 ? '#D97757' : '#E8E8E8', color: '#fff', display: 'grid', placeItems: 'center', fontSize: 14 }}>↑</div>
                 </div>
               </div>
-              <div style={{ fontSize: 30, lineHeight: 1.45, marginTop: 22, minHeight: 130 }}>
-                {typed(t, 131.76, "Use the notes below to draft this week's leadership update. Follow the project instructions and flag anything that needs my confirmation.", 4.6)}
-                {t >= 131.5 && t < 137.6 && <span style={{ display: 'inline-block', width: 2, height: 32, background: INK, marginLeft: 2, verticalAlign: -5 }} />}
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 12 }}>
-                <div style={{ display: 'flex', gap: 10 }}>
-                  <Chip kind="instr" small />
-                  <Chip kind="files" small />
-                </div>
-                <div style={{ width: 46, height: 46, borderRadius: 12, background: '#D97757', display: 'grid', placeItems: 'center', color: '#fff', fontSize: 26, transform: `scale(${t >= 137.5 && t < 137.75 ? 0.9 : 1})` }}>↑</div>
-              </div>
-            </div>
-            <div className="kit-ui" style={{ textAlign: 'center', fontSize: 22, color: MUTED, marginTop: 22, ...enter(t, 133.72, { y: 8 }) }}>
-              Larry already has the project instructions and the example file.
-            </div>
-          </div>
-        </MockFrame>
-        <Caption t={t} items={[{ at: 127.4, text: 'Start a new chat inside Larry' }, { at: 129.92, text: "Paste this week's notes, then ask for the draft" }]} />
+            ) : null
+          }
+        />
       </Scene>
 
       {/* 13 — Check the draft */}
@@ -827,36 +733,47 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 18 — View or edit */}
-      <Scene t={t} index={17}>
-        <div className="kit-label" style={enter(t, 172.4, { y: 14 })}>Choose their access</div>
-        <div style={{ display: 'flex', gap: 34, marginTop: 10 }}>
-          {[
-            ['eye', 'Can view', 'Use the project for their own updates', 174.32],
-            ['instr', 'Can edit', 'Also update its instructions and files', 179.12],
-          ].map(([k, n, d, at]) => {
-            const on = t >= (at as number);
-            return (
-              <div key={n as string} className="kit-card kit-ui" style={{ flex: 1, padding: '30px 34px', borderColor: on ? GREEN : LINE, background: on ? '#F7FBF1' : '#fff', ...enter(t, (at as number) - 0.6, { y: 30, easing: BACK }) }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-                  <Ico kind={k as 'eye' | 'instr'} size={44} color={GREEN} />
-                  <div className="kit-h3">{n as string}</div>
+      <Scene t={t} index={17} pad={false}>
+        <AppWindow
+          imgH={IMG_H}
+          t={t}
+          start={172.34}
+          src={shot('05-share')}
+          left={70}
+          top={150}
+          width={1060}
+          cam={[{ at: 172.34, x: 960, y: 480, s: 2.4, dur: 0.01 }]}
+          rings={[
+            { at: 172.4, until: 180.5, x: 722, y: 388, w: 476, h: 32 },
+            { at: 182.16, until: 185.3, x: 722, y: 466, w: 476, h: 46 },
+            { at: 185.52, x: 1138, y: 608, w: 60, h: 30, spot: true },
+          ]}
+        />
+        <div style={{ position: 'absolute', left: 1200, top: 170, width: 640 }}>
+          <div className="kit-label" style={enter(t, 172.4, { y: 14 })}>Choose their access</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            {[
+              ['eye', 'Can view', 'Use the project for their own updates', 174.32],
+              ['instr', 'Can edit', 'Also update its instructions and files', 179.12],
+            ].map(([k, n, d, at]) => {
+              const on = t >= (at as number);
+              return (
+                <div key={n as string} className="kit-card kit-ui" style={{ padding: '22px 26px', borderColor: on ? GREEN : LINE, background: on ? '#F7FBF1' : '#fff', ...enter(t, (at as number) - 0.5, { x: 30, y: 0, easing: BACK }) }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                    <Ico kind={k as 'eye' | 'instr'} size={38} color={GREEN} />
+                    <div className="kit-h3" style={{ fontSize: 36 }}>{n as string}</div>
+                  </div>
+                  <div style={{ fontSize: 25, color: MUTED, marginTop: 8 }}>{d as string}</div>
                 </div>
-                <div style={{ fontSize: 28, color: MUTED, marginTop: 14 }}>{d as string}</div>
-              </div>
-            );
-          })}
-        </div>
-        <div className="kit-card kit-ui" style={{ marginTop: 36, padding: '26px 32px', display: 'flex', alignItems: 'center', gap: 26, ...enter(t, 180.64, { y: 24 }) }}>
-          <div style={{ fontSize: 26, fontWeight: 600, width: 330 }}>Before you share, check what they'll see:</div>
-          <div style={{ flex: 1, display: 'flex', alignItems: 'center', gap: 14, padding: '14px 20px', borderRadius: 12, background: t >= 182.16 ? LIME_SOFT : '#F6F6F3', fontSize: 24 }}>
-            <FileIcon size={28} accent /> previous-leadership-update.docx
-            <span style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 8, color: MUTED, fontSize: 20, opacity: prog(t, 182.84, 0.4) }}>
-              <Ico kind="eye" size={24} color={MUTED} /> Visible to people you share with
-            </span>
+              );
+            })}
           </div>
-          <Btn dark style={{ transform: `scale(${t >= 185.68 && t < 185.9 ? 0.94 : 1})` }}>
-            {t >= 185.9 ? 'Shared ✓' : 'Share'}
-          </Btn>
+          <div className="kit-ui" style={{ marginTop: 34, fontSize: 27, lineHeight: 1.4, ...enter(t, 180.64, { y: 14 }) }}>
+            Before you send the invitations, <span className="kit-mark" style={markStyle(t, 182.16)}>check which files they'll see.</span>
+          </div>
+          <div className="kit-ui" style={{ marginTop: 22, display: 'flex', alignItems: 'center', gap: 14, fontSize: 28, fontWeight: 600, ...enter(t, 185.52, { x: -20, y: 0 }) }}>
+            <Check size={34} /> Then click Share
+          </div>
         </div>
       </Scene>
 
@@ -927,7 +844,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
             { at: 198.24, text: 'Name the task' },
             { at: 201.04, text: 'Write the instructions' },
             { at: 211.76, text: 'Link your notes document' },
-            { at: 216.56, text: 'Weekly, Friday, 3 p.m. Vietnam time' },
+            { at: 216.56, text: 'Set the schedule: weekly, Friday, 3 p.m. Vietnam time' },
             { at: 221.2, text: 'Create' },
           ]}
           overlay={
@@ -945,20 +862,6 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
                       {'\n\n'}
                       <span style={{ color: '#2F6FCE', textDecoration: 'underline' }}>{typed(t, 211.76, 'Weekly notes: docs.google.com/document/d/…/weekly-notes', 1.4)}</span>
                     </>
-                  )}
-                </div>
-              )}
-              {t >= 216.88 && (
-                <div style={{ position: 'absolute', left: 804, top: 590, width: 480, height: 30, background: '#fff', display: 'flex', alignItems: 'center', gap: 8, fontSize: 15 }}>
-                  {[
-                    ['Weekly ⌄', 216.88],
-                    ['Friday ⌄', 217.28],
-                    ['03:00 pm', 217.92],
-                    ['GMT+7 Vietnam', 218.64],
-                  ].map(([l, at]) =>
-                    t >= (at as number) ? (
-                      <div key={l as string} style={{ padding: '4px 10px', borderRadius: 6, background: '#F4F4F4', border: '1px solid #E2E2E2', whiteSpace: 'nowrap', ...enter(t, at as number, { y: 6, dur: 0.3 }) }}>{l as string}</div>
-                    ) : null,
                   )}
                 </div>
               )}
@@ -1074,17 +977,6 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         <LogoFooter />
       </div>
     </AbsoluteFill>
-  );
-};
-
-// A caption pill under mock frames (same look as the AppWindow STEP caption, without the number).
-const Caption: React.FC<{ t: number; items: { at: number; text: string }[]; top?: number }> = ({ t, items, top = 896 }) => {
-  const cur = [...items].reverse().find((s) => t >= s.at);
-  if (!cur) return null;
-  return (
-    <div key={cur.text} style={{ position: 'absolute', left: 0, right: 0, top, display: 'flex', justifyContent: 'center', zIndex: 20, ...enter(t, cur.at, { dur: 0.45, y: 12 }) }}>
-      <div style={{ fontFamily: 'Public Sans', color: INK, padding: '12px 28px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>{cur.text}</div>
-    </div>
   );
 };
 
