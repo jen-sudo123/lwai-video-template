@@ -22,13 +22,13 @@ A notebook in Gemini is a dedicated workspace for a piece of work you'll come ba
 
 [pause] I'll ask it to write a leadership update in under 200 words, with three sections: progress, risks, and decisions needed. I'll tell it to use the previous update as a style reference, take the current facts from the latest notes, and flag any details I need to confirm. Then I'll click Save.
 
-[pause] Now I can ask for the draft in one sentence. Draft this week's leadership update using This Week's Team Notes... and use Previous Leadership Update as a style reference.
+[pause] Now I can ask for the draft in one sentence, pointing Gemini to this week's team notes... with last week's update as the style reference.
 
 [pause] Gemini follows the structure I saved in the notebook instructions, and draws on the reference materials I've provided.
 
 [pause] Before I use the draft, I'll check it against the notes. The team needs approval for a backup reviewer by Friday, so I'll make sure the draft states that decision clearly... and gets the deadline right.
 
-[pause] The following week, I'll reopen Larry from the sidebar, click Sources, and add the new notes. Then I'll start a new chat and ask: Draft the next leadership update, using Next Week's Team Notes as the source for current facts.
+[pause] The following week, I'll reopen Larry from the sidebar, click Sources, and add the new notes. Then I'll start a new chat and ask for the next update, using the new notes as the source for current facts.
 
 [pause] This time, the backup reviewer has already been approved. You can see that Gemini has picked up the change... and no longer lists it as an outstanding decision.
 
