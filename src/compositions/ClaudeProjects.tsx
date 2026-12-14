@@ -70,7 +70,7 @@ export const CLAUDE_PROJECTS_TITLE_FRAMES = 90;
 
 const STARTS = [
   0, 13.12, 30.96, 38.22, 40.6, 72.94, 77.0, 92.0, 104.06, 117.31, 126.24, 138.29, 145.65, 155.15, 162.27,
-  167.73, 172.34, 186.59, 194.67, 222.38, 230.59, 259.05,
+  167.73, 172.34, 186.59, 194.67, 197.5, 222.38, 230.59, 259.05,
 ];
 const Scene = makeScene(STARTS, 0.5);
 const IMG_H = 958;
@@ -844,33 +844,48 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         </div>
       </Scene>
 
-      {/* 20 — New scheduled task */}
+      {/* 20 — Inside Larry: Scheduled → Add */}
       <Scene t={t} index={18} pad={false}>
+        <AppWindow
+          t={t}
+          start={194.67}
+          src={shot('06a-project-scheduled')}
+          imgW={1262}
+          imgH={419}
+          top={150}
+          cam={[{ at: 195.2, x: 960, y: 290, s: 2.0, dur: 1.0 }]}
+          cursor={[
+            { at: 194.8, x: 600, y: 300 },
+            { at: 196.4, x: 1108, y: 307, click: true, dur: 0.8 },
+          ]}
+          rings={[{ at: 195.84, x: 800, y: 290, w: 328, h: 32, spot: true }]}
+          steps={[{ at: 195.84, text: 'Inside Larry: Scheduled → Add' }]}
+        />
+      </Scene>
+
+      {/* 21 — New scheduled task */}
+      <Scene t={t} index={19} pad={false}>
         <AppWindow
           imgH={IMG_H}
           t={t}
-          start={194.67}
+          start={197.5}
           src={shot('06-schedule')}
           cam={[
-            { at: 194.67, x: 1200, y: 330, s: 1.7, dur: 0.01 },
-            { at: 197.6, x: 960, y: 300, s: 1.85, dur: 1.0 },
+            { at: 197.5, x: 960, y: 300, s: 1.85, dur: 0.01 },
             { at: 214.9, x: 900, y: 560, s: 2.0, dur: 1.0 },
             { at: 219.8, x: 1000, y: 560, s: 1.5, dur: 1.0 },
           ]}
           cursor={[
-            { at: 194.8, x: 1420, y: 420 },
-            { at: 196.1, x: 1491, y: 352, click: true, dur: 0.85 },
+            { at: 197.6, x: 1100, y: 320 },
             { at: 198.0, x: 1100, y: 252, dur: 0.6 },
             { at: 215.8, x: 840, y: 606, click: true, dur: 0.9 },
             { at: 220.4, x: 1264, y: 776, click: true, dur: 0.85 },
           ]}
           rings={[
-            { at: 195.84, until: 197.3, x: 1460, y: 338, w: 62, h: 28 },
             { at: 201.04, until: 214.6, x: 624, y: 309, w: 672, h: 135 },
             { at: 216.4, until: 220.4, x: 686, y: 590, w: 560, h: 30 },
           ]}
           steps={[
-            { at: 195.84, text: 'Scheduled → Add' },
             { at: 198.24, text: 'Name the task' },
             { at: 201.04, text: 'Write the instructions' },
             { at: 211.76, text: 'Link your notes document' },
@@ -901,7 +916,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 21 — A draft every Friday */}
-      <Scene t={t} index={19}>
+      <Scene t={t} index={20}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 720px', gap: 60, alignItems: 'center' }}>
           <div>
             <div className="kit-label" style={enter(t, 222.45, { y: 14 })}>Every week</div>
@@ -937,7 +952,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 22 — Tips */}
-      <Scene t={t} index={20}>
+      <Scene t={t} index={21}>
         <div className="kit-label" style={enter(t, 230.66, { y: 14 })}>Good to know</div>
         <div className="kit-h2" style={enter(t, 230.8, { dur: 0.8, y: 30 })}>Before you build your own.</div>
         <div style={{ display: 'flex', gap: 30, marginTop: 56 }}>
@@ -993,7 +1008,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 23 — Closing */}
-      <Scene t={t} index={21} padStyle={{ opacity: 1 - prog(t, 264.6, 0.8, Easing.in(Easing.quad)) }}>
+      <Scene t={t} index={22} padStyle={{ opacity: 1 - prog(t, 264.6, 0.8, Easing.in(Easing.quad)) }}>
         <div className="kit-label" style={enter(t, 259.1, { y: 14 })}>Claude Projects</div>
         <div className="kit-h1" style={enter(t, 259.2, { dur: 0.9, y: 34 })}>
           <span className="kit-mark" style={markStyle(t, 260.16)}>Read the draft</span> before you send it.

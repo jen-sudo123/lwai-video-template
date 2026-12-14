@@ -16,7 +16,7 @@ const D = Math.round(TITLE_S * FPS + Math.ceil(DURATION_S * FPS));
 const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
 
 const shots = {};
-for (const n of ['00-sidebar', '00-new-project', '01-project', '02-instructions', '03-files', '05-share', '06-schedule']) {
+for (const n of ['00-sidebar', '00-new-project', '01-project', '02-instructions', '03-files', '05-share', '06a-project-scheduled', '06-schedule']) {
   ff('-i', `public/claude-projects-larry/images/${n}.png`, '-q:v', '3', `${tmp}/${n}.jpg`);
   shots[n] = 'data:image/jpeg;base64,' + fs.readFileSync(`${tmp}/${n}.jpg`).toString('base64');
 }
@@ -58,7 +58,7 @@ const SCENES = [
   [77.0, 'The CODO prompt'], [92.0, 'The weekly input'], [104.06, 'Files → Add'], [117.31, 'A previous update'],
   [126.24, 'Test it'], [138.29, 'Check the draft'], [145.65, 'Which files did you use?'], [155.15, 'Next week'],
   [162.27, 'Share with colleagues'], [167.73, 'Share dialog'], [172.34, 'View or edit'], [186.59, 'Scheduled tasks'],
-  [194.67, 'New scheduled task'], [222.38, 'A draft every Friday'], [230.59, 'Tips'], [259.05, 'Closing'],
+  [194.67, 'Scheduled → Add'], [197.5, 'New scheduled task'], [222.38, 'A draft every Friday'], [230.59, 'Tips'], [259.05, 'Closing'],
 ].map(([s, l], i) => [i === 0 ? 0 : s + TITLE_S, l]);
 const secs = D / FPS;
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
