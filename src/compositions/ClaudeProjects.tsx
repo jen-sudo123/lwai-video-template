@@ -863,44 +863,53 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         />
       </Scene>
 
-      {/* 21 — New scheduled task */}
+      {/* 21 — New scheduled task (real form, 3:00 pm set) */}
       <Scene t={t} index={19} pad={false}>
         <AppWindow
-          imgH={IMG_H}
           t={t}
           start={197.5}
-          src={shot('06-schedule')}
+          src={shot('06b-schedule-3pm')}
+          imgW={853}
+          imgH={859}
+          left={130}
+          top={60}
+          width={700}
           cam={[
-            { at: 197.5, x: 960, y: 300, s: 1.85, dur: 0.01 },
-            { at: 214.9, x: 900, y: 560, s: 2.0, dur: 1.0 },
-            { at: 219.8, x: 1000, y: 560, s: 1.5, dur: 1.0 },
+            { at: 197.5, x: 426, y: 430, s: 1, dur: 0.01 },
+            { at: 197.9, x: 426, y: 230, s: 1.22, dur: 0.9 },
+            { at: 200.9, x: 426, y: 330, s: 1.22, dur: 0.9 },
+            { at: 215.0, x: 400, y: 545, s: 1.5, dur: 1.0 },
+            { at: 219.8, x: 426, y: 430, s: 1, dur: 1.0 },
           ]}
           cursor={[
-            { at: 197.6, x: 1100, y: 320 },
-            { at: 198.0, x: 1100, y: 252, dur: 0.6 },
-            { at: 215.8, x: 840, y: 606, click: true, dur: 0.9 },
-            { at: 220.4, x: 1264, y: 776, click: true, dur: 0.85 },
+            { at: 197.6, x: 520, y: 420 },
+            { at: 198.0, x: 430, y: 182, click: true, dur: 0.6 },
+            { at: 201.3, x: 430, y: 300, click: true, dur: 0.6 },
+            { at: 215.8, x: 303, y: 539, click: true, dur: 0.9 },
+            { at: 220.4, x: 725, y: 753, click: true, dur: 0.85 },
           ]}
           rings={[
-            { at: 201.04, until: 214.6, x: 624, y: 309, w: 672, h: 135 },
-            { at: 216.4, until: 220.4, x: 686, y: 590, w: 560, h: 30 },
+            { at: 198.24, until: 200.9, x: 86, y: 167, w: 671, h: 29 },
+            { at: 201.04, until: 214.6, x: 86, y: 242, w: 671, h: 136 },
+            { at: 216.4, until: 220.4, x: 148, y: 522, w: 305, h: 32, spot: true },
+            { at: 221.2, x: 692, y: 738, w: 66, h: 30 },
           ]}
           steps={[
             { at: 198.24, text: 'Name the task' },
             { at: 201.04, text: 'Write the instructions' },
             { at: 211.76, text: 'Link your notes document' },
-            { at: 216.56, text: 'Set the schedule: weekly, Friday, 3 p.m. Vietnam time' },
+            { at: 216.4, text: 'Set the schedule' },
             { at: 221.2, text: 'Create' },
           ]}
           overlay={
             <div style={{ fontFamily: 'Public Sans', color: INK }}>
               {t >= 198.6 && (
-                <div style={{ position: 'absolute', left: 627, top: 237, width: 666, height: 24, background: '#F3F3F3', fontSize: 15, lineHeight: '24px', paddingLeft: 9 }}>
+                <div style={{ position: 'absolute', left: 87, top: 169, width: 669, height: 26, borderRadius: 8, background: '#F2F2F2', fontSize: 15, lineHeight: '26px', paddingLeft: 11, boxSizing: 'border-box' }}>
                   {typed(t, 198.8, 'Weekly Leadership Update', 1.3)}
                 </div>
               )}
               {t >= 202.0 && (
-                <div style={{ position: 'absolute', left: 626, top: 311, width: 668, height: 131, background: '#F3F3F3', fontSize: 15, lineHeight: '21px', padding: '8px 12px', boxSizing: 'border-box', whiteSpace: 'pre-wrap' }}>
+                <div style={{ position: 'absolute', left: 87, top: 243, width: 669, height: 134, borderRadius: 8, background: '#F2F2F2', fontSize: 15, lineHeight: '21px', padding: '9px 12px', boxSizing: 'border-box', whiteSpace: 'pre-wrap' }}>
                   {typed(t, 202.24, "Draft my weekly leadership update using this project's instructions and the latest entries in my connected weekly notes document. Flag any missing inputs and leave the draft for my review.", 8.0)}
                   {t >= 211.76 && (
                     <>
@@ -913,6 +922,39 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
             </div>
           }
         />
+        <div style={{ position: 'absolute', left: 930, top: 150, width: 910 }}>
+          <div className="kit-label" style={enter(t, 197.6, { y: 14 })}>New scheduled task</div>
+          <div className="kit-h2" style={{ fontSize: 60, ...enter(t, 197.8, { dur: 0.8, y: 30 }) }}>Larry drafts it for you.</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 40 }}>
+            {[
+              ['Name', 'Weekly Leadership Update', 198.8],
+              ['Instructions', 'Draft from the latest notes, flag missing inputs, leave it for my review', 202.24],
+              ['Source', 'A link to my weekly notes document', 211.76],
+            ].map(([k, v, at]) => (
+              <div key={k as string} className="kit-ui" style={{ display: 'flex', alignItems: 'flex-start', gap: 16, fontSize: 27, lineHeight: 1.35, ...enter(t, at as number, { x: -24, y: 0 }) }}>
+                <Check size={32} />
+                <div>
+                  <b>{k as string}:</b> {v as string}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, marginTop: 34 }}>
+            {[
+              ['Weekly', 216.88],
+              ['Friday', 217.28],
+              ['3:00 pm', 217.92],
+              ['Vietnam time', 218.64],
+            ].map(([l, at]) => (
+              <div key={l as string} className="kit-pill" style={{ fontSize: 28, padding: '12px 24px', background: LIME_SOFT, borderColor: GREEN, ...enter(t, at as number, { y: 14, scale: 0.7, easing: BACK }) }}>
+                {l as string}
+              </div>
+            ))}
+          </div>
+          <div className="kit-ui" style={{ marginTop: 34, display: 'flex', alignItems: 'center', gap: 16, fontSize: 30, fontWeight: 600, ...enter(t, 221.44, { x: -20, y: 0 }) }}>
+            <Spark size={34} /> Review, then Create
+          </div>
+        </div>
       </Scene>
 
       {/* 21 — A draft every Friday */}

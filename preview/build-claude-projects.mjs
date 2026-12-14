@@ -16,7 +16,7 @@ const D = Math.round(TITLE_S * FPS + Math.ceil(DURATION_S * FPS));
 const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
 
 const shots = {};
-for (const n of ['00-sidebar', '00-new-project', '01-project', '02-instructions', '03-files', '05-share', '06a-project-scheduled', '06-schedule']) {
+for (const n of ['00-sidebar', '00-new-project', '01-project', '02-instructions', '03-files', '05-share', '06a-project-scheduled', '06b-schedule-3pm']) {
   ff('-i', `public/claude-projects-larry/images/${n}.png`, '-q:v', '3', `${tmp}/${n}.jpg`);
   shots[n] = 'data:image/jpeg;base64,' + fs.readFileSync(`${tmp}/${n}.jpg`).toString('base64');
 }
