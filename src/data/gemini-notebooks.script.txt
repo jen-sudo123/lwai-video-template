@@ -30,7 +30,7 @@ A notebook in Gemini is a dedicated workspace for a piece of work you'll come ba
 
 [pause] The following week, I'll reopen Larry from the sidebar, click Sources, and add the new notes. Then I'll start a new chat and ask: Draft the next leadership update, using Next Week's Team Notes as the source for current facts.
 
-[pause] This time, the backup reviewer has already been approved, and all six lessons have passed review. Gemini has picked up those changes... and correctly identified that there are no outstanding decisions this week.
+[pause] This time, the backup reviewer has already been approved. You can see that Gemini has picked up the change... and no longer lists it as an outstanding decision.
 
 [pause] The instructions and style example are already there, so I can focus on what changed, without explaining the task again.
 
