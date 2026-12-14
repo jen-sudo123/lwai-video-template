@@ -16,7 +16,7 @@ const D = Math.round(TITLE_S * FPS + Math.ceil(DURATION_S * FPS));
 const ff = (...a) => execFileSync('ffmpeg', ['-v', 'error', '-y', ...a]);
 
 const shots = {};
-for (const n of ['01-project', '02-instructions', '03-files', '05-share', '06-schedule']) {
+for (const n of ['00-sidebar', '00-new-project', '01-project', '02-instructions', '03-files', '05-share', '06-schedule']) {
   ff('-i', `public/claude-projects-larry/images/${n}.png`, '-q:v', '3', `${tmp}/${n}.jpg`);
   shots[n] = 'data:image/jpeg;base64,' + fs.readFileSync(`${tmp}/${n}.jpg`).toString('base64');
 }
@@ -54,7 +54,7 @@ await esbuild.build({
 
 const SCENES = [
   [0, 'Title'], [0, 'A home for recurring work'], [13.12, 'Instructions, files, memory'], [30.96, "Let's build Larry"],
-  [38.22, 'New project'], [49.73, 'Project coordinator'], [66.53, 'Private + Create'], [72.94, 'Project page'],
+  [38.22, 'Projects in the sidebar'], [40.6, 'New project setup'], [72.94, 'Project page'],
   [77.0, 'The CODO prompt'], [92.0, 'The weekly input'], [104.06, 'Files → Add'], [117.31, 'A previous update'],
   [126.24, 'Test it'], [138.29, 'Check the draft'], [145.65, 'Which files did you use?'], [155.15, 'Next week'],
   [162.27, 'Share with colleagues'], [167.73, 'Share dialog'], [172.34, 'View or edit'], [186.59, 'Scheduled tasks'],

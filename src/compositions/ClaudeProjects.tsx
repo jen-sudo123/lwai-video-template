@@ -45,9 +45,8 @@ loadMono('normal', { weights: ['400', '500'], subsets: ['latin'] });
 //  1  A home for recurring work           0.00    "If there's work you do every week…"
 //  2  Instructions, files, memory         13.12   "Think of it this way."
 //  3  Let's build Larry                   30.96   "So let's build one."
-//  4  New project                         38.22   "I'll open Projects in the sidebar…"
-//  5  Project coordinator                 49.73   "You'll notice an option here…"
-//  6  Private + Create                    66.53   "I'll keep it Private…"
+//  4  Projects in the sidebar             38.22   "I'll open Projects in the sidebar…"
+//  5  New project dialog                  40.60   "…click New project." (name, coordinator, Private, Create)
 //  7  Project page → Instructions         72.94   "Now that we're in…"
 //  8  The CODO prompt                     77.00   "…paste in my CODO prompt."
 //  9  The weekly input                    92.00   "What changes each week is the input…"
@@ -70,7 +69,7 @@ export const CLAUDE_PROJECTS_DURATION_S = 265.5;
 export const CLAUDE_PROJECTS_TITLE_FRAMES = 90;
 
 const STARTS = [
-  0, 13.12, 30.96, 38.22, 49.73, 66.53, 72.94, 77.0, 92.0, 104.06, 117.31, 126.24, 138.29, 145.65, 155.15, 162.27,
+  0, 13.12, 30.96, 38.22, 40.6, 72.94, 77.0, 92.0, 104.06, 117.31, 126.24, 138.29, 145.65, 155.15, 162.27,
   167.73, 172.34, 186.59, 194.67, 222.38, 230.59, 259.05,
 ];
 const Scene = makeScene(STARTS, 0.5);
@@ -258,101 +257,132 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         </div>
       </Scene>
 
-      {/* 4 — New project */}
+      {/* 4 — Projects in the sidebar */}
       <Scene t={t} index={3} pad={false}>
         <AppWindow
-          imgH={IMG_H}
           t={t}
           start={38.22}
-          src={shot('01-project')}
-          cam={[
-            { at: 38.22, x: 700, y: 200, s: 1.4, dur: 0.01 },
-            { at: 42.0, x: 700, y: 110, s: 2.1, dur: 1.0 },
-          ]}
+          src={shot('00-sidebar')}
+          imgW={1439}
+          imgH={593}
+          top={120}
+          cam={[{ at: 38.22, x: 720, y: 296, s: 1, dur: 0.01 }, { at: 38.5, x: 300, y: 200, s: 1.7, dur: 0.9 }]}
           cursor={[
-            { at: 38.3, x: 500, y: 300 },
-            { at: 38.6, x: 82, y: 24, click: true, dur: 0.9 },
-            { at: 42.3, x: 860, y: 140, dur: 0.8 },
+            { at: 38.3, x: 700, y: 420 },
+            { at: 38.4, x: 66, y: 132, click: true, dur: 0.75 },
           ]}
-          rings={[
-            { at: 38.72, until: 41.8, x: 50, y: 10, w: 64, h: 24 },
-            { at: 43.2, until: 46.5, x: 400, y: 66, w: 432, h: 40, spot: true },
-            { at: 46.64, x: 400, y: 107, w: 594, h: 24, spot: true },
-          ]}
-          steps={[
-            { at: 38.72, text: 'Projects → New project' },
-            { at: 43.2, text: 'Name: Larry - The weekly leadership update' },
-            { at: 46.64, text: 'Add a short description' },
-          ]}
+          rings={[{ at: 38.72, x: 4, y: 118, w: 254, h: 26, spot: true }]}
+          steps={[{ at: 38.72, text: 'Projects, in the sidebar' }]}
         />
       </Scene>
 
-      {/* 5 — Project coordinator */}
-      <Scene t={t} index={4}>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 820px', gap: 70, alignItems: 'center' }}>
-          <div>
-            <div className="kit-label" style={enter(t, 49.8, { y: 14 })}>Project coordinator</div>
-            <div className="kit-h2" style={enter(t, 50.0, { dur: 0.8, y: 30 })}>Splits bigger tasks into parallel pieces.</div>
-            <div className="kit-pill" style={{ marginTop: 50, fontSize: 30, ...enter(t, 51.52, { y: 20 }) }}>
-              <Toggle on={1 - prog(t, 59.6, 0.35, IN_OUT)} w={70} /> Coordinator {t >= 59.8 ? 'off' : 'on'}
+      {/* 5 — New project dialog: name, description, coordinator, Private, Create */}
+      <Scene t={t} index={4} pad={false}>
+        <AppWindow
+          t={t}
+          start={40.6}
+          src={shot('00-new-project')}
+          imgW={757}
+          imgH={799}
+          left={130}
+          top={60}
+          width={700}
+          title="claude.ai/projects"
+          cam={[
+            { at: 40.6, x: 378, y: 400, s: 1, dur: 0.01 },
+            { at: 42.4, x: 385, y: 230, s: 1.45, dur: 0.9 },
+            { at: 50.6, x: 385, y: 560, s: 1.45, dur: 1.0 },
+            { at: 66.6, x: 385, y: 520, s: 1.3, dur: 0.9 },
+            { at: 69.9, x: 378, y: 400, s: 1, dur: 1.0 },
+          ]}
+          cursor={[
+            { at: 40.7, x: 420, y: 420 },
+            { at: 42.2, x: 380, y: 160, click: true, dur: 0.7 },
+            { at: 45.9, x: 380, y: 270, click: true, dur: 0.6 },
+            { at: 58.7, x: 603, y: 624, click: true, dur: 0.8 },
+            { at: 66.6, x: 158, y: 521, click: true, dur: 0.6 },
+            { at: 70.1, x: 563, y: 710, click: true, dur: 0.85 },
+          ]}
+          rings={[
+            { at: 43.2, until: 46.4, x: 149, y: 141, w: 472, h: 39 },
+            { at: 46.64, until: 49.6, x: 149, y: 237, w: 472, h: 80 },
+            { at: 51.52, until: 66.3, x: 145, y: 576, w: 480, h: 70, spot: true },
+            { at: 67.28, until: 70.5, x: 145, y: 506, w: 400, h: 44, spot: true },
+            { at: 70.96, x: 505, y: 695, w: 116, h: 28 },
+          ]}
+          overlay={
+            <div style={{ fontFamily: 'Public Sans', color: INK }}>
+              {t >= 42.9 && (
+                <div style={{ position: 'absolute', left: 150, top: 142, width: 470, height: 37, borderRadius: 10, background: '#F2F2F2', fontSize: 15, lineHeight: '37px', paddingLeft: 16, boxSizing: 'border-box' }}>
+                  {typed(t, 43.2, PROJECT, 1.8)}
+                </div>
+              )}
+              {t >= 46.4 && (
+                <div style={{ position: 'absolute', left: 150, top: 238, width: 470, height: 76, borderRadius: 10, background: '#F2F2F2', fontSize: 15, lineHeight: '22px', padding: '9px 12px', boxSizing: 'border-box' }}>
+                  {typed(t, 46.64, 'Turn weekly notes into a concise leadership update with decisions, risks and next steps.', 1.9)}
+                </div>
+              )}
+              {t < 59.9 && (
+                <div style={{ position: 'absolute', left: 584, top: 613, width: 38, height: 22, borderRadius: 11, background: '#2F6FEB', opacity: 1 - prog(t, 59.5, 0.4) }}>
+                  <div style={{ position: 'absolute', top: 2, left: 18 - 16 * prog(t, 59.5, 0.4, IN_OUT), width: 18, height: 18, borderRadius: '50%', background: '#fff' }} />
+                </div>
+              )}
             </div>
-            <div className="kit-ui" style={{ marginTop: 28, display: 'flex', alignItems: 'center', gap: 16, fontSize: 28, ...enter(t, 63.12, { x: -20, y: 0 }) }}>
-              <Ico kind="lock" size={34} color={MUTED} /> Sharing isn't available while it's on.
+          }
+        />
+        <div style={{ position: 'absolute', left: 930, top: 140, width: 910 }}>
+          {t < 49.73 ? (
+            <div key="a">
+              <div className="kit-label" style={enter(t, 40.9, { y: 14 })}>New project</div>
+              <div className="kit-h2" style={enter(t, 41.1, { dur: 0.8, y: 30 })}>Name it, and say what it's for.</div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginTop: 44 }}>
+                <div className="kit-pill" style={enter(t, 43.2, { x: 30, y: 0, easing: BACK })}>Larry - The weekly leadership update</div>
+                <div className="kit-ui" style={{ fontSize: 28, color: MUTED, ...enter(t, 47.36, { y: 10 }) }}>
+                  A short description makes it <span className="kit-mark" style={{ color: INK, ...markStyle(t, 47.8) }}>easy to find later.</span>
+                </div>
+              </div>
             </div>
-            <div className="kit-ui" style={{ marginTop: 16, display: 'flex', alignItems: 'center', gap: 16, fontSize: 28, fontWeight: 600, ...enter(t, 65.0, { x: -20, y: 0 }) }}>
-              <Check size={34} /> Off for Larry, so I can share it later.
+          ) : t < 66.53 ? (
+            <div key="b">
+              <div className="kit-label" style={enter(t, 49.8, { y: 14 })}>Project coordinator</div>
+              <div className="kit-h2" style={enter(t, 50.0, { dur: 0.8, y: 30 })}>Splits bigger jobs into parallel pieces.</div>
+              <div style={{ position: 'relative', height: 250, marginTop: 36 }}>
+                {[0, 1, 2].map((i) => {
+                  const split = prog(t, 54.32, 0.9, IN_OUT);
+                  const off = prog(t, 59.6, 0.5);
+                  const fill = prog(t, 55.9 + i * 0.25, 1.6 + i * 0.4, Easing.linear);
+                  return (
+                    <div key={i} style={{ position: 'absolute', left: 0, top: split * i * 80, width: 760, height: 64, borderRadius: 14, background: '#fff', border: `2px solid ${LINE}`, opacity: i === 0 ? 1 : split, overflow: 'hidden', filter: `grayscale(${off})`, ...enter(t, 53.44, { y: 20 }) }}>
+                      <div style={{ width: `${fill * 100}%`, height: '100%', background: LIME_SOFT }} />
+                      <div className="kit-ui" style={{ position: 'absolute', left: 22, top: 17, fontSize: 24, fontWeight: 600 }}>{split < 0.5 ? 'One big job' : `Piece ${i + 1}`}</div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="kit-ui" style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 28, ...enter(t, 63.12, { x: -20, y: 0 }) }}>
+                <Ico kind="lock" size={34} color={MUTED} /> Sharing isn't available while it's on.
+              </div>
+              <div className="kit-ui" style={{ marginTop: 14, display: 'flex', alignItems: 'center', gap: 16, fontSize: 28, fontWeight: 600, ...enter(t, 59.6, { x: -20, y: 0 }) }}>
+                <Check size={34} /> Off for Larry, so I can share it later.
+              </div>
             </div>
-          </div>
-          <div className="kit-card" style={{ padding: '40px 40px', background: '#FBFBF8', height: 520, boxSizing: 'border-box', position: 'relative', ...enter(t, 53.44, { y: 30 }) }}>
-            {(() => {
-              const split = prog(t, 55.6, 0.9, IN_OUT);
-              const off = prog(t, 59.6, 0.6);
-              return (
-                <>
-                  <div className="kit-ui" style={{ fontSize: 22, fontWeight: 600, color: MUTED, letterSpacing: '.08em', textTransform: 'uppercase' }}>{split < 0.5 ? 'One big task' : 'Smaller pieces, in parallel'}</div>
-                  {[0, 1, 2].map((i) => {
-                    const top = 80 + split * i * 120;
-                    const w = 740 - split * 0;
-                    const fill = prog(t, 56.9 + i * 0.25, 1.6 + i * 0.4, Easing.linear);
-                    return (
-                      <div key={i} style={{ position: 'absolute', left: 40, top: 80 + (split > 0 ? top - 80 : 0), width: w, height: 90, borderRadius: 14, background: '#fff', border: `2px solid ${LINE}`, opacity: i === 0 ? 1 : split, overflow: 'hidden', filter: `grayscale(${off})` }}>
-                        <div style={{ width: `${fill * 100}%`, height: '100%', background: LIME_SOFT }} />
-                        <div className="kit-ui" style={{ position: 'absolute', left: 24, top: 26, fontSize: 26, fontWeight: 600 }}>{split < 0.5 ? 'Large task' : `Piece ${i + 1}`}</div>
-                        {fill >= 1 && <div style={{ position: 'absolute', right: 20, top: 26 }}><Check size={36} color={off > 0.5 ? '#BDBDB5' : LIME} /></div>}
-                      </div>
-                    );
-                  })}
-                </>
-              );
-            })()}
-          </div>
+          ) : (
+            <div key="c">
+              <div className="kit-label" style={enter(t, 66.6, { y: 14 })}>Visibility</div>
+              <div className="kit-h2" style={enter(t, 66.8, { dur: 0.8, y: 30 })}>
+                Keep it <span className="kit-mark" style={markStyle(t, 67.28)}>Private.</span>
+              </div>
+              <p className="kit-body kit-muted" style={{ marginTop: 30, ...enter(t, 68.08, { y: 12 }) }}>You decide who gets access.</p>
+              <div className="kit-ui" style={{ marginTop: 40, display: 'flex', alignItems: 'center', gap: 16, fontSize: 32, fontWeight: 600, ...enter(t, 70.96, { x: -20, y: 0 }) }}>
+                <Check size={38} /> Create project
+              </div>
+            </div>
+          )}
         </div>
       </Scene>
 
-      {/* 6 — Private + Create project */}
-      <Scene t={t} index={5} pad={false}>
-        <AppWindow
-          imgH={IMG_H}
-          t={t}
-          start={66.53}
-          src={shot('01-project')}
-          cam={[
-            { at: 66.53, x: 1300, y: 300, s: 2.3, dur: 0.01 },
-            { at: 70.3, x: 1000, y: 300, s: 1.3, dur: 1.2 },
-          ]}
-          rings={[
-            { at: 67.28, until: 70.3, x: 1180, y: 390, w: 54, h: 22, spot: true },
-            { at: 71.36, x: 400, y: 66, w: 1110, h: 350 },
-          ]}
-          steps={[
-            { at: 67.28, text: 'Private: you decide who gets access' },
-            { at: 70.96, text: 'Create project' },
-          ]}
-        />
-      </Scene>
-
       {/* 7 — Project page → Instructions */}
-      <Scene t={t} index={6} pad={false}>
+      <Scene t={t} index={5} pad={false}>
         <AppWindow
           imgH={IMG_H}
           t={t}
@@ -376,7 +406,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 8 — The CODO prompt */}
-      <Scene t={t} index={7} pad={false}>
+      <Scene t={t} index={6} pad={false}>
         <AppWindow
           imgH={IMG_H}
           t={t}
@@ -424,7 +454,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 9 — The weekly input */}
-      <Scene t={t} index={8}>
+      <Scene t={t} index={7}>
         <div className="kit-label" style={enter(t, 92.1, { y: 14 })}>Week by week</div>
         <div className="kit-h2" style={enter(t, 92.2, { dur: 0.8, y: 30 })}>
           What changes each week is <span className="kit-mark" style={markStyle(t, 93.68)}>the input.</span>
@@ -465,7 +495,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 10 — Files → Add */}
-      <Scene t={t} index={9} pad={false}>
+      <Scene t={t} index={8} pad={false}>
         <AppWindow
           imgH={IMG_H}
           t={t}
@@ -497,7 +527,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 11 — A previous update */}
-      <Scene t={t} index={10}>
+      <Scene t={t} index={9}>
         <div className="kit-label" style={enter(t, 117.4, { y: 14 })}>Reference file</div>
         <div className="kit-h2" style={enter(t, 117.5, { dur: 0.8, y: 30 })}>A previous update, as the example.</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 60, marginTop: 50 }}>
@@ -537,7 +567,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 12 — Test it */}
-      <Scene t={t} index={11} pad={false}>
+      <Scene t={t} index={10} pad={false}>
         <AppWindow
           imgH={IMG_H}
           t={t}
@@ -579,7 +609,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 13 — Check the draft */}
-      <Scene t={t} index={12}>
+      <Scene t={t} index={11}>
         <div className="kit-label" style={enter(t, 138.4, { y: 14 })}>Review</div>
         <div className="kit-h2" style={enter(t, 138.5, { dur: 0.8, y: 30 })}>Check the draft against your notes.</div>
         <div style={{ display: 'grid', gridTemplateColumns: '600px 1fr', gap: 40, marginTop: 44 }}>
@@ -614,7 +644,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 14 — Which files did you use? */}
-      <Scene t={t} index={13}>
+      <Scene t={t} index={12}>
         <div className="kit-label" style={enter(t, 145.7, { y: 14 })}>Check the sources</div>
         <div className="kit-card kit-ui" style={{ padding: '26px 32px', borderRadius: 22, fontSize: 34, boxShadow: '0 10px 30px rgba(0,0,0,.06)', minHeight: 60, ...enter(t, 145.9, { y: 20 }) }}>
           {typed(t, 146.24, 'Which project files did you draw on, and how did you use them?', 2.0)}
@@ -639,7 +669,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 15 — Next week */}
-      <Scene t={t} index={14}>
+      <Scene t={t} index={13}>
         <div className="kit-label" style={enter(t, 155.2, { y: 14 })}>Next week</div>
         <div className="kit-h2" style={enter(t, 155.3, { dur: 0.8, y: 30 })}>New chat, new notes. That's it.</div>
         <div className="kit-card kit-ui" style={{ marginTop: 56, padding: '20px 30px', display: 'flex', alignItems: 'center', gap: 20, background: t >= 160.2 ? '#F7FBF1' : '#FBFBF8', borderColor: t >= 160.2 ? GREEN : LINE, ...enter(t, 155.6, { y: 20 }) }}>
@@ -672,7 +702,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 16 — Share with colleagues */}
-      <Scene t={t} index={15}>
+      <Scene t={t} index={14}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 760px', gap: 60, alignItems: 'center' }}>
           <div>
             <div className="kit-label" style={enter(t, 162.3, { y: 14 })}>Share the project</div>
@@ -706,7 +736,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 17 — Share dialog */}
-      <Scene t={t} index={16} pad={false}>
+      <Scene t={t} index={15} pad={false}>
         <AppWindow
           imgH={IMG_H}
           t={t}
@@ -733,7 +763,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 18 — View or edit */}
-      <Scene t={t} index={17} pad={false}>
+      <Scene t={t} index={16} pad={false}>
         <AppWindow
           imgH={IMG_H}
           t={t}
@@ -778,7 +808,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 19 — Scheduled tasks */}
-      <Scene t={t} index={18}>
+      <Scene t={t} index={17}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 640px', gap: 60, alignItems: 'center' }}>
           <div>
             <div className="kit-label" style={enter(t, 186.7, { y: 14 })}>Optional: scheduled tasks</div>
@@ -815,7 +845,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 20 — New scheduled task */}
-      <Scene t={t} index={19} pad={false}>
+      <Scene t={t} index={18} pad={false}>
         <AppWindow
           imgH={IMG_H}
           t={t}
@@ -871,7 +901,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 21 — A draft every Friday */}
-      <Scene t={t} index={20}>
+      <Scene t={t} index={19}>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 720px', gap: 60, alignItems: 'center' }}>
           <div>
             <div className="kit-label" style={enter(t, 222.45, { y: 14 })}>Every week</div>
@@ -907,7 +937,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 22 — Tips */}
-      <Scene t={t} index={21}>
+      <Scene t={t} index={20}>
         <div className="kit-label" style={enter(t, 230.66, { y: 14 })}>Good to know</div>
         <div className="kit-h2" style={enter(t, 230.8, { dur: 0.8, y: 30 })}>Before you build your own.</div>
         <div style={{ display: 'flex', gap: 30, marginTop: 56 }}>
@@ -963,7 +993,7 @@ const ClaudeProjectsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
       </Scene>
 
       {/* 23 — Closing */}
-      <Scene t={t} index={22} padStyle={{ opacity: 1 - prog(t, 264.6, 0.8, Easing.in(Easing.quad)) }}>
+      <Scene t={t} index={21} padStyle={{ opacity: 1 - prog(t, 264.6, 0.8, Easing.in(Easing.quad)) }}>
         <div className="kit-label" style={enter(t, 259.1, { y: 14 })}>Claude Projects</div>
         <div className="kit-h1" style={enter(t, 259.2, { dur: 0.9, y: 34 })}>
           <span className="kit-mark" style={markStyle(t, 260.16)}>Read the draft</span> before you send it.
