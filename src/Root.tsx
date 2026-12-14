@@ -32,6 +32,7 @@ import { geminiLive } from './data/gemini-live';
 import { geminiScreenSharing } from './data/gemini-screen-sharing';
 import { copilotVoice } from './data/copilot-voice';
 import { copilotNotebook } from './data/copilot-notebook';
+import { geminiNotebooks } from './data/gemini-notebooks';
 import { copilotNotebookLarry } from './data/copilot-notebook-larry';
 import { copilotScheduledPrompt } from './data/copilot-scheduled-prompt';
 import { copilotMeetings } from './data/copilot-meetings';
@@ -411,6 +412,16 @@ export const RemotionRoot: React.FC = () => {
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={copilotNotebookLarry}
+      />
+      <Composition
+        id="GeminiNotebooks"
+        component={Video}
+        durationInFrames={calculateTotalFrames(geminiNotebooks.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={geminiNotebooks}
       />
       <Composition
         id="CopilotScheduledPrompt"
