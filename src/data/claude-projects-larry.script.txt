@@ -10,13 +10,13 @@ If there's work you do every week, a Claude Project gives it a home. You set up 
 
 [pause] I'll keep it Private, so I decide who gets access... and click Create project.
 
-[pause] Now that we're in, I'll go to Instructions, click Add, and paste in my CODO prompt. It's one I've already tested.
+[pause] Now that we're in, I'll go to Instructions, click Add, and paste in my Koh-doh prompt. It's one I've already tested.
 
 [pause] This is the part that stays the same every week. It tells Larry who to be, what the update is for, which rules to follow, and what the finished version should look like.
 
 [pause] What changes each week is the input... the latest progress, decisions, risks, and next steps. I'll bring that in when I start a chat. For now, I'll save the instructions.
 
-[pause] Next, let's give Larry something to learn from. Under Files, I'll click Add. You can upload from your computer, paste in text, or pull something in from Google Drive or another connected service.
+[pause] Next, let's give Larry something to work from. Under Files, I'll click Add. You can upload from your computer, paste in text, or pull something in from Google Drive or another connected service.
 
 [pause] I'm adding one of my previous leadership updates. That way, Larry can see the tone, the structure, and how much detail I usually go into.
 
@@ -46,7 +46,7 @@ If there's work you do every week, a Claude Project gives it a home. You set up 
 
 [pause] Before you build your own, a few tips.
 
-[pause] Add the things Claude will reach for again and again, like templates, examples, or guidelines. File limits depend on your plan, so it's worth checking what yours allows.
+[pause] Add the things Claude will reach for again and again, like templates, examples, or guidelines. File limits can vary, so it's worth checking what your account supports.
 
 [pause] If a chart or diagram really matters, ask Claude to tell you what it sees. And if it's missing something, try uploading that visual on its own as an image.
 
