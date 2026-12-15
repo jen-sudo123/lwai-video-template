@@ -1,0 +1,372 @@
+import { VideoData } from '../scenes/types';
+
+// Gemini in Google Meet: screenshot walkthrough (app-window scenes) + concept cards.
+// Audio: audio/gemini-in-meet.mp3 = ElevenLabs v4 (Daan) take, pre-padded with 3.0s silence for the
+// 90-frame title card (audioStartFrame 90). Unpadded original: audio/gemini-in-meet-raw.mp3 (199.16s).
+// Timing: src/data/gemini-in-meet.transcript.json (word timestamps on the UNPADDED audio).
+// Screenshots: public/gemini-in-meet/images/ (Meet 1920x958, Quick notes doc 1903x832).
+// app-window times are seconds from scene start; coordinates are screenshot pixels.
+//
+//  #  scene                               | VO start (s) | end (s) | frames
+//  0  title card (silent)                  |      -       |    -    |   90
+//  1  intro cards                          |     0.00     |  13.24  |  397
+//  2  Take notes for me (01)               |    13.24     |  32.48  |  577
+//  3  Notes on + host controls (02)        |    32.48     |  46.24  |  413
+//  4  Meeting tools > Transcribe (03)      |    46.24     |  53.20  |  209
+//  5  Start transcription (04)             |    53.20     |  61.44  |  247
+//  6  Ask Gemini (05)                      |    61.44     |  70.52  |  273
+//  7  example questions                    |    70.52     |  78.32  |  234
+//  8  private to you (05)                  |    78.32     |  87.72  |  282
+//  9  join late / catch me up (02)         |    87.72     |  94.88  |  214
+// 10  translation concept                  |    94.88     | 110.92  |  482
+// 11  Captions and translation (06)        |   110.92     | 121.76  |  325
+// 12  Speech translation settings (07)     |   121.76     | 130.60  |  265
+// 13  recap email                          |   130.60     | 141.20  |  318
+// 14  sharing options                      |   141.20     | 155.88  |  440
+// 15  Quick notes / Full notes (doc)       |   155.88     | 175.56  |  591
+// 16  before you share                     |   175.56     | 192.61  |  511
+// 17  close                                |   192.61     | 201.00  |  252
+
+const IMG = 'gemini-in-meet/images/';
+const MEET = { imageWidth: 1920, imageHeight: 958, windowTitle: 'meet.google.com' };
+
+export const geminiInMeet: VideoData = {
+  audioSrc: 'audio/gemini-in-meet.mp3',
+  audioStartFrame: 90,
+  scenes: [
+    // 0 — Title card
+    {
+      layout: 'title-card-green',
+      title: 'Gemini in Google Meet',
+      label: 'GOOGLE WORKSPACE',
+      durationInFrames: 90,
+    },
+
+    // 1 — Intro (0.00 → 13.24). Cues: "take notes" 5.08, "catch up" 7.08, "editable recap" 10.16
+    {
+      layout: 'label-title-body',
+      label: 'GEMINI IN MEET',
+      title: 'Your note-taker, built into the call',
+      body: [
+        'Take notes: Gemini captures the discussion while you talk',
+        'Catch up: ask questions during the call',
+        'Editable recap: a doc you can use to follow up',
+      ],
+      bodyTimings: [152, 212, 305],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardIcons: ['pencil', 'chat-bubble-left-right', 'check'],
+      durationInFrames: 397,
+    },
+
+    // 2 — Take notes for me (13.24 → 32.48)
+    // "top-right" 21.76 (8.52) · "click Take notes for me" 23.2 (9.96) · "check the meeting language" 26.48 (13.24)
+    // "Start taking notes" 30.72 (17.48)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-01-Overview-crop.jpg',
+      imageWidth: 1704,
+      imageHeight: 850,
+      windowTitle: 'meet.google.com',
+      camera: [{ at: 8.2, x: 1400, y: 150, s: 1.9 }],
+      cursor: [
+        { at: 0.5, x: 900, y: 500 },
+        { at: 9.2, x: 1673, y: 28, click: true },
+      ],
+      rings: [{ at: 10.0, x: 1649, y: 4, w: 48, h: 48, spot: true }],
+      steps: [
+        { at: 1.0, text: 'Open Google Meet' },
+        { at: 10.0, text: 'Take notes for me' },
+        { at: 13.2, text: 'Check the language and who gets the notes' },
+        { at: 17.4, text: 'Start taking notes' },
+      ],
+      durationInFrames: 577,
+    },
+
+    // 3 — Notes on + host controls (32.48 → 46.24)
+    // "lets everyone know" 32.88 (0.4) · "stop and restart" 39.52 (7.04) · "stay out of the recap" 44.16 (11.68)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-02-Notes.jpg',
+      ...MEET,
+      camera: [{ at: 0.2, x: 1560, y: 280, s: 1.7 }],
+      rings: [
+        { at: 0.5, until: 6.8, x: 1595, y: 88, w: 300, h: 60 },
+        { at: 7.0, x: 1598, y: 383, w: 290, h: 42, spot: true },
+      ],
+      steps: [
+        { at: 0.5, text: 'Everyone sees that notes are on' },
+        { at: 7.0, text: 'Host controls: stop and restart notes' },
+      ],
+      durationInFrames: 413,
+    },
+
+    // 4 — Meeting tools > Transcribe (46.24 → 53.20)
+    // "open Meeting tools" 48.56 (2.32) · "bottom-right" 49.92 (3.68) · "Transcribe" 51.76 (5.52)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-03-Meeting-tools.jpg',
+      ...MEET,
+      camera: [{ at: 3.0, x: 1560, y: 520, s: 1.5 }],
+      cursor: [
+        { at: 0.3, x: 1200, y: 600 },
+        { at: 1.6, x: 1832, y: 914, click: true },
+        { at: 4.7, x: 1700, y: 297, click: true },
+      ],
+      rings: [
+        { at: 2.4, until: 5.3, x: 1808, y: 890, w: 48, h: 48 },
+        { at: 5.5, x: 1561, y: 265, w: 326, h: 64, spot: true },
+      ],
+      steps: [
+        { at: 2.4, text: 'Meeting tools' },
+        { at: 5.5, text: 'Transcribe' },
+      ],
+      durationInFrames: 209,
+    },
+
+    // 5 — Start transcription (53.20 → 61.44)
+    // "Start transcription" 53.52 (0.32) · "saves the transcript" 56.56 (3.36) · "organizer's Google Drive" 58.96 (5.76)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-04-Transcription.jpg',
+      ...MEET,
+      camera: [{ at: 0.01, dur: 0.01, x: 1560, y: 520, s: 1.5 }],
+      cursor: [{ at: 0.0, x: 1724, y: 821, click: true, dur: 0.4 }],
+      rings: [
+        { at: 0.4, until: 3.2, x: 1577, y: 797, w: 294, h: 48 },
+        { at: 3.3, x: 1574, y: 468, w: 300, h: 46, spot: true },
+      ],
+      steps: [
+        { at: 0.4, text: 'Start transcription' },
+        { at: 3.3, text: "Saved to the organizer's Drive" },
+      ],
+      durationInFrames: 247,
+    },
+
+    // 6 — Ask Gemini (61.44 → 70.52)
+    // "Ask Gemini" 63.76 (2.32) · "suggested questions" 67.28 (5.84) · "type my own" 68.96 (7.52)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-05-Ask-Gemini.jpg',
+      ...MEET,
+      camera: [{ at: 1.8, x: 560, y: 760, s: 1.8 }],
+      rings: [
+        { at: 2.3, until: 5.6, x: 172, y: 738, w: 364, h: 214 },
+        { at: 5.8, until: 7.3, x: 160, y: 803, w: 340, h: 40, spot: true },
+        { at: 7.5, x: 160, y: 860, w: 340, h: 40, spot: true },
+      ],
+      steps: [
+        { at: 2.3, text: 'Ask Gemini' },
+        { at: 5.8, text: 'Pick a suggested question' },
+        { at: 7.5, text: 'Or type your own' },
+      ],
+      durationInFrames: 273,
+    },
+
+    // 7 — Example questions (70.52 → 78.32). "what decisions" 72.48 (59f) · "what did Molly say" 75.52 (150f)
+    {
+      layout: 'label-title-body',
+      label: 'ASK GEMINI',
+      title: 'Ask about the meeting so far',
+      body: ['What decisions have we made so far?', 'What did Molly say about the timeline?'],
+      bodyTimings: [59, 150],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardIcons: ['chat-bubble-left-right', 'chat-bubble-left-right'],
+      durationInFrames: 234,
+    },
+
+    // 8 — Private to you (78.32 → 87.72)
+    // "live meeting captions" 80.64 (2.32) · "My questions" 83.68 (5.36) · "private to me" 86.16 (7.84)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-05-Ask-Gemini.jpg',
+      ...MEET,
+      camera: [
+        { at: 0.01, dur: 0.01, x: 560, y: 760, s: 1.8 },
+        { at: 5.0, x: 420, y: 790, s: 2.4 },
+      ],
+      rings: [{ at: 5.3, x: 170, y: 745, w: 340, h: 44, spot: true }],
+      steps: [
+        { at: 2.3, text: 'Answers come from live captions' },
+        { at: 5.3, text: 'Only visible to you' },
+      ],
+      durationInFrames: 282,
+    },
+
+    // 9 — Join late (87.72 → 94.88). "ask what I missed" 89.32 (1.6) · "Take notes for me was already running" 91.04 (3.32)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-02-Notes.jpg',
+      ...MEET,
+      camera: [{ at: 0.5, x: 1560, y: 280, s: 1.7 }],
+      cursor: [
+        { at: 0.2, x: 1300, y: 500 },
+        { at: 1.0, x: 1743, y: 352, click: true },
+      ],
+      rings: [{ at: 1.8, x: 1598, y: 331, w: 290, h: 42, spot: true }],
+      steps: [
+        { at: 1.8, text: 'Joined late? Catch me up' },
+        { at: 3.3, text: 'Works if notes were already on' },
+      ],
+      durationInFrames: 214,
+    },
+
+    // 10 — Translation concept (94.88 → 110.92)
+    // "translated captions" 102.64 (233f) · "With Speech Translation" 107.52 (379f)
+    {
+      layout: 'label-title-body',
+      label: 'LIVE TRANSLATION',
+      title: 'Meet across languages',
+      body: [
+        "Translated captions: read what's said in your language",
+        'Speech Translation: hear it in your language, where available',
+      ],
+      bodyTimings: [233, 379],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardIcons: ['eye', 'chat-bubble-left-right'],
+      durationInFrames: 482,
+    },
+
+    // 11 — Captions and translation (110.92 → 121.76)
+    // "click Captions and translation" 112.6 (1.68) · "turn on captions" 117.04 (6.12) · "Turn on speech translation" 119.28 (8.36)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-06-Translation.jpg',
+      ...MEET,
+      camera: [{ at: 1.2, x: 960, y: 820, s: 1.8 }],
+      cursor: [
+        { at: 0.2, x: 1100, y: 600 },
+        { at: 1.0, x: 1027, y: 914, click: true },
+      ],
+      rings: [
+        { at: 1.8, until: 5.9, x: 999, y: 888, w: 56, h: 52 },
+        { at: 6.1, until: 8.1, x: 663, y: 841, w: 268, h: 34, spot: true },
+        { at: 8.3, x: 939, y: 841, w: 268, h: 34, spot: true },
+      ],
+      steps: [
+        { at: 1.8, text: 'Captions and translation' },
+        { at: 6.1, text: 'Turn on captions' },
+        { at: 8.3, text: 'Translate speech' },
+      ],
+      durationInFrames: 325,
+    },
+
+    // 12 — Speech translation settings (121.76 → 130.60)
+    // "choose the language" 124.04 (2.28) · "allow my own voice" 126.96 (5.2)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-07-Speech-settings.jpg',
+      ...MEET,
+      camera: [{ at: 0.5, x: 1060, y: 440, s: 1.5 }],
+      rings: [
+        { at: 2.3, until: 5.0, x: 840, y: 321, w: 496, h: 58, spot: true },
+        { at: 5.2, x: 1161, y: 497, w: 158, h: 42, spot: true },
+      ],
+      steps: [
+        { at: 0.5, text: 'Speech translation settings' },
+        { at: 2.3, text: 'Choose the language you hear' },
+        { at: 5.2, text: 'Allow your voice to be translated' },
+      ],
+      durationInFrames: 265,
+    },
+
+    // 13 — Recap email (130.60 → 141.20). "organizer" 136.72 (184f) · "Google Docs" 140.08 (284f)
+    {
+      layout: 'label-title-body',
+      label: 'AFTER THE MEETING',
+      title: 'The recap comes to you',
+      body: [
+        'Email: the organizer and selected recipients get a link',
+        'Google Docs: the notes open as a doc you can edit',
+      ],
+      bodyTimings: [184, 284],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardIcons: ['bolt', 'pencil'],
+      durationInFrames: 318,
+    },
+
+    // 14 — Sharing options (141.20 → 155.88)
+    // "hosts and co-hosts only" 144.72 (106f) · "invited guests inside" 147.0 (174f) · "all invited guests" 150.08 (266f)
+    {
+      layout: 'label-title-body',
+      label: 'SCHEDULED MEETINGS',
+      title: 'Choose who gets the recap',
+      body: [
+        'Hosts and co-hosts only',
+        'Invited guests inside your organization',
+        "All invited guests: including people who couldn't attend",
+      ],
+      bodyTimings: [106, 174, 266],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardIcons: ['user', 'eye', 'check'],
+      durationInFrames: 440,
+    },
+
+    // 15 — The recap doc (155.88 → 175.56)
+    // "two tabs" 157.72 (1.84) · "Quick notes" 159.76 (3.88) · "main takeaways" 161.0 (5.12)
+    // "next steps" 164.84 (8.96) · "open Full notes" 168.32 (12.44) · "decisions we made" 171.4 (15.52)
+    // NOTE: no Full notes screenshot yet; the cursor clicks the Full notes tab on the Quick notes image.
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-08-Quick-notes-full.png',
+      imageWidth: 1903,
+      imageHeight: 832,
+      windowTitle: 'docs.google.com',
+      camera: [
+        { at: 1.4, x: 520, y: 260, s: 1.8 },
+        { at: 4.9, x: 1060, y: 330, s: 1.5 },
+        { at: 8.4, x: 1060, y: 680, s: 1.5 },
+        { at: 11.4, x: 520, y: 260, s: 1.8 },
+      ],
+      cursor: [
+        { at: 0.5, x: 420, y: 420 },
+        { at: 11.7, x: 76, y: 140, click: true },
+      ],
+      rings: [
+        { at: 1.8, until: 3.7, x: 4, y: 82, w: 226, h: 80 },
+        { at: 3.9, until: 4.9, x: 4, y: 85, w: 226, h: 38, spot: true },
+        { at: 9.0, until: 11.4, x: 738, y: 736, w: 640, h: 96, spot: true },
+        { at: 12.5, x: 4, y: 121, w: 226, h: 38, spot: true },
+      ],
+      steps: [
+        { at: 1.8, text: 'Two tabs: Quick notes and Full notes' },
+        { at: 3.9, text: 'Quick notes: the main takeaways' },
+        { at: 9.0, text: 'Next steps' },
+        { at: 12.5, text: 'Full notes: summary, decisions, open questions' },
+      ],
+      durationInFrames: 591,
+    },
+
+    // 16 — Before you share (175.56 → 192.61)
+    // "check the action items" 183.2 (229f) · "correct anything" 186.56 (330f) · "who owns each next step" 190.16 (438f)
+    {
+      layout: 'label-title-body',
+      label: 'BEFORE YOU SHARE',
+      title: 'Turn the recap into a working document',
+      body: [
+        'Check: the action items against the discussion',
+        'Correct: anything Gemini misunderstood',
+        'Clarify: who owns each next step',
+      ],
+      bodyTimings: [229, 330, 438],
+      bodyRight: true,
+      bodyCards: true,
+      bodyCardIcons: ['eye', 'pencil', 'user'],
+      durationInFrames: 511,
+    },
+
+    // 17 — Close (192.61 → 201.00)
+    {
+      layout: 'big-statement',
+      text: 'What we agreed on,\nand what happens next.',
+      highlight: 'what happens next.',
+      animation: 'fade',
+      lineTimings: [0, 150],
+      durationInFrames: 252,
+    },
+  ],
+};
