@@ -19,7 +19,6 @@ import {
   LINE,
   MUTED,
   RED,
-  Spark,
   enter,
   makeScene,
   markStyle,
@@ -344,7 +343,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
         <div className="kit-label" style={enter(t, 113.9, { y: 14 })}>Depends on your version</div>
         <div className="kit-h2" style={enter(t, 114.0, { dur: 0.8, y: 30 })}>Gemini may check in first.</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 40, marginTop: 64 }}>
-          <div className="kit-pill" style={{ fontSize: 30, ...enter(t, 114.48, { x: -20, y: 0 }) }}><Spark size={30} /> Your prompt</div>
+          <div className="kit-pill" style={{ fontSize: 30, ...enter(t, 114.48, { x: -20, y: 0 }) }}>Your prompt</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 26 }}>
             {[
               ['Asks follow-up questions', 118.0, false],
