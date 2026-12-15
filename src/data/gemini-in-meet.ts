@@ -10,7 +10,8 @@ import { VideoData } from '../scenes/types';
 //  #  scene                               | VO start (s) | end (s) | frames
 //  0  title card (silent)                  |      -       |    -    |   90
 //  1  intro cards                          |     0.00     |  13.24  |  397
-//  2  Take notes for me (01)               |    13.24     |  32.48  |  577
+//  2  Take notes for me (01)               |    13.24     |  25.28  |  361
+// 2b  Notes settings (02b)                 |    25.28     |  32.48  |  216
 //  3  Notes on + host controls (02)        |    32.48     |  46.24  |  413
 //  4  Meeting tools > Transcribe (03)      |    46.24     |  53.20  |  209
 //  5  Start transcription (04)             |    53.20     |  61.44  |  247
@@ -77,10 +78,29 @@ export const geminiInMeet: VideoData = {
       steps: [
         { at: 1.0, text: 'Open Google Meet' },
         { at: 10.0, text: 'Take notes for me' },
-        { at: 13.2, text: 'Check the language and who gets the notes' },
-        { at: 17.4, text: 'Start taking notes' },
       ],
-      durationInFrames: 577,
+      durationInFrames: 361,
+    },
+
+    // 2b — Notes settings (25.28 → 32.48). Screenshot 856x708 padded left to 1419x708 (x +563).
+    // "check the meeting language" 26.48 (1.2) · "who'll receive the notes" 27.92 (2.64) · "Start taking notes" 30.72 (5.44)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-02b-Notes-settings-wide.png',
+      imageWidth: 1419,
+      imageHeight: 708,
+      windowTitle: 'meet.google.com',
+      camera: [{ at: 0.01, dur: 0.01, x: 1060, y: 340, s: 1.35 }],
+      rings: [
+        { at: 1.2, until: 2.5, x: 1099, y: 416, w: 288, h: 50, spot: true },
+        { at: 2.6, until: 5.3, x: 1099, y: 216, w: 288, h: 66, spot: true },
+      ],
+      steps: [
+        { at: 1.2, text: 'Check the meeting language' },
+        { at: 2.6, text: 'Choose who gets the notes' },
+        { at: 5.4, text: 'Start taking notes' },
+      ],
+      durationInFrames: 216,
     },
 
     // 3 — Notes on + host controls (32.48 → 46.24)
