@@ -46,7 +46,7 @@ You can create a full presentation with Gemini in two places. You can work direc
 
 [pause] A few things to keep in mind.
 
-[short pause] First, full presentation generation inside Google Slides requires an eligible Google Workspace or Google AI plan, and is currently available on desktop, in English. Presentation generation in the Gemini web app is available more broadly, including with personal Google accounts.
+[short pause] First, availability varies. Full presentation generation inside Google Slides depends on your Google plan, while the Gemini web app is available more broadly. Check what your account supports.
 
 [pause] Second, when brand consistency matters, give Gemini a strong reference presentation, and use Skills to capture your recurring requirements. The better your reference materials, the less formatting and rewriting you're likely to need.
 
