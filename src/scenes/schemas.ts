@@ -34,6 +34,8 @@ const appWindow = z.object({
   rings: z.array(z.object({ at: z.number(), until: z.number().optional(), x: z.number(), y: z.number(), w: z.number(), h: z.number(), spot: z.boolean().optional() })).optional(),
   steps: z.array(z.object({ at: z.number(), text: z.string() })).optional(),
   continueFrom: z.string().optional(),
+  seamless: z.boolean().optional(),
+  typing: z.array(z.object({ at: z.number(), until: z.number().optional(), dur: z.number().optional(), x: z.number(), y: z.number(), w: z.number(), h: z.number(), text: z.string(), size: z.number().optional(), color: z.string().optional(), bg: z.string().optional() })).optional(),
   durationInFrames: z.number(),
 });
 

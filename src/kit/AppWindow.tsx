@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img } from 'remotion';
-import { BACK, IN_OUT, OUT, enter, prog } from './motion';
+import { BACK, IN_OUT, OUT, enter, prog, typed } from './motion';
 import { INK, LIME, LINE, MUTED } from './theme';
 
 // Part of the LWAI demo kit — see src/kit/README.md.
@@ -16,6 +16,8 @@ export type AppWindowCam = { at: number; x: number; y: number; s: number; dur?: 
 export type AppWindowCur = { at: number; x: number; y: number; click?: boolean; dur?: number };
 export type AppWindowRing = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean };
 export type AppWindowStep = { at: number; text: string };
+// Text typed into a box on the screenshot (covers what's under it with bg). dur = typing time in seconds.
+export type AppWindowTyping = { at: number; until?: number; dur?: number; x: number; y: number; w: number; h: number; text: string; size?: number; color?: string; bg?: string };
 
 export const lerpKeys = <T extends { at: number; dur?: number }>(
   t: number,
@@ -48,9 +50,10 @@ export const AppWindow: React.FC<{
   imgW?: number;
   // Clean cut from a previous screenshot: no window entrance, the image crossfades from fromSrc (0.5s).
   noEntrance?: boolean;
+  typing?: AppWindowTyping[];
   fromSrc?: string;
   imgH?: number;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, noEntrance = false, fromSrc }) => {
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, noEntrance = false, fromSrc, typing = [] }) => {
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;
@@ -104,6 +107,17 @@ export const AppWindow: React.FC<{
           {fromSrc && imgIn < 1 && <Img src={fromSrc} style={{ position: 'absolute', left: 0, top: 0, width: vw, height: vh, display: 'block' }} />}
           <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', opacity: imgIn, transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
             <Img src={src} style={{ width: IMG_W, height: IMG_H, display: 'block' }} />
+            {typing.map((ty, i) => {
+              if (t < ty.at || (ty.until !== undefined && t >= ty.until)) return null;
+              const shown = typed(t, ty.at, ty.text, ty.dur ?? ty.text.length * 0.045);
+              const caret = Math.floor((t - ty.at) * 2) % 2 === 0;
+              return (
+                <div key={'ty' + i} style={{ position: 'absolute', left: ty.x, top: ty.y, width: ty.w, height: ty.h, background: ty.bg ?? '#101010', display: 'flex', alignItems: 'center', fontFamily: 'Public Sans', fontSize: ty.size ?? 16, color: ty.color ?? '#E3E3E3', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                  {shown}
+                  <span style={{ display: 'inline-block', width: 1.5, height: (ty.size ?? 16) * 1.2, marginLeft: 1, background: ty.color ?? '#E3E3E3', opacity: caret ? 1 : 0 }} />
+                </div>
+              );
+            })}
             {rings.map((r, i) => {
               const a = prog(t, r.at, 0.45, BACK) * (r.until ? 1 - prog(t, r.until, 0.4) : 1);
               if (a <= 0) return null;

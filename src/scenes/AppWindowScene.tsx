@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { LogoFooter } from '../Logo';
-import { AppWindow, AppWindowCam, AppWindowCur, AppWindowRing, AppWindowStep } from '../kit';
+import { AppWindow, AppWindowCam, AppWindowCur, AppWindowRing, AppWindowStep, AppWindowTyping } from '../kit';
 
 type AppWindowSceneProps = {
   image: string;
@@ -13,6 +13,8 @@ type AppWindowSceneProps = {
   rings?: AppWindowRing[];
   steps?: AppWindowStep[];
   continueFrom?: string;
+  seamless?: boolean;
+  typing?: AppWindowTyping[];
 };
 
 // Screenshot in an animated browser window (demo-kit style): camera pan/zoom, cursor with clicks,
@@ -28,6 +30,8 @@ export const AppWindowScene: React.FC<AppWindowSceneProps> = ({
   rings,
   steps,
   continueFrom,
+  seamless,
+  typing,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -44,7 +48,8 @@ export const AppWindowScene: React.FC<AppWindowSceneProps> = ({
         cursor={cursor}
         rings={rings}
         steps={steps}
-        noEntrance={!!continueFrom}
+        noEntrance={!!continueFrom || !!seamless}
+        typing={typing}
         fromSrc={continueFrom ? staticFile(continueFrom) : undefined}
       />
       <LogoFooter />

@@ -78,6 +78,8 @@ export const SceneRenderer: React.FC<{ scene: Scene; hasClipLayer?: boolean }> =
           rings={scene.rings}
           steps={scene.steps}
           continueFrom={scene.continueFrom}
+          seamless={scene.seamless}
+          typing={scene.typing}
         />
       );
     case 'centered-image-caption':

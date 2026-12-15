@@ -16,7 +16,7 @@ import { VideoData } from '../scenes/types';
 //  4  Meeting tools > Transcribe (03)      |    46.24     |  53.20  |  209
 //  5  Start transcription (04)             |    53.20     |  61.44  |  247
 //  6  Ask Gemini (05)                      |    61.44     |  70.52  |  273
-//  7  example questions                    |    70.52     |  78.32  |  234
+//  7  example questions typed (05)       |    70.52     |  78.32  |  234
 //  8  private to you (05)                  |    78.32     |  87.72  |  282
 //  9  join late / catch me up (02)         |    87.72     |  94.88  |  214
 // 10  translation concept                  |    94.88     | 110.92  |  482
@@ -158,15 +158,15 @@ export const geminiInMeet: VideoData = {
       durationInFrames: 247,
     },
 
-    // 6 — Ask Gemini (61.44 → 70.52)
+    // 6 — Ask Gemini (61.44 → 70.52). Zooms into the Ask Gemini panel and stays zoomed through scene 8.
     // "Ask Gemini" 63.76 (2.32) · "suggested questions" 67.28 (5.84) · "type my own" 68.96 (7.52)
     {
       layout: 'app-window',
       image: IMG + 'Meet-05-Ask-Gemini.jpg',
       continueFrom: IMG + 'Meet-04-Transcription.jpg',
       ...MEET,
+      camera: [{ at: 1.8, x: 440, y: 800, s: 1.9, dur: 1.2 }],
       rings: [
-        { at: 2.3, until: 5.6, x: 172, y: 738, w: 364, h: 214 },
         { at: 5.8, until: 7.3, x: 160, y: 803, w: 340, h: 40, spot: true },
         { at: 7.5, x: 160, y: 860, w: 340, h: 40, spot: true },
       ],
@@ -178,26 +178,36 @@ export const geminiInMeet: VideoData = {
       durationInFrames: 273,
     },
 
-    // 7 — Example questions (70.52 → 78.32). "what decisions" 72.48 (59f) · "what did Molly say" 75.52 (150f)
+    // 7 — Example questions typed into Ask Gemini (70.52 → 78.32)
+    // "what decisions" 72.48 (1.96) · "what did Molly say" 75.52 (5.0)
     {
-      layout: 'label-title-body',
-      label: 'ASK GEMINI',
-      title: 'Ask about the meeting so far',
-      body: ['What decisions have we made so far?', 'What did Molly say about the timeline?'],
-      bodyTimings: [59, 150],
-      bodyRight: true,
-      bodyCards: true,
-      bodyCardIcons: ['chat-bubble-left-right', 'chat-bubble-left-right'],
+      layout: 'app-window',
+      image: IMG + 'Meet-05-Ask-Gemini.jpg',
+      seamless: true,
+      ...MEET,
+      camera: [{ at: 0.01, dur: 0.01, x: 440, y: 800, s: 1.9 }],
+      rings: [{ at: 0, x: 160, y: 860, w: 340, h: 40, spot: true }],
+      typing: [
+        { at: 1.9, until: 4.9, dur: 1.5, x: 186, y: 866, w: 290, h: 30, text: 'What decisions have we made so far?' },
+        { at: 5.0, dur: 1.6, x: 186, y: 866, w: 290, h: 30, text: 'What did Molly say about the timeline?' },
+      ],
+      steps: [{ at: 0, text: 'Type your own question' }],
       durationInFrames: 234,
     },
 
-    // 8 — Private to you (78.32 → 87.72)
+    // 8 — Private to you (78.32 → 87.72). Starts zoomed, zooms back out before the cut to scene 9.
     // "live meeting captions" 80.64 (2.32) · "My questions" 83.68 (5.36) · "private to me" 86.16 (7.84)
     {
       layout: 'app-window',
       image: IMG + 'Meet-05-Ask-Gemini.jpg',
+      seamless: true,
       ...MEET,
-      rings: [{ at: 5.3, x: 170, y: 745, w: 340, h: 44, spot: true }],
+      camera: [
+        { at: 0.01, dur: 0.01, x: 440, y: 800, s: 1.9 },
+        { at: 8.4, x: 960, y: 479, s: 1, dur: 0.8 },
+      ],
+      typing: [{ at: 0, until: 8.4, dur: 0.01, x: 186, y: 866, w: 290, h: 30, text: 'What did Molly say about the timeline?' }],
+      rings: [{ at: 5.3, until: 8.3, x: 170, y: 745, w: 340, h: 44, spot: true }],
       steps: [
         { at: 2.3, text: 'Answers come from live captions' },
         { at: 5.3, text: 'Only visible to you' },

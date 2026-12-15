@@ -36,6 +36,10 @@ export type Scene =
       steps?: Array<{ at: number; text: string }>;
       // Previous scene's screenshot (same aspect, full view): skip the window entrance and crossfade from it.
       continueFrom?: string;
+      // Same screenshot as the previous scene: skip the window entrance (start the camera where it ended).
+      seamless?: boolean;
+      // Text typed into a box on the screenshot (image pixels; times from scene start).
+      typing?: Array<{ at: number; until?: number; dur?: number; x: number; y: number; w: number; h: number; text: string; size?: number; color?: string; bg?: string }>;
       durationInFrames: number;
     }
   | {
