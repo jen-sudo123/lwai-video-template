@@ -47,7 +47,11 @@ export const AppWindow: React.FC<{
   title?: string;
   imgW?: number;
   imgH?: number;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080 }) => {
+  /** false: captions show a lime dot instead of "STEP n" (when the video has its own step numbering) */
+  numbered?: boolean;
+  /** extra layers drawn on top of the screenshot, in the screenshot's own pixels (move with the camera) */
+  children?: React.ReactNode;
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, numbered = true, children }) => {
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;
@@ -99,6 +103,7 @@ export const AppWindow: React.FC<{
         <div style={{ position: 'relative', width: vw, height: vh, overflow: 'hidden' }}>
           <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
             <Img src={src} style={{ width: IMG_W, height: IMG_H, display: 'block' }} />
+            {children}
             {rings.map((r, i) => {
               const a = prog(t, r.at, 0.45, BACK) * (r.until ? 1 - prog(t, r.until, 0.4) : 1);
               if (a <= 0) return null;
@@ -159,9 +164,13 @@ export const AppWindow: React.FC<{
           }}
         >
           <div style={{ fontFamily: 'Public Sans', color: INK, display: 'flex', alignItems: 'center', gap: 16, padding: '12px 26px 12px 14px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
-            <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>
-              STEP {stepIdx + 1}
-            </span>
+            {numbered ? (
+              <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>
+                STEP {stepIdx + 1}
+              </span>
+            ) : (
+              <span style={{ width: 14, height: 14, borderRadius: '50%', background: LIME, marginLeft: 8 }} />
+            )}
             {step.text}
           </div>
         </div>
