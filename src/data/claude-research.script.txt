@@ -1,0 +1,31 @@
+Claude Research helps you investigate a question that takes more than a quick search. It runs a series of searches, uses what it finds to decide where to look next... and brings it all together in a report with citations you can open and check.
+
+[pause] In this demo, I'll use it to prepare a board discussion brief for a European AI training provider. The board needs to decide whether to run a U.S. pilot in the next 12 months, and which market to test first.
+
+[pause] I'm in Claude on the web. I click the plus icon in the prompt box and select Research. The blue Research icon tells me it's on.
+
+[pause] Now I'll paste my prompt. I give Claude the business context, the decision the board needs to make, and the criteria I want it to use... and I ask it to cite its sources and flag anything it's estimating or assuming.
+
+[short pause] Depending on how much context you provide, Claude may ask a few follow-up questions before it starts. Here, I've given it enough to begin researching right away.
+
+[pause] While Claude is working, I can click the research progress card to open the research panel. Here, I can see the research plan, how many sources Claude has found so far, and which parts of the question it's investigating.
+
+[short pause] I can also click the source count to explore the searches Claude has run and the individual sources it has found.
+
+[pause] What makes Research useful is that Claude builds on its findings as it goes. It can explore different angles, follow up on new questions, and cross-check information across multiple sources. How long it takes depends on the scope and complexity of the research.
+
+[pause] Once the research is complete, Claude gives me a summary in the conversation and opens the full report in a separate panel. I can see how it has structured the findings, compared the three markets against my criteria, and built a recommendation from the available evidence.
+
+[pause] I'll start with the comparison table to see what's driving that recommendation... then open the citations behind the key claims. For example, if Claude uses the number of employers to estimate market potential, I'll check whether the source counts individual companies or business locations. That distinction can change how I read the findings.
+
+[pause] I can also continue the conversation to challenge the analysis. I'll ask one follow-up question. What assumption could change your recommendation, and how could we test it before committing to a pilot?
+
+[short pause] Claude revisits its analysis, identifies the assumptions that could shift the recommendation, and suggests practical ways to test them. This is where Research earns its place. You move from gathering information to examining the evidence, challenging assumptions, and making a better-informed decision.
+
+[pause] A few things to keep in mind. First, availability and usage. Research is available on paid Claude plans, on the web, desktop, and mobile. It counts toward your usual usage limits, and it can use them up faster than a standard conversation.
+
+[pause] Second, connected sources. Claude can combine web research with information from your connected tools. To include internal material, start your research on the web or in Claude Desktop, and name the source you want Claude to use. For example, an approved planning document in Google Drive with your budget and delivery constraints. Research started in the mobile app searches the web only.
+
+[pause] Third, if Claude replies without starting a research session, ask it directly to use the Research tool.
+
+[pause] And finally, always verify the evidence. The number of sources tells you how widely Claude searched... not how reliable the conclusion is. Open the citations that matter most to your decision, check what they actually support, and challenge the assumptions behind the recommendation.
