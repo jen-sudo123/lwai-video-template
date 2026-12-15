@@ -4,7 +4,7 @@ When you have a complex idea to explain in a deck, ChatGPT Images can help you t
 
 [pause] For this demo, I'll turn The Co-Pilot Economy into a single-page infographic. I'll use our Lead with AI Design skill for brand guidance, and a Koh-doh prompt to define what the visual should include.
 
-[short pause] I'll type the at sign, select Lead with AI Design from the suggestions, and paste my prompt along with the source material.
+[short pause] I'll type the at sign, select it from the suggestions, and paste my prompt along with the source material.
 
 [pause] The brief gives ChatGPT a layout to follow, and a clear boundary for the content. Every label and claim should come from the source.
 
