@@ -1,8 +1,8 @@
 When you have a complex idea to explain in a deck, ChatGPT Images can help you turn it into a first draft. You can specify the layout and labels, refine the image in the same chat... and even turn it into a short animation.
 
-[pause] Step one: generate a first draft. I'll open ChatGPT in my browser and ask for an image directly in the chat. You can also start from the Images page.
+[pause] I'll open ChatGPT in my browser and ask for an image directly in the chat. You can also start from the Images page.
 
-[pause] For this demo, I'll turn The Co-Pilot Economy into a single-page infographic. I'll use our Lead with AI Design skill for brand guidance, and a CODO prompt to define what the visual should include.
+[pause] For this demo, I'll turn The Co-Pilot Economy into a single-page infographic. I'll use our Lead with AI Design skill for brand guidance, and a Koh-doh prompt to define what the visual should include.
 
 [short pause] I'll type the at sign, select LWAI Design from the suggestions, and paste my prompt along with the source material.
 
@@ -12,13 +12,13 @@ When you have a complex idea to explain in a deck, ChatGPT Images can help you t
 
 [pause] When the draft comes back, I check four things. Are the labels spelled correctly? Does the layout guide the eye in the right order? Is anything missing, or overstated? And could someone new to the topic follow it?
 
-[pause] Step two: adjust the image. The bottom section feels crowded, so I'll ask for a focused edit in the same chat. More white space, stronger section headers, and a lighter bottom section that's easier to scan on a slide.
+[pause] The bottom section feels crowded, so I'll ask for a focused edit in the same chat. More white space, stronger section headers, and a lighter bottom section that's easier to scan on a slide.
 
 [short pause] For a local edit, I can open the image and use Comment to point to the exact spot I want to change.
 
 [pause] I'll check the whole image again, because nearby details can change too. Then I'll download it. I can also find it later under Images, in the My images tab.
 
-[pause] Next, let's turn the visual into a GIF. You can ask for one from a prompt, or animate a still image.
+[pause] You can also turn a visual into a GIF. Ask for one from a prompt, or animate a still image.
 
 [short pause] I'll stay in the same chat and ask ChatGPT to highlight the five strategies in the final section, one at a time. The prompt spells out what moves... and what stays fixed.
 
@@ -36,7 +36,7 @@ When you have a complex idea to explain in a deck, ChatGPT Images can help you t
 
 [short pause] I can reuse the saved reference in other chats too. If it doesn't appear in the suggestions, I can attach it directly.
 
-[pause] A few practical notes. Choose the aspect ratio up front: if the image is going into a widescreen deck, say so in the prompt. For labels you'll update often, add them as editable text in the slide.
+[pause] Choose the aspect ratio up front: if the image is going into a widescreen deck, say so in the prompt. For labels you'll update often, add them as editable text in the slide.
 
 [short pause] Image generation limits vary by plan, so check that GIFs and saved references are available in the account you'll use.
 
