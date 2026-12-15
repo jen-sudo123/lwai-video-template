@@ -26,7 +26,7 @@ import { VideoData } from '../scenes/types';
 // 14  sharing options                      |   141.20     | 155.88  |  440
 // 15  Quick notes (doc)                   |   155.88     | 168.40  |  376
 // 15b Full notes (doc)                    |   168.40     | 175.56  |  215
-// 16  before you share                     |   175.56     | 192.61  |  511
+// 16  before you share: next steps (10)  |   175.56     | 192.61  |  511
 // 17  close                                |   192.61     | 201.00  |  252
 
 const IMG = 'gemini-in-meet/images/';
@@ -379,21 +379,29 @@ export const geminiInMeet: VideoData = {
       durationInFrames: 215,
     },
 
-    // 16 — Before you share (175.56 → 192.61)
-    // "check the action items" 183.2 (229f) · "correct anything" 186.56 (330f) · "who owns each next step" 190.16 (438f)
+    // 16 — Before you share: Quick notes > Next steps (175.56 → 192.61). Screenshot 1487x489 padded at (+6,+43)
+    // to 1903x832 so the tab sidebar lines up with the doc shots.
+    // "working document" 179.76 (4.2) · "check the action items" 183.2 (7.64) · "correct anything" 186.56 (11.0)
+    // "who owns each next step" 190.16 (14.6)
     {
-      layout: 'label-title-body',
-      label: 'BEFORE YOU SHARE',
-      title: 'Turn the recap into a working document',
-      body: [
-        'Check: the action items against the discussion',
-        'Correct: anything Gemini misunderstood',
-        'Clarify: who owns each next step',
+      layout: 'app-window',
+      image: IMG + 'Meet-10-Next-steps-aligned.png',
+      continueFrom: IMG + 'Meet-09-Full-notes-aligned.png',
+      imageWidth: 1903,
+      imageHeight: 832,
+      windowTitle: 'docs.google.com',
+      camera: [{ at: 4.0, x: 870, y: 200, s: 1.7, dur: 1.4 }],
+      rings: [
+        { at: 7.6, until: 10.8, x: 560, y: 78, w: 616, h: 206, spot: true },
+        { at: 11.0, until: 14.4, x: 562, y: 163, w: 612, h: 40, spot: true },
+        { at: 14.6, x: 599, y: 80, w: 28, h: 200, spot: true },
       ],
-      bodyTimings: [229, 330, 438],
-      bodyRight: true,
-      bodyCards: true,
-      bodyCardIcons: ['eye', 'pencil', 'user'],
+      steps: [
+        { at: 4.2, text: 'Edit the recap like any Google Doc' },
+        { at: 7.6, text: 'Check the action items' },
+        { at: 11.0, text: 'Correct anything Gemini got wrong' },
+        { at: 14.6, text: 'Confirm who owns each next step' },
+      ],
       durationInFrames: 511,
     },
 
