@@ -46,8 +46,11 @@ export const AppWindow: React.FC<{
   width?: number;
   title?: string;
   imgW?: number;
+  // Clean cut from a previous screenshot: no window entrance, the image crossfades from fromSrc (0.5s).
+  noEntrance?: boolean;
+  fromSrc?: string;
   imgH?: number;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080 }) => {
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, noEntrance = false, fromSrc }) => {
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;
@@ -60,7 +63,8 @@ export const AppWindow: React.FC<{
   let ty = vh / 2 - c.y * S;
   tx = Math.min(0, Math.max(vw - IMG_W * S, tx));
   ty = Math.min(0, Math.max(vh - IMG_H * S, ty));
-  const winIn = prog(t, start, 0.7, OUT);
+  const winIn = noEntrance ? 1 : prog(t, start, 0.7, OUT);
+  const imgIn = fromSrc ? prog(t, start, 0.5) : 1;
 
   // cursor
   const cur = cursor.length ? lerpKeys(t, cursor, { x: cursor[0].x, y: cursor[0].y }, ['x', 'y'], 0.8) : null;
@@ -97,7 +101,8 @@ export const AppWindow: React.FC<{
           </div>
         </div>
         <div style={{ position: 'relative', width: vw, height: vh, overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
+          {fromSrc && imgIn < 1 && <Img src={fromSrc} style={{ position: 'absolute', left: 0, top: 0, width: vw, height: vh, display: 'block' }} />}
+          <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', opacity: imgIn, transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
             <Img src={src} style={{ width: IMG_W, height: IMG_H, display: 'block' }} />
             {rings.map((r, i) => {
               const a = prog(t, r.at, 0.45, BACK) * (r.until ? 1 - prog(t, r.until, 0.4) : 1);

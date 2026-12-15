@@ -65,16 +65,13 @@ export const geminiInMeet: VideoData = {
     // "Start taking notes" 30.72 (17.48)
     {
       layout: 'app-window',
-      image: IMG + 'Meet-01-Overview-crop.jpg',
-      imageWidth: 1704,
-      imageHeight: 850,
-      windowTitle: 'meet.google.com',
-      camera: [{ at: 8.2, x: 1400, y: 150, s: 1.9 }],
+      image: IMG + 'Meet-01-Overview-1920.jpg',
+      ...MEET,
       cursor: [
-        { at: 0.5, x: 900, y: 500 },
-        { at: 9.2, x: 1673, y: 28, click: true },
+        { at: 9.2, x: 1840, y: 110 },
+        { at: 9.46, x: 1885, y: 32, click: true, dur: 0.5 },
       ],
-      rings: [{ at: 10.0, x: 1649, y: 4, w: 48, h: 48, spot: true }],
+      rings: [{ at: 10.0, x: 1858, y: 5, w: 54, h: 54, spot: true }],
       steps: [
         { at: 1.0, text: 'Open Google Meet' },
         { at: 10.0, text: 'Take notes for me' },
@@ -82,18 +79,16 @@ export const geminiInMeet: VideoData = {
       durationInFrames: 361,
     },
 
-    // 2b — Notes settings (25.28 → 32.48). Screenshot 856x708 padded left to 1419x708 (x +563).
+    // 2b — Notes settings (25.28 → 32.48). Settings panel composited onto Meet-02 (x +1063, y +5) so it lines up with the other Meet shots.
     // "check the meeting language" 26.48 (1.2) · "who'll receive the notes" 27.92 (2.64) · "Start taking notes" 30.72 (5.44)
     {
       layout: 'app-window',
-      image: IMG + 'Meet-02b-Notes-settings-wide.png',
-      imageWidth: 1419,
-      imageHeight: 708,
-      windowTitle: 'meet.google.com',
-      camera: [{ at: 0.01, dur: 0.01, x: 1060, y: 340, s: 1.35 }],
+      image: IMG + 'Meet-02b-Notes-settings-full.jpg',
+      continueFrom: IMG + 'Meet-01-Overview-1920.jpg',
+      ...MEET,
       rings: [
-        { at: 1.2, until: 2.5, x: 1099, y: 416, w: 288, h: 50, spot: true },
-        { at: 2.6, until: 5.3, x: 1099, y: 216, w: 288, h: 66, spot: true },
+        { at: 1.2, until: 2.5, x: 1599, y: 421, w: 288, h: 50, spot: true },
+        { at: 2.6, until: 5.3, x: 1599, y: 221, w: 288, h: 66, spot: true },
       ],
       steps: [
         { at: 1.2, text: 'Check the meeting language' },
@@ -108,8 +103,8 @@ export const geminiInMeet: VideoData = {
     {
       layout: 'app-window',
       image: IMG + 'Meet-02-Notes.jpg',
+      continueFrom: IMG + 'Meet-02b-Notes-settings-full.jpg',
       ...MEET,
-      camera: [{ at: 0.2, x: 1560, y: 280, s: 1.7 }],
       rings: [
         { at: 0.5, until: 6.8, x: 1595, y: 88, w: 300, h: 60 },
         { at: 7.0, x: 1598, y: 383, w: 290, h: 42, spot: true },
@@ -126,11 +121,11 @@ export const geminiInMeet: VideoData = {
     {
       layout: 'app-window',
       image: IMG + 'Meet-03-Meeting-tools.jpg',
+      continueFrom: IMG + 'Meet-02-Notes.jpg',
       ...MEET,
-      camera: [{ at: 3.0, x: 1560, y: 520, s: 1.5 }],
       cursor: [
-        { at: 0.3, x: 1200, y: 600 },
-        { at: 1.6, x: 1832, y: 914, click: true },
+        { at: 1.5, x: 1760, y: 860 },
+        { at: 1.9, x: 1832, y: 914, click: true, dur: 0.5 },
         { at: 4.7, x: 1700, y: 297, click: true },
       ],
       rings: [
@@ -149,8 +144,8 @@ export const geminiInMeet: VideoData = {
     {
       layout: 'app-window',
       image: IMG + 'Meet-04-Transcription.jpg',
+      continueFrom: IMG + 'Meet-03-Meeting-tools.jpg',
       ...MEET,
-      camera: [{ at: 0.01, dur: 0.01, x: 1560, y: 520, s: 1.5 }],
       cursor: [{ at: 0.0, x: 1724, y: 821, click: true, dur: 0.4 }],
       rings: [
         { at: 0.4, until: 3.2, x: 1577, y: 797, w: 294, h: 48 },
@@ -168,8 +163,8 @@ export const geminiInMeet: VideoData = {
     {
       layout: 'app-window',
       image: IMG + 'Meet-05-Ask-Gemini.jpg',
+      continueFrom: IMG + 'Meet-04-Transcription.jpg',
       ...MEET,
-      camera: [{ at: 1.8, x: 560, y: 760, s: 1.8 }],
       rings: [
         { at: 2.3, until: 5.6, x: 172, y: 738, w: 364, h: 214 },
         { at: 5.8, until: 7.3, x: 160, y: 803, w: 340, h: 40, spot: true },
@@ -202,10 +197,6 @@ export const geminiInMeet: VideoData = {
       layout: 'app-window',
       image: IMG + 'Meet-05-Ask-Gemini.jpg',
       ...MEET,
-      camera: [
-        { at: 0.01, dur: 0.01, x: 560, y: 760, s: 1.8 },
-        { at: 5.0, x: 420, y: 790, s: 2.4 },
-      ],
       rings: [{ at: 5.3, x: 170, y: 745, w: 340, h: 44, spot: true }],
       steps: [
         { at: 2.3, text: 'Answers come from live captions' },
@@ -218,11 +209,11 @@ export const geminiInMeet: VideoData = {
     {
       layout: 'app-window',
       image: IMG + 'Meet-02-Notes.jpg',
+      continueFrom: IMG + 'Meet-05-Ask-Gemini.jpg',
       ...MEET,
-      camera: [{ at: 0.5, x: 1560, y: 280, s: 1.7 }],
       cursor: [
-        { at: 0.2, x: 1300, y: 500 },
-        { at: 1.0, x: 1743, y: 352, click: true },
+        { at: 1.0, x: 1823, y: 432 },
+        { at: 1.3, x: 1743, y: 352, click: true, dur: 0.5 },
       ],
       rings: [{ at: 1.8, x: 1598, y: 331, w: 290, h: 42, spot: true }],
       steps: [
@@ -255,10 +246,9 @@ export const geminiInMeet: VideoData = {
       layout: 'app-window',
       image: IMG + 'Meet-06-Translation.jpg',
       ...MEET,
-      camera: [{ at: 1.2, x: 960, y: 820, s: 1.8 }],
       cursor: [
-        { at: 0.2, x: 1100, y: 600 },
-        { at: 1.0, x: 1027, y: 914, click: true },
+        { at: 1.0, x: 1100, y: 950 },
+        { at: 1.3, x: 1027, y: 914, click: true, dur: 0.5 },
       ],
       rings: [
         { at: 1.8, until: 5.9, x: 999, y: 888, w: 56, h: 52 },
@@ -278,8 +268,8 @@ export const geminiInMeet: VideoData = {
     {
       layout: 'app-window',
       image: IMG + 'Meet-07-Speech-settings.jpg',
+      continueFrom: IMG + 'Meet-06-Translation.jpg',
       ...MEET,
-      camera: [{ at: 0.5, x: 1060, y: 440, s: 1.5 }],
       rings: [
         { at: 2.3, until: 5.0, x: 840, y: 321, w: 496, h: 58, spot: true },
         { at: 5.2, x: 1161, y: 497, w: 158, h: 42, spot: true },
@@ -336,15 +326,9 @@ export const geminiInMeet: VideoData = {
       imageWidth: 1903,
       imageHeight: 832,
       windowTitle: 'docs.google.com',
-      camera: [
-        { at: 1.4, x: 520, y: 260, s: 1.8 },
-        { at: 4.9, x: 1060, y: 330, s: 1.5 },
-        { at: 8.4, x: 1060, y: 680, s: 1.5 },
-        { at: 11.4, x: 520, y: 260, s: 1.8 },
-      ],
       cursor: [
-        { at: 0.5, x: 420, y: 420 },
-        { at: 11.7, x: 76, y: 140, click: true },
+        { at: 11.6, x: 156, y: 220 },
+        { at: 11.9, x: 76, y: 140, click: true, dur: 0.5 },
       ],
       rings: [
         { at: 1.8, until: 3.7, x: 4, y: 82, w: 226, h: 80 },

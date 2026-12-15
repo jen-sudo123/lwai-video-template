@@ -34,6 +34,8 @@ export type Scene =
       cursor?: Array<{ at: number; x: number; y: number; click?: boolean; dur?: number }>;
       rings?: Array<{ at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean }>;
       steps?: Array<{ at: number; text: string }>;
+      // Previous scene's screenshot (same aspect, full view): skip the window entrance and crossfade from it.
+      continueFrom?: string;
       durationInFrames: number;
     }
   | {

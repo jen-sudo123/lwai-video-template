@@ -12,6 +12,7 @@ type AppWindowSceneProps = {
   cursor?: AppWindowCur[];
   rings?: AppWindowRing[];
   steps?: AppWindowStep[];
+  continueFrom?: string;
 };
 
 // Screenshot in an animated browser window (demo-kit style): camera pan/zoom, cursor with clicks,
@@ -26,6 +27,7 @@ export const AppWindowScene: React.FC<AppWindowSceneProps> = ({
   cursor,
   rings,
   steps,
+  continueFrom,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -42,6 +44,8 @@ export const AppWindowScene: React.FC<AppWindowSceneProps> = ({
         cursor={cursor}
         rings={rings}
         steps={steps}
+        noEntrance={!!continueFrom}
+        fromSrc={continueFrom ? staticFile(continueFrom) : undefined}
       />
       <LogoFooter />
     </AbsoluteFill>

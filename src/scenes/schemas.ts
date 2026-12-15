@@ -33,6 +33,7 @@ const appWindow = z.object({
   cursor: z.array(z.object({ at: z.number(), x: z.number(), y: z.number(), click: z.boolean().optional(), dur: z.number().optional() })).optional(),
   rings: z.array(z.object({ at: z.number(), until: z.number().optional(), x: z.number(), y: z.number(), w: z.number(), h: z.number(), spot: z.boolean().optional() })).optional(),
   steps: z.array(z.object({ at: z.number(), text: z.string() })).optional(),
+  continueFrom: z.string().optional(),
   durationInFrames: z.number(),
 });
 
