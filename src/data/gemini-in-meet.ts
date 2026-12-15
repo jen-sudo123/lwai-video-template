@@ -24,7 +24,8 @@ import { VideoData } from '../scenes/types';
 // 12  Speech translation settings (07)     |   121.76     | 130.60  |  265
 // 13  recap email                          |   130.60     | 141.20  |  318
 // 14  sharing options                      |   141.20     | 155.88  |  440
-// 15  Quick notes / Full notes (doc)       |   155.88     | 175.56  |  591
+// 15  Quick notes (doc)                   |   155.88     | 168.40  |  376
+// 15b Full notes (doc)                    |   168.40     | 175.56  |  215
 // 16  before you share                     |   175.56     | 192.61  |  511
 // 17  close                                |   192.61     | 201.00  |  252
 
@@ -326,10 +327,10 @@ export const geminiInMeet: VideoData = {
       durationInFrames: 440,
     },
 
-    // 15 — The recap doc (155.88 → 175.56)
+    // 15 — The recap doc: Quick notes (155.88 → 168.40)
     // "two tabs" 157.72 (1.84) · "Quick notes" 159.76 (3.88) · "main takeaways" 161.0 (5.12)
     // "next steps" 164.84 (8.96) · "open Full notes" 168.32 (12.44) · "decisions we made" 171.4 (15.52)
-    // NOTE: no Full notes screenshot yet; the cursor clicks the Full notes tab on the Quick notes image.
+    // Ends on the click on the Full notes tab; scene 15b crossfades to the Full notes screenshot.
     {
       layout: 'app-window',
       image: IMG + 'Meet-08-Quick-notes-full.png',
@@ -344,15 +345,38 @@ export const geminiInMeet: VideoData = {
         { at: 1.8, until: 3.7, x: 4, y: 82, w: 226, h: 80 },
         { at: 3.9, until: 4.9, x: 4, y: 85, w: 226, h: 38, spot: true },
         { at: 9.0, until: 11.4, x: 738, y: 736, w: 640, h: 96, spot: true },
-        { at: 12.5, x: 4, y: 121, w: 226, h: 38, spot: true },
       ],
       steps: [
         { at: 1.8, text: 'Two tabs: Quick notes and Full notes' },
         { at: 3.9, text: 'Quick notes: the main takeaways' },
         { at: 9.0, text: 'Next steps' },
-        { at: 12.5, text: 'Full notes: summary, decisions, open questions' },
       ],
-      durationInFrames: 591,
+      durationInFrames: 376,
+    },
+
+    // 15b — Full notes (168.40 → 175.56). Screenshot 1503x832 shifted (-3,-13) and padded to 1903x832
+    // so the tab sidebar lines up with the Quick notes shot.
+    // "detailed summary" 170.0 (1.6) · "decisions we made" 171.4 (3.0) · "further discussion" 173.92 (5.52)
+    {
+      layout: 'app-window',
+      image: IMG + 'Meet-09-Full-notes-aligned.png',
+      continueFrom: IMG + 'Meet-08-Quick-notes-full.png',
+      imageWidth: 1903,
+      imageHeight: 832,
+      windowTitle: 'docs.google.com',
+      rings: [
+        { at: 0.3, until: 1.4, x: 4, y: 121, w: 226, h: 38, spot: true },
+        { at: 1.6, until: 2.8, x: 538, y: 250, w: 640, h: 360, spot: true },
+        { at: 3.0, until: 5.3, x: 538, y: 650, w: 640, h: 40, spot: true },
+        { at: 5.5, x: 541, y: 703, w: 226, h: 34, spot: true },
+      ],
+      steps: [
+        { at: 0.3, text: 'Full notes' },
+        { at: 1.6, text: 'A more detailed summary' },
+        { at: 3.0, text: 'Decisions' },
+        { at: 5.5, text: 'Needs further discussion' },
+      ],
+      durationInFrames: 215,
     },
 
     // 16 — Before you share (175.56 → 192.61)
