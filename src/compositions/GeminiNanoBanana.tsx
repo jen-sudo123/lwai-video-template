@@ -484,19 +484,22 @@ const GeminiNanoBananaBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
           imgH={IMG_H}
           cam={[
             { at: 75.4, x: 940, y: 520, s: 1.65, dur: 1.1 },
+            { at: 80.2, x: 1073, y: 440, s: 2.8, dur: 0.9 },
+            { at: 81.5, x: 1040, y: 540, s: 3.4, dur: 0.8 },
             { at: 85.6, x: 808, y: 530, s: 2.6, dur: 1.2 },
           ]}
           rings={[
-            { at: 78.64, until: 82.9, x: 688, y: 402, w: 238, h: 36 },
-            { at: 78.84, until: 82.9, x: 954, y: 402, w: 238, h: 36 },
-            { at: 79.04, until: 82.9, x: 688, y: 646, w: 238, h: 36 },
-            { at: 79.24, until: 82.9, x: 954, y: 646, w: 238, h: 36 },
-            { at: 81.92, until: 82.9, x: 950, y: 460, w: 36, h: 156 },
+            { at: 78.64, until: 80.2, x: 688, y: 402, w: 238, h: 36 },
+            { at: 78.84, until: 81.4, x: 954, y: 402, w: 238, h: 36 },
+            { at: 79.04, until: 80.2, x: 688, y: 646, w: 238, h: 36 },
+            { at: 79.24, until: 80.2, x: 954, y: 646, w: 238, h: 36 },
+            { at: 81.92, until: 85.4, x: 950, y: 460, w: 36, h: 156, spot: true },
             { at: 86.88, x: 688, y: 462, w: 240, h: 132, spot: true },
           ]}
           steps={[
             { at: 78.64, text: 'Four numbered sections' },
-            { at: 80.56, text: 'Clear headings, supporting icons' },
+            { at: 80.56, text: 'Clear headings' },
+            { at: 81.92, text: 'Supporting icons' },
             { at: 86.88, text: 'Still dense for a slide' },
           ]}
         />
@@ -613,7 +616,10 @@ const GeminiNanoBananaBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
           title="Image editor"
           src={shot('09_Gemini_NanoBanana_Editor')}
           imgH={IMG_H}
-          cam={[{ at: 132.2, x: 420, y: 470, s: 1.8, dur: 1.1 }]}
+          cam={[
+            { at: 132.2, x: 300, y: 470, s: 2.2, dur: 1.1 },
+            { at: 134.6, x: 120, y: 470, s: 3.0, dur: 0.8 },
+          ]}
           cursor={[
             { at: 132.0, x: 700, y: 600 },
             { at: 134.4, x: 46, y: 398, dur: 0.6 },
