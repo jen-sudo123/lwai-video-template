@@ -420,7 +420,21 @@ const ClaudeMeetingsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           </div>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 26 }}>
             <Bubble who="me" style={enter(t, 109.2, { y: 20 })}>
-              {typed(t, 109.3, "Summarize what we've agreed on so far. Distinguish confirmed decisions from tentative proposals, and include supporting quotes from the discussion.", 2.4)}
+              {(() => {
+                // Typed in, then the phrases that map to Claude's reply light up (lime marker sweep).
+                const parts: [string, number | null][] = [
+                  ['Summarize ', null], ["what we've agreed on so far", 110.9], ['. Distinguish ', null], ['confirmed decisions', 112.2],
+                  [' from ', null], ['tentative proposals', 113.6], [', and include ', null], ['supporting quotes', 112.6], [' from the discussion.', null],
+                ];
+                let n = typed(t, 109.3, parts.map(([x]) => x).join(''), 2.4).length;
+                return parts.map(([x, at], i) => {
+                  const vis = x.slice(0, Math.max(0, n));
+                  n -= x.length;
+                  return at === null ? <span key={i}>{vis}</span> : (
+                    <span key={i} className="kit-mark" style={{ ...markStyle(t, at), backgroundSize: `${prog(t, at, 0.7, IN_OUT) * 100}% 100%`, borderRadius: 4, fontWeight: t > at ? 600 : 400 }}>{vis}</span>
+                  );
+                });
+              })()}
             </Bubble>
             <Bubble who="claude" style={enter(t, 111.9, { y: 20 })}>
               <div style={enter(t, 112.2, { y: 8, dur: 0.4 })}><Tag kind="ok" />Launch moves to March 3</div>
