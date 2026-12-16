@@ -28,8 +28,6 @@ Claude Meetings brings Claude directly into your meetings. And it goes beyond no
 
 [pause] After the meeting, I go back to Meetings and open the completed meeting. Claude has already prepared a summary, and turned the action items into a checklist, with owners where it could identify them.
 
-[pause] The transcript is here too, along with any documents or whiteboards we created. Internal colleagues on the invite get a recap email with a link to this page. And in any new chat, I can ask Claude questions about past meetings I have access to.
-
 [pause] A few things to keep in mind. When external guests are present, Claude can still take notes if your organization allows it... but it won't respond in the Google Meet chat. Your internal team can keep working with Claude on the meeting page.
 
 [pause] Claude saves the transcript and text descriptions of shared screens, but not the audio. And you can ask it to stop listening, or leave, at any time.
