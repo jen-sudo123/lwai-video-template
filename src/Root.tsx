@@ -77,6 +77,7 @@ import { workContext } from './data/work-context';
 import { workspaceStudioSkills } from './data/workspace-studio-skills';
 import { ClaudeSkills, CLAUDE_SKILLS_DURATION_S, CLAUDE_SKILLS_TITLE_FRAMES } from './compositions/ClaudeSkills';
 import { ChatGPTEmail, CHATGPT_EMAIL_DURATION_S, CHATGPT_EMAIL_TITLE_FRAMES } from './compositions/ChatGPTEmail';
+import { ChatGPTEmailOutlook, CHATGPT_EMAIL_OUTLOOK_DURATION_S, CHATGPT_EMAIL_OUTLOOK_TITLE_FRAMES } from './compositions/ChatGPTEmailOutlook';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -813,6 +814,14 @@ export const RemotionRoot: React.FC = () => {
         id="ChatGPTEmail"
         component={ChatGPTEmail}
         durationInFrames={CHATGPT_EMAIL_TITLE_FRAMES + Math.ceil(CHATGPT_EMAIL_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTEmailOutlook"
+        component={ChatGPTEmailOutlook}
+        durationInFrames={CHATGPT_EMAIL_OUTLOOK_TITLE_FRAMES + Math.ceil(CHATGPT_EMAIL_OUTLOOK_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
