@@ -7,14 +7,15 @@ import { INK, LIME, LINE, MUTED } from './theme';
 // A screenshot inside an animated browser window:
 //   cam    — camera keyframes {at, x, y, s}: centre the view on image pixel (x, y) at zoom s (1 = whole image)
 //   cursor — {at, x, y, click?}: the cursor glides to (x, y) over `dur` (0.8s) and clicks on arrival
-//   rings  — {at, until?, x, y, w, h, spot?}: lime highlight box; spot dims everything else
+//   rings  — {at, until?, x, y, w, h, spot?, rot?}: lime highlight box; spot dims everything else;
+//            rot (degrees) tilts the box around its centre, for elements drawn at an angle
 //   steps  — {at, text}: "STEP n" caption under the window
 // All coordinates are in the screenshot's own pixels (imgW x imgH); all times are seconds on the same
 // clock as `t` (composition VO seconds, or scene-local seconds when used from a data file).
 
 export type AppWindowCam = { at: number; x: number; y: number; s: number; dur?: number };
 export type AppWindowCur = { at: number; x: number; y: number; click?: boolean; dur?: number };
-export type AppWindowRing = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean };
+export type AppWindowRing = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean; rot?: number };
 export type AppWindowStep = { at: number; text: string };
 
 export const lerpKeys = <T extends { at: number; dur?: number }>(
@@ -116,7 +117,7 @@ export const AppWindow: React.FC<{
                     border: `${4 / S}px solid ${LIME}`,
                     boxShadow: r.spot ? `0 0 0 ${4000}px rgba(16,24,10,${0.42 * a})` : `0 0 0 ${8 / S}px rgba(102,198,28,${0.25 * a})`,
                     opacity: Math.min(1, a),
-                    transform: `scale(${0.92 + 0.08 * Math.min(1, a)})`,
+                    transform: `rotate(${r.rot ?? 0}deg) scale(${0.92 + 0.08 * Math.min(1, a)})`,
                   }}
                 />
               );

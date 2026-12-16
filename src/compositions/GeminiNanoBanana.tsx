@@ -491,7 +491,7 @@ const GeminiNanoBananaBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
             { at: 78.84, until: 82.9, x: 954, y: 402, w: 238, h: 36 },
             { at: 79.04, until: 82.9, x: 688, y: 646, w: 238, h: 36 },
             { at: 79.24, until: 82.9, x: 954, y: 646, w: 238, h: 36 },
-            { at: 81.92, until: 82.9, x: 954, y: 462, w: 32, h: 160 },
+            { at: 81.92, until: 82.9, x: 950, y: 460, w: 36, h: 156 },
             { at: 86.88, x: 688, y: 462, w: 240, h: 132, spot: true },
           ]}
           steps={[
@@ -658,7 +658,7 @@ const GeminiNanoBananaBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
             { at: 154.64, until: 155.6, x: 88, y: 386, w: 322, h: 74, spot: true },
             { at: 155.76, until: 157.6, x: 88, y: 470, w: 322, h: 74 },
             { at: 155.9, until: 157.6, x: 88, y: 303, w: 322, h: 74 },
-            { at: 157.84, x: 630, y: 764, w: 890, h: 52, spot: true },
+            { at: 157.84, x: 630, y: 773, w: 890, h: 26, rot: 1.96, spot: true },
           ]}
           steps={[
             { at: 146.32, text: 'Select' },
@@ -683,8 +683,8 @@ const GeminiNanoBananaBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
             { at: 160.4, x: 320, y: 390, s: 1.9, dur: 1.1 },
           ]}
           rings={[
-            { at: 159.7, until: 160.6, x: 630, y: 764, w: 890, h: 52 },
-            { at: 161.0, until: 163.3, x: 88, y: 262, w: 236, h: 32 },
+            { at: 159.7, until: 160.6, x: 630, y: 773, w: 890, h: 26, rot: 1.96 },
+            { at: 161.0, until: 163.3, x: 88, y: 263, w: 232, h: 30 },
             { at: 163.52, until: 164.1, x: 132, y: 338, w: 44, h: 44, spot: true },
             { at: 164.28, until: 165.3, x: 88, y: 428, w: 322, h: 76, spot: true },
             { at: 165.52, x: 380, y: 264, w: 30, h: 30, spot: true },
@@ -745,8 +745,8 @@ const GeminiNanoBananaBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
                   position: 'absolute',
                   left: '2%',
                   right: '2%',
-                  bottom: '2.5%',
-                  height: '7%',
+                  bottom: '1.4%',
+                  height: '6%',
                   border: `4px dashed ${LIME}`,
                   borderRadius: 8,
                   boxShadow: `0 0 0 4000px rgba(16,24,10,${0.3 * prog(t, 181.4, 0.6)})`,
@@ -855,7 +855,7 @@ const GeminiNanoBananaBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => 
           ]}
           rings={[
             { at: 220.8, until: 223.4, x: 500, y: 120, w: 1200, h: 720 },
-            { at: 224.32, x: 830, y: 770, w: 452, h: 34, spot: true },
+            { at: 224.32, x: 830, y: 777, w: 450, h: 26, rot: 1.85, spot: true },
           ]}
           steps={[
             { at: 220.4, text: 'Review the entire image' },
