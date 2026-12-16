@@ -237,7 +237,7 @@ const ClaudeMeetingsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           t={t} start={31.0} src={shot('01-sidebar.jpg')} imgW={1920} imgH={958}
           cam={[{ at: 31.9, x: 360, y: 260, s: 1.9 }, { at: 35.3, x: 960, y: 479, s: 1 }]}
           cursor={[{ at: 31.6, x: 700, y: 520 }, { at: 32.5, x: 80, y: 168, click: true }]}
-          rings={[{ at: 33.3, until: 35.3, x: 10, y: 152, w: 256, h: 30, spot: true }]}
+          rings={[{ at: 33.3, until: 35.3, x: 10, y: 152, w: 256, h: 30 }]}
           steps={[{ at: 33.28, text: 'Open Meetings' }, { at: 35.44, text: 'Connect Google Calendar' }]}
         />
         <div className="kit-card kit-ui" style={{ position: 'absolute', left: 1060, top: 380, width: 600, padding: '30px 34px', boxShadow: '0 30px 70px rgba(0,0,0,.18)', ...enter(t, 35.6, { y: 30, easing: BACK }) }}>
@@ -259,11 +259,11 @@ const ClaudeMeetingsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           cam={[{ at: 38.6, x: 760, y: 330, s: 1.5 }, { at: 43.9, x: 1064, y: 330, s: 1.8 }]}
           cursor={[{ at: 38.4, x: 900, y: 600 }, { at: 39.0, x: 540, y: 351, click: true }]}
           rings={[
-            { at: 39.7, until: 43.6, x: 464, y: 336, w: 186, h: 30, spot: true },
+            { at: 39.7, until: 43.6, x: 464, y: 336, w: 186, h: 30 },
             { at: 41.4, until: 43.6, x: 684, y: 140, w: 762, h: 58 },
-            { at: 47.68, until: 49.9, x: 684, y: 220, w: 762, h: 96, spot: true },
-            { at: 50.0, until: 52.6, x: 684, y: 380, w: 762, h: 28, spot: true },
-            { at: 52.64, x: 684, y: 428, w: 762, h: 48, spot: true },
+            { at: 47.68, until: 49.9, x: 684, y: 220, w: 762, h: 96 },
+            { at: 50.0, until: 52.6, x: 684, y: 380, w: 762, h: 28 },
+            { at: 52.64, x: 684, y: 428, w: 762, h: 48 },
           ]}
           steps={[
             { at: 39.68, text: 'Settings › Capabilities' },
@@ -301,7 +301,7 @@ const ClaudeMeetingsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           rings={[
             { at: 61.2, until: 63.0, x: 1704, y: 97, w: 166, h: 24 },
             { at: 63.12, until: 64.5, x: 1704, y: 125, w: 166, h: 24 },
-            { at: 64.56, x: 1704, y: 162, w: 166, h: 24, spot: true },
+            { at: 64.56, x: 1704, y: 162, w: 166, h: 24 },
           ]}
           steps={[
             { at: 60.08, text: 'New meeting' },
@@ -329,7 +329,7 @@ const ClaudeMeetingsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           t={t} start={67.6} src={shot('07-add-claude.png')} imgW={1908} imgH={953} title="meet.google.com"
           cam={[{ at: 72.3, x: 330, y: 800, s: 2.2 }]}
           cursor={[{ at: 70.0, x: 900, y: 600 }, { at: 72.2, x: 95, y: 905 }, { at: 77.8, x: 95, y: 908, click: true }]}
-          rings={[{ at: 72.88, x: 12, y: 884, w: 146, h: 48, spot: true }]}
+          rings={[{ at: 72.88, x: 12, y: 884, w: 146, h: 48 }]}
           steps={[{ at: 69.44, text: 'Internal team meeting' }, { at: 72.56, text: 'Add Claude' }]}
         />
         <div className="kit-card kit-ui" style={{ position: 'absolute', right: 150, top: 190, width: 620, padding: '32px 36px', boxShadow: '0 30px 70px rgba(0,0,0,.2)', ...enter(t, 75.12, { y: 30, easing: BACK }) }}>
@@ -360,9 +360,9 @@ const ClaudeMeetingsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           cursor={[{ at: 88.6, x: 1500, y: 700 }, { at: 89.6, x: 1700, y: 610, click: true }]}
           rings={[
             { at: 80.2, until: 81.8, x: 640, y: 290, w: 255, h: 255 },
-            { at: 83.12, until: 84.6, x: 10, y: 840, w: 160, h: 48, spot: true },
+            { at: 83.12, until: 84.6, x: 10, y: 840, w: 160, h: 48 },
             { at: 85.4, x: 1556, y: 525, w: 290, h: 172 },
-            { at: 88.32, x: 1603, y: 590, w: 235, h: 36, spot: true },
+            { at: 88.32, x: 1603, y: 590, w: 235, h: 36 },
           ]}
           steps={[
             { at: 80.08, text: 'Claude joins as a participant' },
@@ -379,9 +379,9 @@ const ClaudeMeetingsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           cam={[{ at: 94.2, x: 330, y: 200, s: 2.2 }, { at: 98.0, x: 1000, y: 260, s: 1.7 }]}
           cursor={[{ at: 92.0, x: 900, y: 600 }, { at: 96.0, x: 40, y: 20, click: true }, { at: 96.7, x: 140, y: 20, click: true }, { at: 98.9, x: 900, y: 226 }]}
           rings={[
-            { at: 96.08, until: 97.8, x: 2, y: 6, w: 188, h: 30, spot: true },
+            { at: 96.08, until: 97.8, x: 2, y: 6, w: 188, h: 30 },
             { at: 99.2, until: 100.6, x: 805, y: 172, w: 240, h: 66 },
-            { at: 100.72, x: 805, y: 270, w: 260, h: 34, spot: true },
+            { at: 100.72, x: 805, y: 270, w: 260, h: 34 },
           ]}
           steps={[
             { at: 92.4, text: 'Shared meeting workspace' },
@@ -613,7 +613,7 @@ const ClaudeMeetingsBody: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           rings={[
             { at: 166.44, until: 167.4, x: 412, y: 655, w: 680, h: 232 },
             { at: 168.56, until: 169.5, x: 420, y: 260, w: 600, h: 360 },
-            { at: 169.6, x: 783, y: 261, w: 56, h: 20, spot: true },
+            { at: 169.6, x: 783, y: 261, w: 56, h: 20 },
             { at: 169.8, x: 771, y: 289, w: 56, h: 20 },
             { at: 170.0, x: 796, y: 317, w: 56, h: 20 },
           ]}
