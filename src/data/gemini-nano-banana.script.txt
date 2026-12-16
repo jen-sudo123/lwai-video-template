@@ -1,0 +1,53 @@
+Nano Banana is Google's AI model for generating and editing images, built right into Gemini. It's particularly useful for turning ideas into visual assets... such as infographics, illustrations, and presentation graphics.
+
+[pause] What makes it especially practical is that you can refine an image through conversation, or target individual elements, without having to start over.
+
+[pause] Let me show you how it works, by turning an article into an infographic that we can reuse across documents and presentations.
+
+[pause] I go to gemini.google.com, open the sidebar, and select Images.
+
+[pause] Here, I can explore different visual styles, create my own style, or upload a reference image to guide the design. For this example, I'll start with a text prompt.
+
+[pause] Create a single-page infographic in a clean, modern editorial style that summarizes the concept of The Co-Pilot Economy, based strictly on the content below. Use a clear visual hierarchy, with a title at the top, four numbered sections arranged for easy scanning, simple icons, and short labels. Keep the density moderate. Do not add any content that is not in the source. Then I paste in the article text.
+
+[pause] Notice that I've specified the style, structure, visual hierarchy, and constraints. I'm giving Gemini clear direction... while leaving room for it to make design decisions.
+
+[pause] And here's the result. Gemini has organized the content into four numbered sections, with clear headings and supporting icons.
+
+[pause] It's a good starting point. But there's still quite a lot of information on the page, especially if I want to use it in a presentation.
+
+[pause] The first way to refine an image is through conversation. In the same chat, I enter a follow-up prompt.
+
+[pause] Simplify the visual slightly. Increase white space, make section headers more prominent, and reduce visual density in the bottom section, so it's easier to scan on a slide.
+
+[pause] I'm building on the existing image, and specifying exactly what I want to improve.
+
+[pause] And you can see the difference. The revised version has more white space, a clearer hierarchy, and a layout that's easier to scan.
+
+[pause] But what if I only want to change one element? I click Edit on the image to open the image editor.
+
+[pause] On the left, I have several editing tools. I can use Restyle to change the visual style, Resize to adjust the aspect ratio, or Erase to remove unwanted elements.
+
+[pause] Let me show you the Select tool. When I click Select, Gemini analyzes the image and identifies the individual elements within it.
+
+[pause] Here, you can see that it's identified the main title, the individual sections, and even the closing message at the bottom.
+
+[pause] I select the closing message, and Gemini gives me options to change its color, edit its text, or delete it.
+
+[pause] For a more specific design change, I can also use the prompt box in the image editor. In this case, I want the closing message to stand out more, so I enter:
+
+[pause] Turn the existing "The Bottom Line" statement at the very bottom into a full-width, dark navy banner with white text. Preserve the exact original wording of the statement. Keep everything else the same.
+
+[pause] And here's the result. The closing message now stands out against a dark navy background, while the original wording and overall layout have been preserved.
+
+[pause] Before downloading or sharing the image, I always check four things. Is the text accurate, and free from typos? Does the image communicate the intended message? Is anything missing, inaccurate, or overstated? And are there any unwanted visual changes or distortions?
+
+[pause] Even when you're editing a specific element, it's worth reviewing the entire image... as AI can sometimes introduce unintended changes elsewhere.
+
+[pause] Once I'm happy with the result, I can open the three-dot menu on the image to download it, copy it, or share it through Google Drive.
+
+[pause] A couple of practical notes. I'm demonstrating the desktop experience, and the tools available to you may vary depending on your account and subscription.
+
+[pause] And if you're creating visuals regularly, it's worth exploring the Create your own style option, to help maintain a consistent visual identity across your work.
+
+[pause] The key is to treat image generation as an iterative process. Start with clear instructions... refine the design... and review the final result before putting it to use.
