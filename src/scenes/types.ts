@@ -33,7 +33,7 @@ export type Scene =
       camera?: Array<{ at: number; x: number; y: number; s: number; dur?: number }>;
       cursor?: Array<{ at: number; x: number; y: number; click?: boolean; dur?: number }>;
       rings?: Array<{ at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean }>;
-      steps?: Array<{ at: number; text: string }>;
+      steps?: Array<{ at: number; text: string; badge?: string }>;
       durationInFrames: number;
     }
   | {

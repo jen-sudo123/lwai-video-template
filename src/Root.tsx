@@ -15,6 +15,7 @@ import { copilot } from './data/copilot';
 import { gptThinkingPro } from './data/gpt-thinking-pro';
 import { whyPromptingMatters } from './data/why-prompting-matters';
 import { geminiInDocs } from './data/gemini-in-docs';
+import { geminiInGmail } from './data/gemini-in-gmail';
 import { chatGPTInExcel } from './data/chatgpt-in-excel';
 import { chatGPTInSheet } from './data/chatgpt-in-sheet';
 import { geminiInSheet } from './data/gemini-in-sheet';
@@ -211,6 +212,16 @@ export const RemotionRoot: React.FC = () => {
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={whyPromptingMatters}
+      />
+      <Composition
+        id="GeminiInGmail"
+        component={Video}
+        durationInFrames={calculateTotalFrames(geminiInGmail.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={geminiInGmail}
       />
       <Composition
         id="GeminiInDocs"

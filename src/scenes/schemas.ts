@@ -32,7 +32,7 @@ const appWindow = z.object({
   camera: z.array(z.object({ at: z.number(), x: z.number(), y: z.number(), s: z.number(), dur: z.number().optional() })).optional(),
   cursor: z.array(z.object({ at: z.number(), x: z.number(), y: z.number(), click: z.boolean().optional(), dur: z.number().optional() })).optional(),
   rings: z.array(z.object({ at: z.number(), until: z.number().optional(), x: z.number(), y: z.number(), w: z.number(), h: z.number(), spot: z.boolean().optional() })).optional(),
-  steps: z.array(z.object({ at: z.number(), text: z.string() })).optional(),
+  steps: z.array(z.object({ at: z.number(), text: z.string(), badge: z.string().optional() })).optional(),
   durationInFrames: z.number(),
 });
 

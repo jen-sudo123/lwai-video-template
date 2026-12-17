@@ -8,14 +8,15 @@ import { INK, LIME, LINE, MUTED } from './theme';
 //   cam    — camera keyframes {at, x, y, s}: centre the view on image pixel (x, y) at zoom s (1 = whole image)
 //   cursor — {at, x, y, click?}: the cursor glides to (x, y) over `dur` (0.8s) and clicks on arrival
 //   rings  — {at, until?, x, y, w, h, spot?}: lime highlight box; spot dims everything else
-//   steps  — {at, text}: "STEP n" caption under the window
+//   steps  — {at, text, badge?}: caption under the window, badge "STEP n" unless given
 // All coordinates are in the screenshot's own pixels (imgW x imgH); all times are seconds on the same
 // clock as `t` (composition VO seconds, or scene-local seconds when used from a data file).
 
 export type AppWindowCam = { at: number; x: number; y: number; s: number; dur?: number };
 export type AppWindowCur = { at: number; x: number; y: number; click?: boolean; dur?: number };
 export type AppWindowRing = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean };
-export type AppWindowStep = { at: number; text: string };
+// badge replaces the default "STEP n" label; '' hides it.
+export type AppWindowStep = { at: number; text: string; badge?: string };
 
 export const lerpKeys = <T extends { at: number; dur?: number }>(
   t: number,
@@ -159,9 +160,11 @@ export const AppWindow: React.FC<{
           }}
         >
           <div style={{ fontFamily: 'Public Sans', color: INK, display: 'flex', alignItems: 'center', gap: 16, padding: '12px 26px 12px 14px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
-            <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>
-              STEP {stepIdx + 1}
-            </span>
+            {step.badge !== '' && (
+              <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>
+                {step.badge ?? `STEP ${stepIdx + 1}`}
+              </span>
+            )}
             {step.text}
           </div>
         </div>
