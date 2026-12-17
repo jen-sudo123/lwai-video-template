@@ -9,6 +9,7 @@ import { INK, LIME, LINE, MUTED } from './theme';
 //   cursor — {at, x, y, click?}: the cursor glides to (x, y) over `dur` (0.8s) and clicks on arrival
 //   rings  — {at, until?, x, y, w, h, spot?}: lime highlight box; spot dims everything else
 //   steps  — {at, text}: "STEP n" caption under the window
+//   overlay — optional extra layer positioned in screenshot pixels (e.g. a paste wipe)
 // All coordinates are in the screenshot's own pixels (imgW x imgH); all times are seconds on the same
 // clock as `t` (composition VO seconds, or scene-local seconds when used from a data file).
 
@@ -47,7 +48,8 @@ export const AppWindow: React.FC<{
   title?: string;
   imgW?: number;
   imgH?: number;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080 }) => {
+  overlay?: React.ReactNode; // extra layer in screenshot pixels (moves with the camera), under rings and cursor
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, overlay }) => {
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;
@@ -99,6 +101,7 @@ export const AppWindow: React.FC<{
         <div style={{ position: 'relative', width: vw, height: vh, overflow: 'hidden' }}>
           <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
             <Img src={src} style={{ width: IMG_W, height: IMG_H, display: 'block' }} />
+            {overlay}
             {rings.map((r, i) => {
               const a = prog(t, r.at, 0.45, BACK) * (r.until ? 1 - prog(t, r.until, 0.4) : 1);
               if (a <= 0) return null;
