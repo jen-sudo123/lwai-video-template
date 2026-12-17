@@ -1,0 +1,55 @@
+Let's move on to HeyGen, an AI avatar and video creation platform. It's designed to cut down on how often you need to record yourself for presentations, updates, and explainers.
+
+[pause] As leaders, we often record or retype the same explanations, from deck walkthroughs and async updates to onboarding explainers.
+
+[pause] Tools like HeyGen simplify that work. You can create a digital version of yourself, or design an entirely new character. From that point on, you write scripts instead of setting up a camera every time.
+
+[short pause] So one avatar can replace dozens of future recordings, while keeping a consistent presence... very much like the avatar you're seeing right now.
+
+[pause] Behind the scenes, HeyGen works in three main steps.
+
+[short pause] First, it combines your reference images or video footage with a selected or cloned voice to create your digital avatar.
+
+[short pause] Second, when you enter a script, AI generates the narration and syncs your avatar's lip movements, facial expressions, and gestures. How much it animates depends on the model you choose.
+
+[short pause] Third, it renders your avatar, background, and layout into a video. Depending on the length and complexity, this can take a little while.
+
+[pause] Let's create an avatar. I'm on the HeyGen dashboard, and I select Avatar from the left sidebar.
+
+[short pause] Under My Avatars, I can see the avatars I've already created. To make a new one, I click New Avatar in the top-right corner.
+
+[short pause] HeyGen gives me two options. Myself, for an avatar that looks, moves, and sounds like me. Or A new character, where I design everything from appearance to voice.
+
+[short pause] For this demo, I'll select A new character, and click Get started.
+
+[pause] First, I define my avatar's appearance. I can upload a photo from my computer or phone, or select Generate with AI. Let's try that.
+
+[short pause] I give my avatar a name, select a few characteristics, and describe how I want it to look. A fictional adult presenter in a navy blazer, facing the camera in a bright modern office. Friendly expression, soft daylight.
+
+[short pause] I can also customize the orientation, pose, and visual style. Then I click Generate Preview, choose the image I prefer, and click Save.
+
+[pause] Next, I choose a voice. I can use one of the suggested voices, explore the public voice library, or design my own. Once I've picked a voice, HeyGen creates my avatar.
+
+[pause] Now that my avatar is ready, I select Create video with this avatar. HeyGen guides me through three steps.
+
+[pause] Step one, Look. Here, I choose my avatar's appearance, switch between landscape and portrait, and adjust the framing. I'll keep landscape, and click Next: Script.
+
+[pause] Step two, Script. I can write or paste a script, upload an audio file, or record myself.
+
+[short pause] For this demo, I'll paste a short team update on using AI... the kind of message you might otherwise record yourself. Then I click Next: Delivery.
+
+[pause] Step three, Delivery. This is where I fine-tune how my avatar delivers the message.
+
+[short pause] Under Gestures and Tone, I adjust how my avatar moves and expresses itself.
+
+[short pause] Under Voice, I can change the voice and the speaking speed. Depending on the voice and engine, I can also adjust expressiveness, pitch, and inflection.
+
+[short pause] I can preview the narration, add pauses, and fix how specific words are pronounced, right in the script.
+
+[short pause] And under Avatar model, I choose the level of animation and realism, as well as the video resolution.
+
+[pause] Once I'm happy with everything, I click Generate video. When it's ready, I can download it and use it in a presentation, a Slack update, or an async leadership memo.
+
+[pause] A practical note. Always review your avatar's delivery before you share the video, especially when you're communicating important decisions.
+
+[short pause] [warmly] And be transparent about using an AI avatar. It can help you scale routine communication... but it doesn't replace genuine human presence when that matters most.
