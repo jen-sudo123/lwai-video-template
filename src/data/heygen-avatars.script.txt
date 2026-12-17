@@ -32,13 +32,13 @@ Let's move on to HeyGen, an AI avatar and video creation platform. It's designed
 
 [pause] Now that my avatar is ready, I select Create video with this avatar. HeyGen guides me through three steps.
 
-[pause] Step one, Look. Here, I choose my avatar's appearance, switch between landscape and portrait, and adjust the framing. I'll keep landscape, and click Next: Script.
+[pause] First, the look. I choose my avatar's appearance, switch between landscape and portrait, and adjust the framing. I'll keep landscape, and click Next: Script.
 
-[pause] Step two, Script. I can write or paste a script, upload an audio file, or record myself.
+[pause] Then, the script. I can write or paste a script, upload an audio file, or record myself.
 
-[short pause] For this demo, I'll paste a short team update on using AI... the kind of message you might otherwise record yourself. Then I click Next: Delivery.
+[short pause] For this demo, I'll paste a short team update on using AI... the kind of message you might otherwise record yourself. I click Next: Delivery.
 
-[pause] Step three, Delivery. This is where I fine-tune how my avatar delivers the message.
+[pause] And finally, the delivery. This is where I fine-tune how my avatar delivers the message.
 
 [short pause] Under Gestures and Tone, I adjust how my avatar moves and expresses itself.
 
