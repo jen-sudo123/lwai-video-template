@@ -1,0 +1,35 @@
+Gemini in Gmail helps you summarize conversations, find information across your inbox, draft replies, and spot what needs your attention.
+
+[pause] Instead of rereading a twenty-message thread just to remember what you owe someone... you can simply ask. Gemini can pull out the facts, help you think through a tricky topic, or draft a reply in the tone you prefer.
+
+[pause] You can reach Gemini from three places. From your inbox, look for Ask Gemini in the top-right corner. That opens the Gemini side panel, where you can talk to your inbox in plain language.
+
+[pause] From an open thread, click Summarize this email near the top for a quick overview. For a more tailored summary, ask Gemini directly in the side panel.
+
+[pause] And from a draft, open a new email or a reply. Type your instructions in the prompt bar at the bottom of the compose window... or click Help me write.
+
+[pause] On eligible Workspace accounts, you can also use Skills in the side panel. Once you've created and enabled a Skill in Google Workspace Studio, type the at sign and pick the one you want. That's handy for reusable instructions, like client communication or email triage.
+
+[pause] Gemini can also find information buried across multiple conversations. For example: What is the deadline for the Leadership Mastery Program membership payment?
+
+[pause] On supported accounts, you can ask that same question in Gmail's search bar. An AI Overview summarizes the answer above your results, so you can check it against the original emails.
+
+[pause] Let's see it in action. I'll open a long back-and-forth thread... and click Summarize this email for a quick overview.
+
+[pause] But I want something I can act on. So I open the side panel and ask: Summarize this thread in a table showing the decisions made, outstanding questions, action owners, and due dates. Flag anything that needs my response today. If an owner or deadline hasn't been specified, leave it blank.
+
+[pause] Now that I have the context, I open a reply. I can use the prompt bar, Help me write, or keep going in the side panel. I ask: Draft my reply. Concise, decisive, yet friendly. Confirm what I can commit to, flag what I can't, and propose next steps.
+
+[pause] Then I refine it. Make it more conversational... or, mention the Friday deadline. I can also use the editing options to formalize, shorten, or adjust the tone.
+
+[pause] Before I hit send, I check that the dates, commitments, and next steps match what I've actually agreed to.
+
+[pause] Gemini is also useful when you need counsel on a tricky topic, right inside your email, without paying the toggle tax of switching apps.
+
+[pause] Say you receive an email asking you to pay a membership fee. Instead of asking for a draft straight away, challenge Gemini first: Let's brainstorm. Imagine you are Chris Voss, a top FBI negotiator. How would you handle a request like this? Don't write an email. Propose options first. Now you have structured advice before you draft a single word.
+
+[pause] Beyond reading and writing, Gemini can help organize your inbox, apply labels, and suggest meeting times based on your Google Calendar. On supported accounts, it can also personalize drafts using context from your past emails and Google Drive files.
+
+[pause] And that's Gemini in Gmail.
+
+[pause] One note on access. Gemini features in Gmail depend on your account type, subscription, language, and region. For Gemini to use your Workspace data, turn on Google Workspace smart features in your Gmail settings. And on a Workspace account, your administrator may control which capabilities you can use.
