@@ -85,6 +85,7 @@ import { SmallestAgent, SMALLEST_AGENT_DURATION_S, SMALLEST_AGENT_VO_FROM } from
 import { AdvancedModelsChatGPT, ADVANCED_MODELS_DURATION_S, ADVANCED_MODELS_TITLE_FRAMES } from './compositions/AdvancedModelsChatGPT';
 import { workContext } from './data/work-context';
 import { workspaceStudioSkills } from './data/workspace-studio-skills';
+import { GeminiSkills, GEMINI_SKILLS_DURATION_S, GEMINI_SKILLS_TITLE_FRAMES } from './compositions/GeminiSkills';
 import { ClaudeSkills, CLAUDE_SKILLS_DURATION_S, CLAUDE_SKILLS_TITLE_FRAMES } from './compositions/ClaudeSkills';
 import { ChatGPTSkills, CHATGPT_SKILLS_DURATION_S, CHATGPT_SKILLS_TITLE_FRAMES } from './compositions/ChatGPTSkills';
 import { CopilotAgents, COPILOT_AGENTS_DURATION_S, COPILOT_AGENTS_TITLE_FRAMES } from './compositions/CopilotAgents';
@@ -870,6 +871,9 @@ export const RemotionRoot: React.FC = () => {
         id="ChatGPTSkills"
         component={ChatGPTSkills}
         durationInFrames={CHATGPT_SKILLS_TITLE_FRAMES + Math.ceil(CHATGPT_SKILLS_DURATION_S * layout.fps)}
+        id="GeminiSkills"
+        component={GeminiSkills}
+        durationInFrames={GEMINI_SKILLS_TITLE_FRAMES + Math.ceil(GEMINI_SKILLS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
