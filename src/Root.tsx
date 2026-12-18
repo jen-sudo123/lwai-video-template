@@ -97,6 +97,7 @@ import {
 } from './compositions/ClaudeScheduledTasks';
 import { ReusableAssistants, REUSABLE_ASSISTANTS_DURATION_S, REUSABLE_ASSISTANTS_TITLE_FRAMES } from './compositions/ReusableAssistants';
 import { AiAutomation, AI_AUTOMATION_DURATION_S, AI_AUTOMATION_TITLE_FRAMES } from './compositions/AiAutomation';
+import { GeminiScheduledActions, GEMINI_SCHEDULED_DURATION_S, GEMINI_SCHEDULED_TITLE_FRAMES } from './compositions/GeminiScheduledActions';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -906,6 +907,9 @@ export const RemotionRoot: React.FC = () => {
         id="ReusableAssistants"
         component={ReusableAssistants}
         durationInFrames={REUSABLE_ASSISTANTS_TITLE_FRAMES + Math.ceil(REUSABLE_ASSISTANTS_DURATION_S * layout.fps)}
+        id="GeminiScheduledActions"
+        component={GeminiScheduledActions}
+        durationInFrames={GEMINI_SCHEDULED_TITLE_FRAMES + Math.ceil(GEMINI_SCHEDULED_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}

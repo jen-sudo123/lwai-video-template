@@ -9,12 +9,14 @@ import { INK, LIME, LINE, MUTED } from './theme';
 //   cursor — {at, x, y, click?}: the cursor glides to (x, y) over `dur` (0.8s) and clicks on arrival
 //   rings  — {at, until?, x, y, w, h, spot?}: lime highlight box; spot dims everything else
 //   steps  — {at, text}: "STEP n" caption under the window (numbered={false} drops the STEP badge)
+//   ringStyle — 'box' (default): lime outline · 'line': a lime underline that runs left to right under the target
 // All coordinates are in the screenshot's own pixels (imgW x imgH); all times are seconds on the same
 // clock as `t` (composition VO seconds, or scene-local seconds when used from a data file).
 
 export type AppWindowCam = { at: number; x: number; y: number; s: number; dur?: number };
 export type AppWindowCur = { at: number; x: number; y: number; click?: boolean; dur?: number };
-export type AppWindowRing = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean };
+// lines (ringStyle 'line' only): text rows {x, y = row bottom, w}; the underline runs along them in reading order over `dur` s
+export type AppWindowRing = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean; lines?: { x: number; y: number; w: number }[]; dur?: number };
 export type AppWindowStep = { at: number; text: string };
 
 export const lerpKeys = <T extends { at: number; dur?: number }>(
@@ -48,7 +50,8 @@ export const AppWindow: React.FC<{
   imgW?: number;
   imgH?: number;
   numbered?: boolean;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, numbered = true }) => {
+  ringStyle?: 'box' | 'line';
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box' }) => {
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;
@@ -103,6 +106,37 @@ export const AppWindow: React.FC<{
             {rings.map((r, i) => {
               const a = prog(t, r.at, 0.45, BACK) * (r.until ? 1 - prog(t, r.until, 0.4) : 1);
               if (a <= 0) return null;
+              if (ringStyle === 'line') {
+                const out = r.until ? 1 - prog(t, r.until, 0.3) : 1;
+                const run = prog(t, r.at, 0.55, IN_OUT);
+                const bar = (k: string | number, x: number, y: number, w: number) => (
+                  <div key={k} style={{ position: 'absolute', left: x, top: y, width: w, height: Math.max(4 / S, 2.5), borderRadius: 4 / S, background: LIME, opacity: out, boxShadow: `0 0 ${6 / S}px rgba(102,198,28,.45)` }} />
+                );
+                if (r.lines?.length) {
+                  const total = r.lines.reduce((n, l) => n + l.w, 0);
+                  let left = prog(t, r.at, r.dur ?? 0.5 * r.lines.length, (n) => n) * total;
+                  return (
+                    <React.Fragment key={i}>
+                      {r.spot && (
+                        <div style={{ position: 'absolute', left: r.x - 6 / S, top: r.y - 6 / S, width: r.w + 12 / S, height: r.h + 12 / S, borderRadius: 10 / S, boxShadow: `0 0 0 4000px rgba(16,24,10,${0.42 * Math.min(1, a) * out})` }} />
+                      )}
+                      {r.lines.map((l, j) => {
+                        const w = Math.max(0, Math.min(l.w, left));
+                        left -= l.w;
+                        return w > 0 ? bar(j, l.x, l.y + 2 / S, w) : null;
+                      })}
+                    </React.Fragment>
+                  );
+                }
+                return (
+                  <React.Fragment key={i}>
+                    {r.spot && (
+                      <div style={{ position: 'absolute', left: r.x - 6 / S, top: r.y - 6 / S, width: r.w + 12 / S, height: r.h + 12 / S, borderRadius: 10 / S, boxShadow: `0 0 0 4000px rgba(16,24,10,${0.42 * Math.min(1, a) * out})` }} />
+                    )}
+                    <div style={{ position: 'absolute', left: r.x, top: r.y + r.h + 3 / S, width: r.w * run, height: Math.max(5 / S, 2.5), borderRadius: 4 / S, background: LIME, opacity: out, boxShadow: `0 0 ${6 / S}px rgba(102,198,28,.45)` }} />
+                  </React.Fragment>
+                );
+              }
               const pad = 8 / S;
               return (
                 <div
