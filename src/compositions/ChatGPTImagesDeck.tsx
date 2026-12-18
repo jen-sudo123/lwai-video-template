@@ -411,7 +411,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           top={140}
           width={1500}
           title="chatgpt.com"
-          numbered="dot"
+          numbered="dot" dotSize={14}
           cam={[
             { at: 36.6, x: 300, y: 150, s: 1.4 },
             { at: 39.9, x: 455, y: 205, s: 1 },
@@ -527,7 +527,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           ];
           return (
             <>
-              <AppWindow t={t} start={61.82} src={SHOT.draft} imgW={1122} imgH={748} left={80} top={170} width={1020} title="chatgpt.com" numbered="dot">
+              <AppWindow t={t} start={61.82} src={SHOT.draft} imgW={1122} imgH={748} left={80} top={170} width={1020} title="chatgpt.com" numbered="dot" dotSize={14}>
                 <Box x={241} y={9} w={835} h={45} a={ring(65.2, 66.96)} />
                 {[
                   [28, 109],
@@ -721,7 +721,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           top={190}
           width={1160}
           title="chatgpt.com/images"
-          numbered="dot"
+          numbered="dot" dotSize={14}
           rings={[
             { at: 103.2, until: 104.0, x: 10, y: 205, w: 32, h: 32 },
             { at: 104.16, x: 512, y: 77, w: 104, h: 34, spot: true },
@@ -942,7 +942,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
           top={110}
           width={1440}
           title="chatgpt.com/images"
-          numbered="dot"
+          numbered="dot" dotSize={14}
           cursor={[
             { at: 159.4, x: 300, y: 330 },
             { at: 160.3, x: 560, y: 94, click: true, dur: 0.6 },
@@ -991,7 +991,7 @@ const Body: React.FC<{ audioSrc?: string }> = ({ audioSrc }) => {
             top={200}
             width={1450}
             title="chatgpt.com"
-            numbered="dot"
+            numbered="dot" dotSize={14}
             cursor={[
               { at: 176.2, x: 560, y: 120 },
               { at: 176.96, x: 128, y: 274, click: true },

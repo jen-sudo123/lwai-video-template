@@ -65,6 +65,7 @@ export const AppWindow: React.FC<{
   imgH?: number;
   numbered?: boolean | 'dot'; // false = plain caption, 'dot' = caption with a small lime dot instead of the STEP badge
   ringStyle?: 'box' | 'line';
+  dotSize?: number; // diameter of the numbered="dot" marker (default 12)
   stepOffset?: number; // continue STEP numbering from a previous window (STEP n = offset + index + 1)
   /** Older name for stepBadge (ChatGPTSlides / ClaudeSlides); '' hides the badge. */
   stepTag?: string;
@@ -72,7 +73,7 @@ export const AppWindow: React.FC<{
   stepStart?: number;
   /** Same as overlay (ChatGPTImagesDeck passes its layers as children). */
   children?: React.ReactNode;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset: stepOffsetProp = 0, stepStart, children, noEntrance = false, fromSrc, typing = [] }) => {
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', dotSize = 12, stepOffset: stepOffsetProp = 0, stepStart, children, noEntrance = false, fromSrc, typing = [] }) => {
   const badge = stepBadge ?? stepTag;
   const stepOffset = stepStart != null ? stepStart - 1 : stepOffsetProp;
   const IMG_W = imgW;
@@ -238,7 +239,7 @@ export const AppWindow: React.FC<{
               </span>
             )}
             {numbered === 'dot' && (
-              <span style={{ width: 12, height: 12, borderRadius: '50%', background: LIME, marginLeft: 8 }} />
+              <span style={{ width: dotSize, height: dotSize, borderRadius: '50%', background: LIME, marginLeft: 8 }} />
             )}
             {step.text}
           </div>
