@@ -95,6 +95,7 @@ import {
   CLAUDE_SCHEDULED_TASKS_DURATION_S,
   CLAUDE_SCHEDULED_TASKS_TITLE_FRAMES,
 } from './compositions/ClaudeScheduledTasks';
+import { ReusableAssistants, REUSABLE_ASSISTANTS_DURATION_S, REUSABLE_ASSISTANTS_TITLE_FRAMES } from './compositions/ReusableAssistants';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -898,6 +899,9 @@ export const RemotionRoot: React.FC = () => {
         id="CopilotAgents"
         component={CopilotAgents}
         durationInFrames={COPILOT_AGENTS_TITLE_FRAMES + Math.ceil(COPILOT_AGENTS_DURATION_S * layout.fps)}
+        id="ReusableAssistants"
+        component={ReusableAssistants}
+        durationInFrames={REUSABLE_ASSISTANTS_TITLE_FRAMES + Math.ceil(REUSABLE_ASSISTANTS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
