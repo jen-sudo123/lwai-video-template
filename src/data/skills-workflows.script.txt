@@ -1,0 +1,59 @@
+<speak>
+<break time="500ms"/>Think about a task you have to re-explain to AI every single week. <break time="300ms"/> You describe the audience, walk through the steps, specify the format, and remind AI what to avoid.
+
+<break time="500ms"/>You've already learned to use Co-Do to structure these instructions clearly. <break time="300ms"/> And while you can reuse a Co-Do prompt, a Skill takes this further, by packaging the entire process into a reusable workflow.
+
+<break time="500ms"/>A Skill is a set of reusable instructions that teaches AI how to perform a specific task, or follow an established process.
+
+<break time="500ms"/>Think of it like a standard operating procedure for AI. <break time="200ms"/> It captures the steps, expectations, and rules you'd normally explain to a new colleague.
+
+<break time="500ms"/>A Skill can contain more than written instructions. <break time="300ms"/> It can also include supporting files, templates, reference materials, and scripts.
+
+<break time="500ms"/>Some Skills can even be invoked automatically, when AI recognizes a relevant task. <break time="200ms"/> So you don't always have to remember which Skill to use.
+
+<break time="500ms"/>You can also combine multiple Skills. <break time="300ms"/> For example, one might define your workflow, while another applies your preferred writing style.
+
+<break time="500ms"/>Let's take a familiar example. <break time="300ms"/> Imagine you prepare a weekly leadership update.
+
+<break time="500ms"/>Your instructions might tell AI to act as a Chief of Staff, review scattered notes, identify important developments, highlight decisions needed, and produce a concise update.
+
+<break time="500ms"/>With a Skill, you can save those instructions, include your reporting template, and add checks to ensure the result meets your expectations.
+
+<break time="500ms"/>Then, each week, you provide the latest information, and AI follows the established process. <break time="300ms"/> The same approach works for recurring reports, meeting follow-ups, or reviewing documents against a checklist.
+
+<break time="500ms"/>So, how do you create effective instructions for a Skill? <break time="300ms"/> You don't need to start from scratch. Begin with the four familiar parts of Co-Do.
+
+<break time="500ms"/>Character. <break time="200ms"/> What role or expertise should AI bring to the task?
+
+<break time="500ms"/>Objective. <break time="200ms"/> What should the Skill accomplish?
+
+<break time="500ms"/>Do and Don't. <break time="200ms"/> What steps should AI follow, and what should it check, avoid, or ask you to confirm?
+
+<break time="500ms"/>Output. <break time="200ms"/> What should the final result look like?
+
+<break time="500ms"/>Then, add two considerations that make those instructions reusable.
+
+<break time="500ms"/>Trigger. <break time="200ms"/> When should AI use this Skill? What kind of request should activate it?
+
+<break time="500ms"/>And Resources. <break time="200ms"/> What supporting documents, templates, examples, or reference materials should it use?
+
+<break time="500ms"/>Together, these six questions give you the foundation for a useful Skill.
+
+<break time="500ms"/>As you develop it, keep a few principles in mind.
+
+<break time="500ms"/>First, make the important steps explicit, as if you're briefing a capable new colleague.
+
+<break time="500ms"/>Second, separate reusable context from variable inputs. <break time="300ms"/> For your leadership update, the structure and process belong in the Skill. This week's notes belong in your new request.
+
+<break time="500ms"/>Third, include examples of what good output looks like, especially when tone or format matters.
+
+<break time="500ms"/>Finally, test the Skill with realistic inputs. <break time="300ms"/> Check whether it follows instructions, flags missing information, and produces consistent results.
+
+<break time="500ms"/>This is especially important before sharing Skills with your team. <break time="300ms"/> A reusable Skill can scale a good process, <break time="200ms"/> but it can also repeat a weak one.
+
+<break time="500ms"/>Not every task needs a Skill. <break time="300ms"/> But when a process repeats, and consistency matters, it's worth making it reusable.
+
+<break time="500ms"/>Start with one workflow you know well. <break time="300ms"/> Capture the process, test it, and improve it over time.
+
+<break time="500ms"/>The goal is to spend less time explaining the work to AI, <break time="200ms"/> and more time getting value from the results.
+</speak>

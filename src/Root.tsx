@@ -93,6 +93,7 @@ import { chatGPTWebSearch } from './data/chatgpt-websearch';
 import { aiRisks } from './data/ai-risks';
 import { copilotWorkIq } from './data/copilot-work-iq';
 import { copilotSkills } from './data/copilot-skills';
+import { skillsWorkflows } from './data/skills-workflows';
 import { copilotResearcher } from './data/copilot-researcher';
 import { chatGPTPlugins } from './data/chatgpt-plugins';
 import { videoDataSchema } from './scenes/schemas';
@@ -976,11 +977,15 @@ export const RemotionRoot: React.FC = () => {
         id="PromptingArtifactChatGPT"
         component={Video}
         durationInFrames={calculateTotalFrames(promptingArtifactChatGPT.scenes)}
+        id="SkillsWorkflows"
+        component={Video}
+        durationInFrames={calculateTotalFrames(skillsWorkflows.scenes)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={promptingArtifactChatGPT}
+        defaultProps={skillsWorkflows}
       />
     </>
   );
