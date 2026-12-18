@@ -1,0 +1,49 @@
+AI for writing is a real shift in how people work. It tackles two common bottlenecks... the blank page, and turning complex thinking into clear language under time pressure.
+
+[pause] Used well, AI becomes your always-available thinking partner, drafter, editor, and reviewer.
+
+[pause] If you can express your core idea in a few bullets, AI can turn it into a structured one-page message. And it can adapt that message for different audiences, without you starting over.
+
+[pause] You can also bring AI in before you write a single word. Ask it to challenge your argument, find gaps in your reasoning, or anticipate how your audience will respond. That way, you improve your thinking before you commit it to the page.
+
+[pause] So why is AI so good at writing? These models were trained on vast amounts of text. Along the way, they learned the patterns of effective communication... how strong openings work, how arguments flow, how summaries land, and how strategic documents are structured.
+
+[pause] AI can increasingly draw on your previous conversations, your preferences, your documents, and your connected work sources. But it can still misread your intent, miss important nuance, or produce something that sounds convincing... without being accurate.
+
+[pause] The right mental model? Let AI accelerate the writing, while you keep ownership of the judgment.
+
+[pause] There are three ways to work with AI for writing. First, conversational writing. You chat with AI to brainstorm ideas, structure arguments, draft content, and explore different ways to land your message.
+
+[pause] Second, native document editing. AI works directly inside your documents. You can revise sections, restructure content, pull in information from other sources, and fix formatting, without switching tools.
+
+[pause] Third, collaborative writing workspaces. These give you and AI a shared, editable space for longer-form content. You make manual changes, ask for targeted revisions, and refine the document, without regenerating the whole thing.
+
+[pause] These approaches increasingly overlap, and many AI platforms now support all three.
+
+[pause] Whichever approach you use, a good writing workflow follows six steps. One: set the target. Define your audience, purpose, tone, and length.
+
+[short pause] Two: provide raw material. Share your bullets, notes, documents, or previous communications.
+
+[short pause] Three: challenge your thinking. Ask AI to find gaps, question assumptions, or anticipate objections.
+
+[short pause] Four: request a specific output. For example, a two-hundred-word leadership update, with a clear ask and next steps.
+
+[short pause] Five: iterate with direct edits. Shorten it by thirty percent, sharpen the opening, add risks, cut the jargon, or make it more direct.
+
+[short pause] And six: finalize like a leader. Verify the facts, restore your voice, and approve only what you're prepared to stand behind.
+
+[pause] Now, how do you make AI writing sound like you? Give it examples... writing that reflects your voice, your organization's standards, or the quality you expect.
+
+[pause] You can also capture these preferences in personalization instructions, or in reusable Skills where they're supported. That way, you don't have to explain them every time.
+
+[pause] To reduce the risk of AI inventing things, add an instruction like this: Use only the information and sources provided. Don't invent facts, figures, commitments, or quotes. And flag any missing information or assumptions for my review.
+
+[pause] That helps reduce errors... but you still need to verify the output.
+
+[pause] Finally, maintain your quality standards. AI-generated writing can feel generic, repetitive, or overly polished. Watch for formulaic sentences, excessive hedging, vague claims, filler, and language that just doesn't sound like you.
+
+[pause] Treat these as signals to look closer. Focus on clarity, specificity, credibility... and whether the message genuinely reflects your thinking.
+
+[pause] Be mindful of confidentiality when you share sensitive information, and always think through the implications of what AI has written.
+
+[pause] Use AI to sharpen your thinking, build momentum, and compress your writing cycles. [warmly] But remember... you remain responsible for the accuracy, authenticity, and impact of your communication.

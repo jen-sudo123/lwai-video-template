@@ -31,6 +31,7 @@ import { claude } from './data/claude';
 import { claudeOverview } from './data/claude-overview';
 import { chatGPTVoice } from './data/chatgpt-voice';
 import { chatGPTForWriting } from './data/chatgpt-for-writing';
+import { AiForWriting, AI_FOR_WRITING_DURATION_S, AI_FOR_WRITING_TITLE_FRAMES } from './compositions/AiForWriting';
 import { geminiLive } from './data/gemini-live';
 import { geminiScreenSharing } from './data/gemini-screen-sharing';
 import { copilotVoice } from './data/copilot-voice';
@@ -466,6 +467,14 @@ export const RemotionRoot: React.FC = () => {
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={chatGPTForWriting}
+      />
+      <Composition
+        id="AiForWriting"
+        component={AiForWriting}
+        durationInFrames={AI_FOR_WRITING_TITLE_FRAMES + Math.ceil(AI_FOR_WRITING_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
       />
       <Composition
         id="CopilotNotebook"
