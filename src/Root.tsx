@@ -125,6 +125,7 @@ import { OverFramework, OVER_FRAMEWORK_DURATION_S, OVER_FRAMEWORK_TITLE_FRAMES }
 import { CopilotCoworkApp, COPILOT_COWORK_APP_DURATION_S, COPILOT_COWORK_APP_TITLE_FRAMES } from './compositions/CopilotCoworkApp';
 import { MultimodalAi, MULTIMODAL_AI_DURATION_S, MULTIMODAL_AI_TITLE_FRAMES } from './compositions/MultimodalAi';
 import { AiDataAnalysis, AI_DATA_ANALYSIS_DURATION_S, AI_DATA_ANALYSIS_TITLE_FRAMES } from './compositions/AiDataAnalysis';
+import { AiImageGeneration, AI_IMAGE_GEN_DURATION_S, AI_IMAGE_GEN_TITLE_FRAMES } from './compositions/AiImageGeneration';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1033,6 +1034,9 @@ export const RemotionRoot: React.FC = () => {
         id="CopilotCoworkApp"
         component={CopilotCoworkApp}
         durationInFrames={COPILOT_COWORK_APP_TITLE_FRAMES + Math.ceil(COPILOT_COWORK_APP_DURATION_S * layout.fps)}
+        id="AiImageGeneration"
+        component={AiImageGeneration}
+        durationInFrames={AI_IMAGE_GEN_TITLE_FRAMES + Math.ceil(AI_IMAGE_GEN_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
