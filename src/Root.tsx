@@ -141,6 +141,7 @@ import { ClaudeProjects, CLAUDE_PROJECTS_DURATION_S, CLAUDE_PROJECTS_TITLE_FRAME
 import { GeminiDeepResearch, GEMINI_DEEP_RESEARCH_DURATION_S, GEMINI_DEEP_RESEARCH_TITLE_FRAMES } from './compositions/GeminiDeepResearch';
 import { ChatGPTImagesDeck, CHATGPT_IMAGES_DECK_DURATION_S, CHATGPT_IMAGES_DECK_TITLE_FRAMES } from './compositions/ChatGPTImagesDeck';
 import { ClaudeResearch, CLAUDE_RESEARCH_DURATION_S, CLAUDE_RESEARCH_TITLE_FRAMES } from './compositions/ClaudeResearch';
+import { ClaudeMeetings, CLAUDE_MEETINGS_DURATION_S, CLAUDE_MEETINGS_TITLE_FRAMES } from './compositions/ClaudeMeetings';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1051,6 +1052,9 @@ export const RemotionRoot: React.FC = () => {
         id="ChatGPTImagesDeck"
         component={ChatGPTImagesDeck}
         durationInFrames={CHATGPT_IMAGES_DECK_TITLE_FRAMES + Math.ceil(CHATGPT_IMAGES_DECK_DURATION_S * layout.fps)}
+        id="ClaudeMeetings"
+        component={ClaudeMeetings}
+        durationInFrames={CLAUDE_MEETINGS_TITLE_FRAMES + Math.ceil(CLAUDE_MEETINGS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
