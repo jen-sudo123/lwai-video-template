@@ -104,6 +104,7 @@ import { DeepResearch, DEEP_RESEARCH_DURATION_S, DEEP_RESEARCH_TITLE_FRAMES } fr
 import { GeminiNotebookResearch, GEMINI_NOTEBOOK_RESEARCH_DURATION_S, GEMINI_NOTEBOOK_RESEARCH_TITLE_FRAMES } from './compositions/GeminiNotebookResearch';
 import { VibeCoding, VIBE_CODING_DURATION_S, VIBE_CODING_TITLE_FRAMES } from './compositions/VibeCoding';
 import { ClaudeGmail, CLAUDE_GMAIL_DURATION_S, CLAUDE_GMAIL_TITLE_FRAMES } from './compositions/ClaudeGmail';
+import { ClaudeDesignProposal, CLAUDE_DESIGN_PROPOSAL_DURATION_S, CLAUDE_DESIGN_PROPOSAL_TITLE_FRAMES } from './compositions/ClaudeDesignProposal';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -936,6 +937,9 @@ export const RemotionRoot: React.FC = () => {
         id="ClaudeGmail"
         component={ClaudeGmail}
         durationInFrames={CLAUDE_GMAIL_TITLE_FRAMES + Math.ceil(CLAUDE_GMAIL_DURATION_S * layout.fps)}
+        id="ClaudeDesignProposal"
+        component={ClaudeDesignProposal}
+        durationInFrames={CLAUDE_DESIGN_PROPOSAL_TITLE_FRAMES + Math.ceil(CLAUDE_DESIGN_PROPOSAL_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
