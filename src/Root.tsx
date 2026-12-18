@@ -127,6 +127,8 @@ import { copilotSkills } from './data/copilot-skills';
 import { skillsWorkflows } from './data/skills-workflows';
 import { copilotResearcher } from './data/copilot-researcher';
 import { chatGPTPlugins } from './data/chatgpt-plugins';
+import { modelLandscape } from './data/model-landscape';
+import { ModelLandscape, MODEL_LANDSCAPE_DURATION_S, MODEL_LANDSCAPE_TITLE_FRAMES } from './compositions/ModelLandscape';
 import { videoDataSchema } from './scenes/schemas';
 import { aiEmail } from './data/ai-email';
 import { AiEmail, AI_EMAIL_DURATION_S, AI_EMAIL_TITLE_FRAMES } from './compositions/AiEmail';
@@ -548,6 +550,24 @@ export const RemotionRoot: React.FC = () => {
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={chatGPTInPowerPoint}
+      />
+      <Composition
+        id="ModelLandscape"
+        component={ModelLandscape}
+        durationInFrames={MODEL_LANDSCAPE_TITLE_FRAMES + Math.ceil(MODEL_LANDSCAPE_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ModelLandscapeSlides"
+        component={Video}
+        durationInFrames={calculateTotalFrames(modelLandscape.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={modelLandscape}
       />
       <Composition
         id="PromptingFrontierModels"
