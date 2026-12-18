@@ -96,6 +96,7 @@ import {
   CLAUDE_SCHEDULED_TASKS_TITLE_FRAMES,
 } from './compositions/ClaudeScheduledTasks';
 import { ReusableAssistants, REUSABLE_ASSISTANTS_DURATION_S, REUSABLE_ASSISTANTS_TITLE_FRAMES } from './compositions/ReusableAssistants';
+import { AiAutomation, AI_AUTOMATION_DURATION_S, AI_AUTOMATION_TITLE_FRAMES } from './compositions/AiAutomation';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -883,6 +884,9 @@ export const RemotionRoot: React.FC = () => {
         id="ClaudeScheduledTasks"
         component={ClaudeScheduledTasks}
         durationInFrames={CLAUDE_SCHEDULED_TASKS_TITLE_FRAMES + Math.ceil(CLAUDE_SCHEDULED_TASKS_DURATION_S * layout.fps)}
+        id="AiAutomation"
+        component={AiAutomation}
+        durationInFrames={AI_AUTOMATION_TITLE_FRAMES + Math.ceil(AI_AUTOMATION_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
