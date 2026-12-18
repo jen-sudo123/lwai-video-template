@@ -143,6 +143,8 @@ import { ChatGPTImagesDeck, CHATGPT_IMAGES_DECK_DURATION_S, CHATGPT_IMAGES_DECK_
 import { ClaudeResearch, CLAUDE_RESEARCH_DURATION_S, CLAUDE_RESEARCH_TITLE_FRAMES } from './compositions/ClaudeResearch';
 import { ClaudeMeetings, CLAUDE_MEETINGS_DURATION_S, CLAUDE_MEETINGS_TITLE_FRAMES } from './compositions/ClaudeMeetings';
 import { GeminiNanoBanana, GEMINI_NANO_BANANA_DURATION_S, GEMINI_NANO_BANANA_TITLE_FRAMES } from './compositions/GeminiNanoBanana';
+import { ChatGPTEmail, CHATGPT_EMAIL_DURATION_S, CHATGPT_EMAIL_TITLE_FRAMES } from './compositions/ChatGPTEmail';
+import { ChatGPTEmailOutlook, CHATGPT_EMAIL_OUTLOOK_DURATION_S, CHATGPT_EMAIL_OUTLOOK_TITLE_FRAMES } from './compositions/ChatGPTEmailOutlook';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1117,6 +1119,17 @@ export const RemotionRoot: React.FC = () => {
         id="ClaudeResearch"
         component={ClaudeResearch}
         durationInFrames={CLAUDE_RESEARCH_TITLE_FRAMES + Math.ceil(CLAUDE_RESEARCH_DURATION_S * layout.fps)}
+        id="ChatGPTEmail"
+        component={ChatGPTEmail}
+        durationInFrames={CHATGPT_EMAIL_TITLE_FRAMES + Math.ceil(CHATGPT_EMAIL_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTEmailOutlook"
+        component={ChatGPTEmailOutlook}
+        durationInFrames={CHATGPT_EMAIL_OUTLOOK_TITLE_FRAMES + Math.ceil(CHATGPT_EMAIL_OUTLOOK_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
