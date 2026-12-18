@@ -60,7 +60,9 @@ export const AppWindow: React.FC<{
   stepTag?: string;
   /** Older name: number on the first step caption (GeminiDeepResearch). Same as stepOffset = stepStart - 1. */
   stepStart?: number;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset: stepOffsetProp = 0, stepStart }) => {
+  /** Same as overlay (ChatGPTImagesDeck passes its layers as children). */
+  children?: React.ReactNode;
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset: stepOffsetProp = 0, stepStart, children }) => {
   const badge = stepBadge ?? stepTag;
   const stepOffset = stepStart != null ? stepStart - 1 : stepOffsetProp;
   const IMG_W = imgW;
@@ -115,6 +117,7 @@ export const AppWindow: React.FC<{
           <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
             <Img src={src} style={{ width: IMG_W, height: IMG_H, display: 'block' }} />
             {overlay}
+            {children}
             {rings.map((r, i) => {
               const a = prog(t, r.at, 0.45, BACK) * (r.until ? 1 - prog(t, r.until, 0.4) : 1);
               if (a <= 0) return null;

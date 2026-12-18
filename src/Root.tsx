@@ -138,6 +138,7 @@ import { DesigningWorkflow, DESIGNING_WORKFLOW_DURATION_S, DESIGNING_WORKFLOW_TI
 import { AiMeetingAssistants, AI_MEETING_ASSISTANTS_DURATION_S, AI_MEETING_ASSISTANTS_TITLE_FRAMES } from './compositions/AiMeetingAssistants';
 import { ClaudeProjects, CLAUDE_PROJECTS_DURATION_S, CLAUDE_PROJECTS_TITLE_FRAMES } from './compositions/ClaudeProjects';
 import { GeminiDeepResearch, GEMINI_DEEP_RESEARCH_DURATION_S, GEMINI_DEEP_RESEARCH_TITLE_FRAMES } from './compositions/GeminiDeepResearch';
+import { ChatGPTImagesDeck, CHATGPT_IMAGES_DECK_DURATION_S, CHATGPT_IMAGES_DECK_TITLE_FRAMES } from './compositions/ChatGPTImagesDeck';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1037,6 +1038,9 @@ export const RemotionRoot: React.FC = () => {
         id="GeminiDeepResearch"
         component={GeminiDeepResearch}
         durationInFrames={GEMINI_DEEP_RESEARCH_TITLE_FRAMES + Math.ceil(GEMINI_DEEP_RESEARCH_DURATION_S * layout.fps)}
+        id="ChatGPTImagesDeck"
+        component={ChatGPTImagesDeck}
+        durationInFrames={CHATGPT_IMAGES_DECK_TITLE_FRAMES + Math.ceil(CHATGPT_IMAGES_DECK_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
