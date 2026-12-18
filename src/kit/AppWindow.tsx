@@ -9,7 +9,8 @@ import { INK, LIME, LINE, MUTED } from './theme';
 //   cursor — {at, x, y, click?}: the cursor glides to (x, y) over `dur` (0.8s) and clicks on arrival
 //   rings  — {at, until?, x, y, w, h, spot?, rot?}: lime highlight box; spot dims everything else;
 //            rot (degrees) tilts the box around its centre, for elements drawn at an angle
-//   steps  — {at, text}: "STEP n" caption under the window (numbered={false} drops the STEP badge)
+//   steps  — {at, text, badge?}: "STEP n" caption under the window; badge replaces the label ('' hides it)
+//            (numbered={false} drops the badge, numbered="dot" shows a lime dot instead)
 //   ringStyle — 'box' (default): lime outline · 'line': a lime underline that runs left to right under the target
 //   overlay — optional extra layer positioned in screenshot pixels (moves with the camera), under rings and cursor
 // All coordinates are in the screenshot's own pixels (imgW x imgH); all times are seconds on the same
@@ -19,7 +20,8 @@ export type AppWindowCam = { at: number; x: number; y: number; s: number; dur?: 
 export type AppWindowCur = { at: number; x: number; y: number; click?: boolean; dur?: number };
 // lines (ringStyle 'line' only): text rows {x, y = row bottom, w}; the underline runs along them in reading order over `dur` s
 export type AppWindowRing = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean; lines?: { x: number; y: number; w: number }[]; dur?: number; rot?: number };
-export type AppWindowStep = { at: number; text: string };
+// badge replaces the default "STEP n" label; '' hides it.
+export type AppWindowStep = { at: number; text: string; badge?: string };
 // Text typed into a box on the screenshot (covers what's under it with bg). dur = typing time in seconds.
 export type AppWindowTyping = { at: number; until?: number; dur?: number; x: number; y: number; w: number; h: number; text: string; size?: number; color?: string; bg?: string };
 
@@ -230,9 +232,9 @@ export const AppWindow: React.FC<{
           }}
         >
           <div style={{ fontFamily: 'Public Sans', color: INK, display: 'flex', alignItems: 'center', gap: 16, padding: numbered === false ? '12px 28px' : stepTag === '' ? '12px 26px' : '12px 26px 12px 14px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
-            {numbered === true && badge !== '' && (
+            {numbered === true && (step.badge ?? badge) !== '' && (
               <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>
-                {badge ?? `STEP ${stepOffset + stepIdx + 1}`}
+                {step.badge ?? badge ?? `STEP ${stepOffset + stepIdx + 1}`}
               </span>
             )}
             {numbered === 'dot' && (
