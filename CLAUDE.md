@@ -48,6 +48,10 @@ A missing-asset render error almost always means the pull was skipped.
 5. **Show the user every preview as a Claude artifact** (see "Previews" below), never as stills or files in chat.
 6. **Never render without the user's explicit go-ahead**, even after they approve a preview. Approving ≠ render.
 7. Render, then `scripts/assets-push.sh --renders` so the user can get the file from Drive.
+8. **Get the code onto `main`.** Each video is built on its own session branch; one that never merges is invisible to the
+   next session (by Dec 2026, ~70 videos sat on unmerged branches). Before ending the session, ask the user whether to open a
+   PR to `main`. Shared code (`src/kit`, `src/scenes`, `preview/`, `CLAUDE.md`): extend it with optional props that keep
+   existing videos identical, never fork a per-video copy.
 
 Render command (local Mac: 8 GB RAM, so concurrency 1; close Studio first):
 ```
@@ -87,9 +91,13 @@ Every preview the user reviews opens as a Claude artifact: a live Remotion `Play
   each frame), so picture and VO can't drift. Works before the VO exists (plays silently on a timer track).
 - Pages are capped at 16 MiB. Background clips are re-encoded small; if the builder warns about size, shorten/drop clips or split.
 - `audioInserts` aren't played in the preview (main VO only). Pull assets first: missing media is listed as a warning.
-- Custom compositions (`src/compositions/`): `node preview/build-composition.mjs <Name>` (e.g. `AiDataAnalysis`) if the module
-  exports `<Name>`, `<NAME>_DURATION_S`, `<NAME>_TITLE_FRAMES` and optionally `<NAME>_SCENES` (see `AiDataAnalysis.tsx`).
-  Otherwise copy the entry in `preview/build.mjs`, keep the `<audio>` clock and the `remotion-shim.ts` staticFile alias.
+- Custom compositions (`src/compositions/`): `node preview/build-composition.mjs <Name> [vo.mp3] [out.html]`, the one builder
+  for every custom composition. **Don't write a per-video builder**: extend this one instead. The module exports `<Name>`
+  (taking `audioSrc`, `'none'` = no `<Audio>`), `<NAME>_DURATION_S`, `<NAME>_TITLE_FRAMES` and `<NAME>_SCENES`
+  (`[startSecondInVo, label][]`, the preview's scene index). A shorter constant prefix (`GEMINI_GMAIL_*`) works if it's the
+  only one. Screenshots/clips referenced via `staticFile` (literal paths or `dir/${name}` helpers) are inlined automatically;
+  the VO defaults to the `staticFile('audio/…')` the composition plays. `PREVIEW_TITLE='…'` overrides the page title.
+- `preview/build-gallery.mjs`: a page of stills (style frames for `lwai-creative-direction`), not a video preview.
 - Stills (`remotion still`) are for Claude's own checks; show them only if the user asks for a specific frame.
 
 ## Demo style (custom compositions)
@@ -99,7 +107,6 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
 
 **Before building, pick the look with the `lwai-creative-direction` skill**: 2–3 directions as style frames, checked against
 its style log so each video differs from the last ones (brand rules stay fixed). Log the chosen direction after approval.
-Custom-composition previews: `node preview/build-custom.mjs --component … --export … --timeline … --audio … --media … --title …`.
 
 - One clock: `t` = VO seconds; every cue is the second of the word it names (from the transcript).
 - Screenshots go in `AppWindow`: zoom to what the VO names, click what it says to click, spotlight what to look at,
@@ -157,13 +164,10 @@ Custom-composition previews: `node preview/build-custom.mjs --component … --ex
   add `--browser-executable=scripts/chrome-via-proxy.sh` to `remotion still` / `remotion render`.
 - Nothing on the cloud machine survives the session: push media and renders to Drive, commit code before finishing.
 - Renders: concurrency can go above 1 here (max = `nproc`, usually 4), but keep `--timeout=120000`.
-- **Always pass `--browser-executable=scripts/chrome-proxy.sh`** to `remotion still` / `remotion render` (or
-  `browserExecutable` in the Node API). Remotion forces Chrome to bypass the session's HTTPS proxy, so Google Fonts
-  fail (`ERR_CERT_AUTHORITY_INVALID` / `ERR_PROXY_CONNECTION_FAILED` → `NetworkError`) and the render aborts. The
-  wrapper reads `$HTTPS_PROXY` at launch (the port changes when the container restarts). Never use `ignoreCertificateErrors`.
-- ElevenLabs via curl: the proxy injects auth, so send **no** `xi-api-key` header (both headers → 401). If the proxy's
-  credential is rejected, use the ElevenLabs connector instead. `eleven_v4` takes ≤ 5,000 characters per request:
-  split the script at a scene boundary, generate each half, join with a short gap, then transcribe the joined file.
+  The wrapper reads `$HTTPS_PROXY` at launch (the port changes when the container restarts) and also works in the
+  Node API (`browserExecutable`). Never use `ignoreCertificateErrors`.
+- `eleven_v4` takes ≤ 5,000 characters per generation: split a longer script at a scene boundary, generate each part
+  (one take each, through the connector), join them with a short gap, then transcribe the joined file.
 - `assets-push.sh --renders` copies `out/` recursively; previews go in `out/preview/` → `gdrive:renders/preview/`.
 
 ## Local Mac only

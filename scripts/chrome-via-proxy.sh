@@ -4,7 +4,19 @@
 # routes Chrome through $HTTPS_PROXY instead (TLS verification stays on).
 #   npx remotion still src/index.ts <Comp> out/stills/x.png --frame=N --browser-executable=scripts/chrome-via-proxy.sh
 #   npx remotion render src/index.ts <Comp> out/x.mp4 --browser-executable=scripts/chrome-via-proxy.sh --timeout=120000
-CHROME="${LWAI_CHROME:-/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell}"
+#   (Node API: browserExecutable: 'scripts/chrome-via-proxy.sh' for selectComposition/renderStill/renderMedia.)
+# Chrome: $LWAI_CHROME, else the pre-installed Playwright headless shell (any version), else Remotion's own download.
+CHROME="${LWAI_CHROME:-}"
+if [ -z "$CHROME" ]; then
+  for c in /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell \
+           "$(dirname "$0")/../node_modules/.remotion/chrome-headless-shell/linux64/chrome-headless-shell-linux64/chrome-headless-shell"; do
+    if [ -x "$c" ]; then CHROME="$c"; break; fi
+  done
+fi
+if [ -z "$CHROME" ]; then
+  echo "chrome-via-proxy.sh: no headless Chrome found (set LWAI_CHROME or run: npx remotion browser ensure)" >&2
+  exit 1
+fi
 args=()
 for a in "$@"; do
   case "$a" in --no-proxy-server|--proxy-server=*|--proxy-bypass-list=*) ;; *) args+=("$a") ;; esac

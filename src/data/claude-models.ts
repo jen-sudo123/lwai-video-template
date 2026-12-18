@@ -234,7 +234,6 @@ export const claudeModels: VideoData = {
         'Effort options appear in the model selection drop-down',
         'Higher effort = more thorough, but slower and uses credits faster',
       ],
-      bodyTimings: [0, 98],
       bodyTimings: [21, 257],
       image: 'images/claude-models/effort.png',
       durationInFrames: 415,

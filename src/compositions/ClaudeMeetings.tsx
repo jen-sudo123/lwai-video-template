@@ -61,6 +61,31 @@ loadSans();
 //  21 Closing                        209.10  "The real value of Claude Meetings…"
 
 export const CLAUDE_MEETINGS_DURATION_S = 220.5;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const CLAUDE_MEETINGS_SCENES: [number, string][] = [
+  [0, "Claude, in your meetings"],
+  [9.9, "What it does, live"],
+  [19.6, "Who can use it"],
+  [31.0, "Meetings in the sidebar"],
+  [37.6, "Settings › Capabilities"],
+  [54.2, "Day or Week view"],
+  [59.6, "New meeting menu"],
+  [65.3, "Paste a Meet link"],
+  [67.6, "Add Claude (consent first)"],
+  [79.4, "Claude joins · Taking notes"],
+  [91.4, "Shared meeting workspace"],
+  [103.5, "Ask Claude mid-meeting"],
+  [116.9, "Say \"Claude, …\""],
+  [132.6, "Follow-up before the call ends"],
+  [142.3, "The prompt"],
+  [149.5, "Doc + whiteboard"],
+  [159.2, "After the meeting"],
+  [171.3, "External guests"],
+  [186.5, "What Claude keeps"],
+  [197.1, "Visible answers · review"],
+  [209.1, "Closing"],
+];
 export const CLAUDE_MEETINGS_TITLE_FRAMES = 90;
 
 const STARTS = [

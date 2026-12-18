@@ -61,6 +61,29 @@ loadSans();
 // 18  3 Mind what you upload                 250.85   "Finally, be mindful of what you upload…"
 
 export const GEMINI_NOTEBOOKS_DURATION_S = 262.5;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const GEMINI_NOTEBOOKS_SCENES: [number, string][] = [
+  [0, "A workspace you come back to"],
+  [13.2, "Two similar names"],
+  [33.2, "One synced notebook"],
+  [40.37, "Task changes, context stays"],
+  [54.21, "Meet Larry"],
+  [69.08, "Create the notebook"],
+  [89.36, "Add sources"],
+  [99.65, "Two sources"],
+  [110.77, "Notebook settings"],
+  [120.93, "Save instructions"],
+  [141.2, "Draft and check"],
+  [167.48, "The following week"],
+  [189.45, "Set up once"],
+  [196.21, "Open in Gemini Notebook"],
+  [203.78, "Audio Overview"],
+  [218.96, "Practical notes"],
+  [221.68, "1 Organized sources"],
+  [236.9, "2 Sharing limits"],
+  [250.85, "3 What you upload"],
+];
 export const GEMINI_NOTEBOOKS_TITLE_FRAMES = 90;
 
 const STARTS = [

@@ -62,6 +62,30 @@ loadMono('normal', { weights: ['400', '500'], subsets: ['latin'] });
 // 20  Close                        267.10   "Use AI to sharpen your thinking..."
 
 export const AI_FOR_WRITING_DURATION_S = 280.6;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const AI_FOR_WRITING_SCENES: [number, string][] = [
+  [0, "Two bottlenecks"],
+  [12.9, "Four roles"],
+  [20.3, "Bullets to one-pager"],
+  [32.0, "Before you write"],
+  [47.0, "Why AI writes well"],
+  [64.3, "Context, with limits"],
+  [81.4, "Mental model"],
+  [88.8, "1 Conversational"],
+  [103.0, "2 Native document editing"],
+  [118.0, "3 Collaborative workspace"],
+  [134.3, "They overlap"],
+  [140.6, "Six-step workflow"],
+  [193.3, "Sound like you"],
+  [204.4, "Capture it once"],
+  [213.6, "Guardrail instruction"],
+  [229.5, "Still verify"],
+  [234.1, "Quality signals"],
+  [250.0, "Look closer"],
+  [258.9, "Confidentiality"],
+  [267.1, "Close"],
+];
 export const AI_FOR_WRITING_TITLE_FRAMES = 90;
 
 const STARTS = [

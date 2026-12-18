@@ -45,6 +45,22 @@ loadSans();
 //  12 Which one to use               160.30  "If you're still working out what you think…"
 
 export const AI_VOICE_DICTATION_DURATION_S = 170.0;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const AI_VOICE_DICTATION_SCENES: [number, string][] = [
+  [0, "Talk it through"],
+  [12.24, "Two ways to use voice"],
+  [23.8, "You speak, AI speaks back"],
+  [36.72, "Prepare a difficult conversation"],
+  [52.72, "Natural-sounding isn't certain"],
+  [75.84, "Ask for a written draft"],
+  [88.32, "AI dictation"],
+  [99.9, "Speech becomes editable text"],
+  [114.4, "Spoken list to action items"],
+  [134.52, "Built into many AI tools"],
+  [150.2, "Know where your audio goes"],
+  [160.3, "Which one to use"],
+];
 export const AI_VOICE_DICTATION_TITLE_FRAMES = 90;
 
 const STARTS = [0, 12.24, 23.8, 36.72, 52.72, 75.84, 88.32, 99.9, 114.4, 134.52, 150.2, 160.3];

@@ -694,7 +694,13 @@ export const sceneSchema = z.discriminatedUnion('layout', [
     flawLabel: z.string().optional(),
     durationInFrames: z.number(),
   }),
-]);
+]).and(
+  // Fields any scene can carry; Video.tsx reads them for the avatar overlay.
+  z.object({
+    avatarPosition: z.enum(['top-right', 'bottom-left', 'top-left', 'bottom-right']).optional(),
+    hideAvatar: z.boolean().optional(),
+  }),
+);
 
 export const videoDataSchema = z.object({
   audioSrc: z.string().optional(),

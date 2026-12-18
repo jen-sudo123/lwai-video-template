@@ -65,6 +65,28 @@ loadMono('normal', { weights: ['400', '500'], subsets: ['latin'] });
 //  18 Note 4: verify the evidence        213.84   "And finally, always verify the evidence."
 
 export const CLAUDE_RESEARCH_DURATION_S = 232.8;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const CLAUDE_RESEARCH_SCENES: [number, string][] = [
+  [0, "More than a quick search"],
+  [14.76, "The board’s decision"],
+  [29.13, "Plus > Research"],
+  [35.3, "Anatomy of the prompt"],
+  [52.8, "Follow-up questions"],
+  [61.81, "Research panel"],
+  [75.69, "Searches + sources"],
+  [82.67, "Builds as it goes"],
+  [99.2, "The report"],
+  [114.88, "Table + citations"],
+  [123.2, "Companies vs locations"],
+  [136.42, "Ask a follow-up"],
+  [148.16, "Assumptions to test"],
+  [156.8, "Information to decision"],
+  [166.21, "Note 1 · Availability"],
+  [182.44, "Note 2 · Connected sources"],
+  [206.44, "Note 3 · Ask for Research"],
+  [213.84, "Note 4 · Verify"],
+];
 export const CLAUDE_RESEARCH_TITLE_FRAMES = 90;
 
 const STARTS = [

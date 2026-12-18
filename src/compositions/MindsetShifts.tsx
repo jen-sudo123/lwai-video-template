@@ -58,6 +58,34 @@ loadSans();
 //  24 The bottom line                        228.56  "These three shifts share a common thread…"
 
 export const MINDSET_SHIFTS_DURATION_S = 246.6;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const MINDSET_SHIFTS_SCENES: [number, string][] = [
+  [0, "Learning vs unlearning"],
+  [10.72, "Turbo engine, broken bicycle"],
+  [19.76, "Bigger problems, faster"],
+  [25.16, "Three mindset shifts"],
+  [30.08, "Shift 1: linear → exponential"],
+  [35.76, "Impact ÷ hour"],
+  [40.04, "Part one: impact"],
+  [50.83, "Two mountains"],
+  [62.64, "Busywork disappears"],
+  [74.56, "Part two: an hour, filled"],
+  [86.88, "What an hour can do"],
+  [99.64, "Linear vs exponential"],
+  [114.0, "Pull ahead"],
+  [125.04, "Shift 2: people → systems"],
+  [130.64, "The delegation loop"],
+  [143.25, "People or AI systems"],
+  [152.0, "Instructions → system"],
+  [161.04, "Prompting vs true delegation"],
+  [171.2, "Shift 3: discussing → building"],
+  [175.75, "Old model vs now"],
+  [190.24, "Fast experimenters"],
+  [201.4, "Agency"],
+  [215.2, "Build. Test. Learn."],
+  [228.56, "The bottom line"],
+];
 export const MINDSET_SHIFTS_TITLE_FRAMES = 90;
 
 const STARTS = [

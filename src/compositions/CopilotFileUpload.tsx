@@ -50,6 +50,20 @@ loadSans();
 //  10 Check before relying on it    136.30  "Always check what Copilot picked up…"
 
 export const COPILOT_FILE_UPLOAD_DURATION_S = 148.4;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const COPILOT_FILE_UPLOAD_SCENES: [number, string][] = [
+  [0, "Work with what you have"],
+  [16.9, "The task"],
+  [28.4, "Upload on desktop"],
+  [45.0, "Upload on phone"],
+  [65.9, "Ask for a transcription"],
+  [83.4, "Compare with the original"],
+  [100.0, "Build on the ideas"],
+  [112.4, "Add the current matrix"],
+  [122.2, "What you can upload"],
+  [136.3, "Check before relying on it"],
+];
 export const COPILOT_FILE_UPLOAD_TITLE_FRAMES = 90;
 
 const STARTS = [0, 16.9, 28.4, 45.0, 65.9, 83.4, 100.0, 112.4, 122.2, 136.3];

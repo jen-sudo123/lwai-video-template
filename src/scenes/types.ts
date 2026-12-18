@@ -3,7 +3,21 @@
 
 export type AnimationMode = 'kinetic' | 'fade' | 'auto';
 
-export type Scene =
+// Fields any scene can carry; Video.tsx reads them for the avatar overlay.
+export type SceneCommon = {
+  avatarPosition?: 'top-right' | 'bottom-left' | 'top-left' | 'bottom-right';
+  hideAvatar?: boolean;
+};
+
+export type Scene = SceneCommon & (
+  | {
+      layout: 'large-label-body-split';
+      bigLabel: string;
+      subtitle?: string;
+      body: string[];
+      bodyTimings?: number[];
+      durationInFrames: number;
+    }
   | {
       layout: 'title-card-green';
       title: string;
@@ -227,6 +241,7 @@ export type Scene =
     }
   | {
       layout: 'split-contrast';
+      asCards?: boolean; // render each side's bodies as cards
       leftLabel: string;
       leftTitle?: string;
       leftBody?: string;
@@ -607,7 +622,7 @@ export type Scene =
   | {
       layout: 'acronym-spotlight';
       label: string;
-      items: Array<{ letter: string; word: string }>;
+      items: Array<{ letter: string; word: string; detail?: string }>;
       /** Which item to spotlight and when (scene-relative frame) */
       spotlight?: { index: number; from: number };
       durationInFrames: number;
@@ -701,7 +716,8 @@ export type Scene =
       weakCaption?: string;
       flawLabel?: string;
       durationInFrames: number;
-    };
+    }
+);
 
 export type ChatMessage = {
   role: 'user' | 'assistant';

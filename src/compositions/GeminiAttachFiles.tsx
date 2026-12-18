@@ -55,6 +55,24 @@ loadSans();
 //  14 Always check                   161.60  "And once the file is in, always check…"
 
 export const GEMINI_ATTACH_DURATION_S = 176.6;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const GEMINI_ATTACH_SCENES: [number, string][] = [
+  [0, "Work starts messy"],
+  [8.9, "Attach it directly"],
+  [20.4, "The demo"],
+  [28.1, "The page"],
+  [39.3, "Mobile: + > Camera"],
+  [51.5, "Mobile: other sources"],
+  [68.9, "Desktop"],
+  [81.9, "Prompt 1: transcribe"],
+  [96.8, "Compare + fix"],
+  [107.5, "Prompt 2 + suggestions"],
+  [121.9, "Supporting files"],
+  [137.7, "File types + limits"],
+  [148.8, "Check your policy"],
+  [161.6, "Always check"],
+];
 export const GEMINI_ATTACH_TITLE_FRAMES = 90;
 
 const STARTS = [0, 8.9, 20.4, 28.1, 39.3, 51.5, 68.9, 81.9, 96.8, 107.5, 121.9, 137.7, 148.8, 161.6];

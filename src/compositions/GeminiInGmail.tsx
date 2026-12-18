@@ -75,6 +75,40 @@ loadSans();
 export const GEMINI_GMAIL_TITLE_FRAMES = 90;
 export const GEMINI_GMAIL_DURATION_S = 232.5;
 
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const GEMINI_GMAIL_SCENES: [number, string][] = [
+  [0, "An assistant inside your inbox"],
+  [8.92, "The 20-message pile, then just ask"],
+  [23.01, "Three places (map)"],
+  [27.2, "Place 1: Ask Gemini (shot 02)"],
+  [36.48, "Place 2: Summarize button (shot 09)"],
+  [39.4, "Place 2: overview + panel (shot 10)"],
+  [46.96, "Place 3: compose (shot 03)"],
+  [50.8, "Place 3: prompt bar (shot 04)"],
+  [57.68, "Skills (@ menu, shot 05)"],
+  [75.06, "Search across the inbox (concept)"],
+  [90.36, "AI Overview (shot 07)"],
+  [94.5, "Check the source (shot 08 + verdict)"],
+  [96.53, "Demo intro (5-step rail)"],
+  [98.7, "Demo 1: open + summarize (shot 09)"],
+  [102.4, "Demo 1: overview (shot 10)"],
+  [105.36, "Demo 2: table prompt (shot 11)"],
+  [116.9, "Demo 2: table result (shot 12)"],
+  [119.9, "Demo 2: the table, rebuilt"],
+  [124.4, "Demo 3: reply prompt (shot 13)"],
+  [138.6, "Demo 3: draft (shot 14)"],
+  [142.46, "Demo 4: refine prompt (shot 15)"],
+  [148.9, "Demo 4: editing options (concept)"],
+  [153.81, "Demo 5: check before sending"],
+  [161.2, "The toggle tax"],
+  [169.92, "The membership email (shot 17)"],
+  [177.9, "Negotiator prompt (shot 18)"],
+  [188.88, "Options first (shot 19)"],
+  [192.53, "Beyond reading and writing (4 tiles)"],
+  [208.45, "That's Gemini in Gmail"],
+  [211.52, "Access"],
+];
+
 const STARTS = [
   0, 8.92, 23.01, 27.2, 36.48, 39.4, 46.96, 50.8, 57.68, 75.06, 90.36, 94.5, 96.53, 98.7, 102.4, 105.36, 116.9,
   119.9, 124.4, 138.6, 142.46, 148.9, 153.81, 161.2, 169.92, 177.9, 188.88, 192.53, 208.45, 211.52,

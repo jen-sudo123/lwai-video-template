@@ -42,7 +42,7 @@ loadMono('normal', { weights: ['400', '500'], subsets: ['latin'] });
 // A 90-frame green title card opens the video; the VO and every scene start after it.
 // Screenshots: public/chatgpt-platform-overview/images (Drive folder of 2026-12-18 captures).
 
-export { CGPT_DURATION_S, CGPT_TITLE_FRAMES };
+export { CGPT_DURATION_S, CGPT_SCENES, CGPT_TITLE_FRAMES };
 
 const Scene = makeScene(CGPT_SCENES.map(([s]) => s), 0.5);
 const shot = (n: string) => staticFile(`chatgpt-platform-overview/images/${n}-2026-12-18.jpg`);

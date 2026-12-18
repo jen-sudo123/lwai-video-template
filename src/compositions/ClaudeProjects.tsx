@@ -66,6 +66,33 @@ loadMono('normal', { weights: ['400', '500'], subsets: ['latin'] });
 //  23 Closing                             259.05  "Most of all, read the draft…"
 
 export const CLAUDE_PROJECTS_DURATION_S = 265.5;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const CLAUDE_PROJECTS_SCENES: [number, string][] = [
+  [0, "A home for recurring work"],
+  [13.12, "Instructions, files, memory"],
+  [30.96, "Let's build Larry"],
+  [38.22, "Projects in the sidebar"],
+  [40.6, "New project setup"],
+  [72.94, "Project page"],
+  [77.0, "The CODO prompt"],
+  [92.0, "The weekly input"],
+  [104.06, "Files → Add"],
+  [117.31, "A previous update"],
+  [126.24, "Test it"],
+  [138.29, "Check the draft"],
+  [145.65, "Which files did you use?"],
+  [155.15, "Next week"],
+  [162.27, "Share with colleagues"],
+  [167.73, "Share dialog"],
+  [172.34, "View or edit"],
+  [186.59, "Scheduled tasks"],
+  [194.67, "Scheduled → Add"],
+  [197.5, "New scheduled task"],
+  [222.38, "A draft every Friday"],
+  [230.59, "Tips"],
+  [259.05, "Closing"],
+];
 export const CLAUDE_PROJECTS_TITLE_FRAMES = 90;
 
 const STARTS = [

@@ -35,6 +35,26 @@ loadSans();
 export const TASKS_NOT_TOOLS_TITLE_FRAMES = 90;
 export const TASKS_NOT_TOOLS_DURATION_S = 196.0;
 
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const TASKS_NOT_TOOLS_SCENES: [number, string][] = [
+  [0, "Most teams start with tools"],
+  [7.0, "Tool overload"],
+  [20.3, "Level 1: overwhelmed by choice"],
+  [29.4, "The shift: tasks first"],
+  [41.1, "Workflow literacy"],
+  [49.55, "Map your workflow, place AI"],
+  [68.4, "24% faster vs 18% longer"],
+  [85.4, "Hybrid workflow"],
+  [93.85, "Agents; the line is moving"],
+  [113.2, "Pass work back and forth"],
+  [127.25, "A tool for every task"],
+  [133.55, "Core platforms"],
+  [145.95, "Absorbed"],
+  [162.4, "One question"],
+  [180.56, "Start with tasks, not tools"],
+  [187.68, "Close"],
+];
+
 const STARTS = [0, 7.0, 20.3, 29.4, 41.1, 49.55, 68.4, 85.4, 93.85, 113.2, 127.25, 133.55, 145.95, 162.4, 180.56, 187.68];
 const Scene = makeScene(STARTS, 0.5);
 

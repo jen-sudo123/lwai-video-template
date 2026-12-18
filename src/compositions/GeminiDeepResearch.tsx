@@ -75,6 +75,32 @@ loadSans();
 //  21 4 Always verify                       277.30  "And finally… always verify the findings…"
 
 export const GEMINI_DEEP_RESEARCH_DURATION_S = 291.6;
+
+// Scene index for the browser preview (preview/build-composition.mjs): [start second in the VO, label].
+export const GEMINI_DEEP_RESEARCH_SCENES: [number, string][] = [
+  [0, "Question to report"],
+  [16.2, "The demo"],
+  [22.1, "Open Deep research"],
+  [31.1, "Sources"],
+  [46.0, "Search + uploads"],
+  [72.5, "Notebooks"],
+  [84.1, "The prompt"],
+  [112.2, "Research plan"],
+  [126.8, "Edit plan"],
+  [139.0, "Revised plan"],
+  [144.1, "Start research"],
+  [156.7, "Show thinking"],
+  [166.1, "Canvas"],
+  [172.8, "Check citations"],
+  [183.2, "Revise the report"],
+  [194.5, "Share & Export"],
+  [211.1, "Audio Overview"],
+  [218.4, "Four things"],
+  [222.1, "1 Keep researching"],
+  [239.9, "2 Make it visual"],
+  [262.6, "3 Know your limits"],
+  [277.3, "4 Verify"],
+];
 export const GEMINI_DEEP_RESEARCH_TITLE_FRAMES = 90;
 
 const STARTS = [
