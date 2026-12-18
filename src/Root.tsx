@@ -100,6 +100,7 @@ import { AiAutomation, AI_AUTOMATION_DURATION_S, AI_AUTOMATION_TITLE_FRAMES } fr
 import { GeminiScheduledActions, GEMINI_SCHEDULED_DURATION_S, GEMINI_SCHEDULED_TITLE_FRAMES } from './compositions/GeminiScheduledActions';
 import { ConsensusAi, CONSENSUS_DURATION_S, CONSENSUS_TITLE_FRAMES } from './compositions/ConsensusAi';
 import { DeepResearch, DEEP_RESEARCH_DURATION_S, DEEP_RESEARCH_TITLE_FRAMES } from './compositions/DeepResearch';
+import { GeminiNotebookResearch, GEMINI_NOTEBOOK_RESEARCH_DURATION_S, GEMINI_NOTEBOOK_RESEARCH_TITLE_FRAMES } from './compositions/GeminiNotebookResearch';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -893,6 +894,9 @@ export const RemotionRoot: React.FC = () => {
         id="DeepResearch"
         component={DeepResearch}
         durationInFrames={DEEP_RESEARCH_TITLE_FRAMES + Math.ceil(DEEP_RESEARCH_DURATION_S * layout.fps)}
+        id="GeminiNotebookResearch"
+        component={GeminiNotebookResearch}
+        durationInFrames={GEMINI_NOTEBOOK_RESEARCH_TITLE_FRAMES + Math.ceil(GEMINI_NOTEBOOK_RESEARCH_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
