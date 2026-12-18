@@ -106,6 +106,7 @@ import { VibeCoding, VIBE_CODING_DURATION_S, VIBE_CODING_TITLE_FRAMES } from './
 import { ClaudeGmail, CLAUDE_GMAIL_DURATION_S, CLAUDE_GMAIL_TITLE_FRAMES } from './compositions/ClaudeGmail';
 import { ClaudeDesignProposal, CLAUDE_DESIGN_PROPOSAL_DURATION_S, CLAUDE_DESIGN_PROPOSAL_TITLE_FRAMES } from './compositions/ClaudeDesignProposal';
 import { LovableDemo, LOVABLE_DEMO_DURATION_S, LOVABLE_DEMO_TITLE_FRAMES } from './compositions/LovableDemo';
+import { ClaudeMotion, CLAUDE_MOTION_DURATION_S, CLAUDE_MOTION_TITLE_FRAMES } from './compositions/ClaudeMotion';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -907,6 +908,9 @@ export const RemotionRoot: React.FC = () => {
         id="ChatGPTSites"
         component={ChatGPTSites}
         durationInFrames={CHATGPT_SITES_TITLE_FRAMES + Math.ceil(CHATGPT_SITES_DURATION_S * layout.fps)}
+        id="ClaudeMotion"
+        component={ClaudeMotion}
+        durationInFrames={CLAUDE_MOTION_TITLE_FRAMES + Math.ceil(CLAUDE_MOTION_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
