@@ -129,6 +129,7 @@ import { AiImageGeneration, AI_IMAGE_GEN_DURATION_S, AI_IMAGE_GEN_TITLE_FRAMES }
 import { GeminiAttachFiles, GEMINI_ATTACH_DURATION_S, GEMINI_ATTACH_TITLE_FRAMES } from './compositions/GeminiAttachFiles';
 import { AdvancedModelsIntro, ADVANCED_MODELS_INTRO_DURATION_S, ADVANCED_MODELS_INTRO_TITLE_FRAMES } from './compositions/AdvancedModelsIntro';
 import { AiVoiceDictation, AI_VOICE_DICTATION_DURATION_S, AI_VOICE_DICTATION_TITLE_FRAMES } from './compositions/AiVoiceDictation';
+import { CopilotFileUpload, COPILOT_FILE_UPLOAD_DURATION_S, COPILOT_FILE_UPLOAD_TITLE_FRAMES } from './compositions/CopilotFileUpload';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -994,6 +995,9 @@ export const RemotionRoot: React.FC = () => {
         id="AdvancedModelsIntro"
         component={AdvancedModelsIntro}
         durationInFrames={ADVANCED_MODELS_INTRO_TITLE_FRAMES + Math.ceil(ADVANCED_MODELS_INTRO_DURATION_S * layout.fps)}
+        id="CopilotFileUpload"
+        component={CopilotFileUpload}
+        durationInFrames={COPILOT_FILE_UPLOAD_TITLE_FRAMES + Math.ceil(COPILOT_FILE_UPLOAD_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
