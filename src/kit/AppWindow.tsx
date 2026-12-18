@@ -49,9 +49,10 @@ export const AppWindow: React.FC<{
   title?: string;
   imgW?: number;
   imgH?: number;
-  numbered?: boolean;
+  numbered?: boolean | 'dot'; // false = plain caption, 'dot' = caption with a small lime dot instead of the STEP badge
   ringStyle?: 'box' | 'line';
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box' }) => {
+  stepOffset?: number; // continue STEP numbering from a previous window (STEP n = offset + index + 1)
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset = 0 }) => {
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;
@@ -193,11 +194,14 @@ export const AppWindow: React.FC<{
             ...enter(t, step.at, { dur: 0.45, y: 12 }),
           }}
         >
-          <div style={{ fontFamily: 'Public Sans', color: INK, display: 'flex', alignItems: 'center', gap: 16, padding: numbered ? '12px 26px 12px 14px' : '12px 28px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
-            {numbered && (
+          <div style={{ fontFamily: 'Public Sans', color: INK, display: 'flex', alignItems: 'center', gap: 16, padding: numbered === false ? '12px 28px' : '12px 26px 12px 14px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
+            {numbered === true && (
               <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>
-                STEP {stepIdx + 1}
+                STEP {stepOffset + stepIdx + 1}
               </span>
+            )}
+            {numbered === 'dot' && (
+              <span style={{ width: 12, height: 12, borderRadius: '50%', background: LIME, marginLeft: 8 }} />
             )}
             {step.text}
           </div>
