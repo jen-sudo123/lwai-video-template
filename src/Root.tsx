@@ -117,6 +117,7 @@ import {
   COPILOT_PERSONALIZATION_DURATION_S,
   COPILOT_PERSONALIZATION_TITLE_FRAMES,
 } from './compositions/CopilotPersonalization';
+import { ZoomAi, ZOOM_AI_DURATION_S, ZOOM_AI_TITLE_FRAMES } from './compositions/ZoomAi';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1001,6 +1002,9 @@ export const RemotionRoot: React.FC = () => {
         id="LovableDemo"
         component={LovableDemo}
         durationInFrames={LOVABLE_DEMO_TITLE_FRAMES + Math.ceil(LOVABLE_DEMO_DURATION_S * layout.fps)}
+        id="ZoomAi"
+        component={ZoomAi}
+        durationInFrames={ZOOM_AI_TITLE_FRAMES + Math.ceil(ZOOM_AI_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
