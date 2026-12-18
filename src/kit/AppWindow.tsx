@@ -47,12 +47,16 @@ export const AppWindow: React.FC<{
   top?: number;
   width?: number;
   title?: string;
+  // Replaces the auto 'STEP n' badge on captions; '' hides the badge.
+  stepBadge?: string;
+  // Extra content drawn on the screenshot, in its pixel coordinates (moves with the camera).
+  overlay?: React.ReactNode;
   imgW?: number;
   imgH?: number;
   numbered?: boolean | 'dot'; // false = plain caption, 'dot' = caption with a small lime dot instead of the STEP badge
   ringStyle?: 'box' | 'line';
   stepOffset?: number; // continue STEP numbering from a previous window (STEP n = offset + index + 1)
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset = 0 }) => {
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset = 0 }) => {
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;
@@ -104,6 +108,7 @@ export const AppWindow: React.FC<{
         <div style={{ position: 'relative', width: vw, height: vh, overflow: 'hidden' }}>
           <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
             <Img src={src} style={{ width: IMG_W, height: IMG_H, display: 'block' }} />
+            {overlay}
             {rings.map((r, i) => {
               const a = prog(t, r.at, 0.45, BACK) * (r.until ? 1 - prog(t, r.until, 0.4) : 1);
               if (a <= 0) return null;
@@ -195,9 +200,9 @@ export const AppWindow: React.FC<{
           }}
         >
           <div style={{ fontFamily: 'Public Sans', color: INK, display: 'flex', alignItems: 'center', gap: 16, padding: numbered === false ? '12px 28px' : '12px 26px 12px 14px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
-            {numbered === true && (
+            {numbered === true && stepBadge !== '' && (
               <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>
-                STEP {stepOffset + stepIdx + 1}
+                {stepBadge ?? `STEP ${stepOffset + stepIdx + 1}`}
               </span>
             )}
             {numbered === 'dot' && (
