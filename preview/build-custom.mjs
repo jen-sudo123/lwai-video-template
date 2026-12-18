@@ -1,6 +1,6 @@
 // Builds a self-contained preview page for a CUSTOM composition (src/compositions/), to publish as a Claude artifact.
 //   node preview/build-custom.mjs --component src/compositions/X.tsx --export X --timeline src/compositions/x.timeline.ts \
-//     --audio audio/x.mp3 --media x/images --title "X" [--out out/previews/x.html]
+//     [--audio audio/x.mp3] --media x/images --title "X" [--out out/previews/x.html]   (no --audio: plays silently)
 // The timeline file exports a scenes array ([seconds, label][]), a *_TITLE_FRAMES number and a *_DURATION_S number
 // (VO seconds). Same page and clock as preview/build.mjs: the VO plays in a plain <audio> element (pre-padded with the
 // title card's length) and the player is seeked to audio.currentTime every frame. The component gets audioSrc="none".
@@ -12,11 +12,11 @@ import path from 'path';
 import { createRequire } from 'module';
 
 const args = Object.fromEntries(process.argv.slice(2).join(' ').split(/\s*--/).filter(Boolean).map((s) => { const i = s.indexOf(' '); return [s.slice(0, i), s.slice(i + 1).replace(/^"|"$/g, '')]; }));
-for (const k of ['component', 'export', 'timeline', 'audio', 'media', 'title']) if (!args[k]) { console.error(`missing --${k}`); process.exit(1); }
+for (const k of ['component', 'export', 'timeline', 'media', 'title']) if (!args[k]) { console.error(`missing --${k}`); process.exit(1); }
 const ROOT = process.cwd();
 const FPS = 30;
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lwai-preview-'));
-const slug = path.basename(args.audio, path.extname(args.audio));
+const slug = args.audio ? path.basename(args.audio, path.extname(args.audio)) : path.basename(args.timeline).replace(/\.timeline\.tsx?$/, '');
 const out = path.resolve(args.out || `out/previews/${slug}.html`);
 
 // 1. Timeline.
@@ -37,7 +37,8 @@ for (const f of fs.readdirSync(path.join(ROOT, 'public', args.media))) {
   ff('-i', path.join(ROOT, 'public', p), '-vf', "scale='min(1600,iw)':-2", '-q:v', '3', o);
   assets[p] = 'data:image/jpeg;base64,' + fs.readFileSync(o).toString('base64');
 }
-ff('-i', path.join(ROOT, 'public', args.audio), '-af', `adelay=${Math.round(titleS * 1000)}:all=1,apad=pad_dur=2`, '-ac', '1', '-b:a', '160k', `${tmp}/vo.mp3`);
+if (args.audio) ff('-i', path.join(ROOT, 'public', args.audio), '-af', `adelay=${Math.round(titleS * 1000)}:all=1,apad=pad_dur=2`, '-ac', '1', '-b:a', '160k', `${tmp}/vo.mp3`);
+else ff('-f', 'lavfi', '-i', 'anullsrc=r=22050:cl=mono', '-t', String(D / FPS + 1), '-b:a', '32k', `${tmp}/vo.mp3`); // silent clock
 const audio = fs.readFileSync(`${tmp}/vo.mp3`).toString('base64');
 
 // 3. Bundle the Player entry ('remotion' redirected to the staticFile shim).
@@ -72,13 +73,13 @@ await esbuild.build({
 
 // 4. Fill the page template.
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-const scenes = [[0, 'Title'], ...sceneList.map(([s, l]) => [Math.round((s + titleS) * 100) / 100, l])];
+const scenes = [...(titleFrames ? [[0, 'Title']] : []), ...sceneList.map(([s, l]) => [Math.round((s + titleS) * 100) / 100, l])];
 const secs = D / FPS;
 let page = fs.readFileSync('preview/page.tpl.html', 'utf8')
   .replaceAll('Gemini Video Preview', `${args.title} · Video Preview`).replace('<h1>Gemini</h1>', `<h1>${args.title}</h1>`)
   .replace('28 scenes · 4:15 · 1920×1080', `${scenes.length} scenes · ${fmt(secs)} · 1920×1080`)
   .replace('max="255"', `max="${secs}"`).replace('0:00 / 4:15', `0:00 / ${fmt(secs)}`).replace('a.duration || 255', `a.duration || ${secs}`)
-  .replace('with the eleven_v4 voiceover (Daan, 1 take)', 'with the voiceover')
+  .replace('with the eleven_v4 voiceover (Daan, 1 take)', args.audio ? 'with the voiceover' : '(no voiceover: plays silently)')
   .replace(/(<title>[^<]*<\/title>)/, `$1\n<meta name="claude:search" content="${args.title} video preview. Play the narrated draft of the Lead with AI course video, scrub the seek bar or jump to any scene from the list below the player. A video player page with a scene index.">`)
   .replace('window.GEM_ASSETS', 'window.LWAI_ASSETS')
   .replace('__AUDIO__"', () => audio + '"')
