@@ -1,0 +1,43 @@
+When you have a complex idea to explain in a deck, ChatGPT Images can help you turn it into a first draft. You can specify the layout and labels, refine the image in the same chat... and even turn it into a short animation.
+
+[pause] I'll open ChatGPT in my browser and ask for an image directly in the chat. You can also start from the Images page.
+
+[pause] For this demo, I'll turn The Co-Pilot Economy into a single-page infographic. I'll use our Lead with AI Design skill for brand guidance, and a Koh-doh prompt to define what the visual should include.
+
+[short pause] I'll type the at sign, select it from the suggestions, and paste my prompt along with the source material.
+
+[pause] The brief gives ChatGPT a layout to follow, and a clear boundary for the content. Every label and claim should come from the source.
+
+[short pause] You can also attach a style reference, or type the at sign and select Sketch to draw a rough layout, on desktop and on mobile.
+
+[pause] When the draft comes back, I check four things. Are the labels spelled correctly? Does the layout guide the eye in the right order? Is anything missing, or overstated? And could someone new to the topic follow it?
+
+[pause] The bottom section feels crowded, so I'll ask for a focused edit in the same chat. More white space, stronger section headers, and a lighter bottom section that's easier to scan on a slide.
+
+[short pause] For a local edit, I can open the image and use Comment to point to the exact spot I want to change.
+
+[pause] I'll check the whole image again, because nearby details can change too. Then I'll download it. I can also find it later under Images, in the My images tab.
+
+[pause] You can also turn a visual into a GIF. Ask for one from a prompt, or animate a still image.
+
+[short pause] I'll stay in the same chat and ask ChatGPT to highlight the five strategies in the final section, one at a time. The prompt spells out what moves... and what stays fixed.
+
+[pause] I'll watch the full loop before downloading it. I'm checking that the strategies light up in order, the text and logos stay steady, and the loop restarts smoothly.
+
+[short pause] If the timing feels rushed, I can adjust the playback speed in the GIF viewer, or ask ChatGPT to slow the animation down.
+
+[pause] If I often create visuals featuring the same person, product, or mascot, I can save a reference photo.
+
+[short pause] With memory turned on, I'll upload the photo in a regular chat, ask ChatGPT to save it as a reference, and give it a name. I can also go to Images, open My images, and select Add reference. Just note that saving references isn't available in Temporary Chat.
+
+[pause] Now I'll go back to the conversation where I created the infographic, type the at sign followed by the first few letters of the reference's name, and select it.
+
+[short pause] Since the infographic is already in this conversation, I can ask ChatGPT to create an illustration of that person presenting at a keynote... in the same style.
+
+[short pause] I can reuse the saved reference in other chats too. If it doesn't appear in the suggestions, I can attach it directly.
+
+[pause] Choose the aspect ratio up front: if the image is going into a widescreen deck, say so in the prompt. For labels you'll update often, add them as editable text in the slide.
+
+[short pause] Image generation limits vary by plan, so check that GIFs and saved references are available in the account you'll use.
+
+[pause] [warmly] For your next keynote, all-hands, or strategy review, pick one idea your audience needs to understand. Start with the source, give ChatGPT a clear brief... and check the visual before it goes into the deck.

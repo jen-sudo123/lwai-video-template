@@ -21,7 +21,6 @@ import { VideoData } from '../scenes/types';
 
 export const skills: VideoData = {
   audioSrc: 'audio/skills.mp3',
-  avatarSrc: 'video/skills-avatar.mp4',
   scenes: [
     // ── 1. Title card ─────────────────────────────────────────────────────
     {

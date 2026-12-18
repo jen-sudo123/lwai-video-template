@@ -22,7 +22,6 @@ import { VideoData } from '../scenes/types';
 export const chatGPTImage: VideoData = {
   audioSrc: 'audio/chatgpt-image.mp3',
   clipSrc: 'video/chatgpt-image.mp4',
-  avatarSrc: 'video/chatgpt-image-avatar.mp4',
   scenes: [
     // 1 — Title card (0:00 → 0:03.00)
     {
@@ -164,7 +163,6 @@ export const chatGPTImage: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/chatgpt-image.mp4',
       videoStartTime: 156.56,
-      avatarPosition: 'bottom-left',
       durationInFrames: 539,
     },
 

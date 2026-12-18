@@ -32,7 +32,8 @@ for mod in mods:
         if os.path.exists(f):
             text = open(f).read()
             files |= set(re.findall(r"['\"`]([^'\"`$]+\.(?:mp4|webm|mov|mp3|wav|m4a|png|jpe?g|webp|svgz?|gif))['\"`]", text))
-            dirs |= set(re.findall(r"`([^`$]+/)\$\{", text))
+            dirs |= set(re.findall(r"`([^`$]*/)[^`$/]*\$\{", text))  # folder of a `dir/prefix-${n}` path
 
-for p in sorted(files): print(f'file\t{p}')
+# Bare names (no folder) are joined to a dir prefix in code, so they are covered by the dir lines.
+for p in sorted(f for f in files if '/' in f): print(f'file\t{p}')
 for d in sorted(dirs): print(f'dir\t{d}')

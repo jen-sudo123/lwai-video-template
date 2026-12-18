@@ -46,7 +46,6 @@ What the setup step handles (for reference if you set it up by hand):
 |---|---|
 | The script (text) | Paste it into the chat, Claude saves it to `src/data/<name>.script.txt` |
 | Screen recordings / screenshots / images | `public/<video-name>/video/`, `images/` |
-| Avatar clip (optional) | `public/<video-name>/avatar.mp4` |
 | An existing voiceover (optional) | `public/audio/<name>.mp3`; otherwise Claude generates one |
 
 Pick a short kebab-case name for the video (e.g. `claude-projects`). Claude checks it doesn't clash with an existing one.

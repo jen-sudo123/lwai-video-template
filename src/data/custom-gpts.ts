@@ -26,7 +26,6 @@ import { VideoData } from '../scenes/types';
 export const customGPTs: VideoData = {
   audioSrc: 'audio/custom-gpts.mp3',
   clipSrc: 'video/custom-gpts.mp4',
-  avatarSrc: 'video/custom-gpts-avatar.mp4',
   scenes: [
     // 1 (0:00 -> 0:03)
     {
@@ -105,7 +104,6 @@ export const customGPTs: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/custom-gpts.mp4',
       videoStartTime: 101.36,
-      avatarPosition: 'bottom-left',
       durationInFrames: 560,
     },
 
@@ -117,7 +115,6 @@ export const customGPTs: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/custom-gpts.mp4',
       videoStartTime: 120.04,
-      avatarPosition: 'bottom-left',
       durationInFrames: 1247,
     },
 
@@ -128,7 +125,6 @@ export const customGPTs: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/custom-gpts.mp4',
       videoStartTime: 161.62,
-      avatarPosition: 'bottom-left',
       durationInFrames: 804,
     },
 
@@ -139,7 +135,6 @@ export const customGPTs: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/custom-gpts.mp4',
       videoStartTime: 188.42,
-      avatarPosition: 'bottom-left',
       durationInFrames: 277,
     },
 
@@ -151,7 +146,6 @@ export const customGPTs: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/custom-gpts.mp4',
       videoStartTime: 197.66,
-      avatarPosition: 'bottom-left',
       durationInFrames: 584,
     },
 
@@ -162,7 +156,6 @@ export const customGPTs: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/custom-gpts.mp4',
       videoStartTime: 217.14,
-      avatarPosition: 'bottom-left',
       durationInFrames: 618,
     },
 
@@ -173,7 +166,6 @@ export const customGPTs: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/custom-gpts.mp4',
       videoStartTime: 237.74,
-      avatarPosition: 'bottom-left',
       durationInFrames: 820,
     },
 
@@ -195,7 +187,6 @@ export const customGPTs: VideoData = {
       bodyRight: true,
       bodyCards: true,
       bodyCardCompact: true,
-      avatarPosition: 'bottom-left',
       durationInFrames: 686,
     },
   ],

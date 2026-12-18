@@ -1,0 +1,37 @@
+Claude Meetings brings Claude directly into your meetings. And it goes beyond note-taking... Claude can actively support the conversation while it's still happening.
+
+[pause] You can ask questions, clarify decisions, pull up information, and even create documents and whiteboards, while everyone is still in the room.
+
+[pause] Claude Meetings is in beta for Team and Enterprise plans, and works with Google Meet. Availability also depends on your organization's admin settings. Let me show you how it works.
+
+[pause] In Claude, I select Meetings in the left sidebar. First, I connect my Google Calendar.
+
+[pause] In Settings, under Capabilities, I can configure how Claude participates. Depending on my organization's settings, I choose which meetings Claude joins automatically, whether it can join meetings with external guests, and how it uses my connected apps.
+
+[pause] Back in Meetings, I can see what's coming up, in a Day or Week view. Under New meeting, I can start a Google Meet right away, schedule one, or add Claude to an existing meeting by pasting the link.
+
+[pause] Now I'm in an internal team meeting on Google Meet. Before I click Add Claude, in the bottom-left corner, I check that everyone is comfortable having the conversation transcribed.
+
+[pause] Claude joins as a participant. The button changes to Taking notes, and Claude posts a message in the chat explaining what it captures, with a link to the meeting page. Let me open that.
+
+[pause] This is a shared meeting workspace. On the left, I switch between Chat and Transcript. On the right, I can add agenda items and follow Claude's notes as the conversation moves.
+
+[pause] I can also chat with Claude here, and my internal team sees it too. For example, I ask Claude to summarize what we've agreed on so far. That way, we can clear up any misunderstandings while there's still time.
+
+[pause] On internal calls, I can also just say "Claude," followed by my question. By default, Claude answers in writing, in the Google Meet chat. And with connected apps, it can pull up something like a previous project brief, without anyone leaving the meeting.
+
+[pause] This is where Claude Meetings gets really useful. Instead of waiting until after the call to prepare the follow-up, I ask Claude to start building it now.
+
+[pause] I ask Claude to turn our discussion into a shared follow-up document... using only what we actually agreed.
+
+[pause] Claude creates an editable document my team can refine together. I could also ask for a whiteboard, to visualize ideas or map out a plan.
+
+[pause] After the meeting, I go back to Meetings and open the completed meeting. Claude has already prepared a summary, and turned the action items into a checklist, with owners where it could identify them.
+
+[pause] A few things to keep in mind. When external guests are present, Claude can still take notes if your organization allows it... but it won't respond in the Google Meet chat. Your internal team can keep working with Claude on the meeting page.
+
+[pause] Claude saves the transcript and text descriptions of shared screens, but not the audio. And you can ask it to stop listening, or leave, at any time.
+
+[pause] Be mindful of what you ask Claude to pull from connected apps, because other participants may see its answers. And always review decisions and action items before you act on them.
+
+[pause] The real value of Claude Meetings isn't better meeting notes. It's turning conversations into real work... before the meeting even ends.

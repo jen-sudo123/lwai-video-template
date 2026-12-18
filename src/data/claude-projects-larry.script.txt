@@ -1,0 +1,53 @@
+If there's work you do every week, a Claude Project gives it a home. You set up your instructions and reference files once... and every new chat in that project starts with them already in place.
+
+[pause] Think of it this way. The instructions tell Claude how to do the job, and the files give it something to work from. Claude may also pick up on earlier conversations, depending on your memory settings. But if there's something you want it to use every time, put it in the instructions or the files.
+
+[pause] So let's build one. I'm going to make a reusable assistant that helps me write my weekly leadership update.
+
+[pause] I'll open Projects in the sidebar and click New project. I'm calling it "Larry, the weekly leadership update," and I'll add a quick description so it's easy to find later.
+
+[pause] You'll notice an option here called Project coordinator. That lets Claude split bigger tasks into smaller pieces and work on them in parallel. I'm turning it off for now, because I want to share this project later, and sharing isn't available while the coordinator is on.
+
+[pause] I'll keep it Private, so I decide who gets access... and click Create project.
+
+[pause] Now that we're in, I'll go to Instructions, click Add, and paste in my Koh-doh prompt. It's one I've already tested.
+
+[pause] This is the part that stays the same every week. It tells Larry who to be, what the update is for, which rules to follow, and what the finished version should look like.
+
+[pause] What changes each week is the input... the latest progress, decisions, risks, and next steps. I'll bring that in when I start a chat. For now, I'll save the instructions.
+
+[pause] Next, let's give Larry something to work from. Under Files, I'll click Add. You can upload from your computer, paste in text, or pull something in from Google Drive or another connected service.
+
+[pause] I'm adding one of my previous leadership updates. That way, Larry can see the tone, the structure, and how much detail I usually go into.
+
+[pause] Time to test it. I'll start a new chat inside Larry, paste in this week's notes, and ask it to draft the update, following the project instructions and flagging anything I need to confirm.
+
+[pause] When the draft comes back, I'll check it against my notes. Are the decisions right? The owners? The deadlines?
+
+[pause] I'll also ask Larry which files it used, and how. That tells me it took the writing style from my old update... but took the facts from this week's notes.
+
+[pause] And next week, I just come back to Larry, open a new chat, and drop in the new notes. Everything else is already set up.
+
+[pause] My workspace lets me share projects, so my colleagues can use Larry for their own updates too.
+
+[pause] I'll click Share in the top right and add their names or email addresses.
+
+[pause] If they just need to use it, I'll give them view access. If I want them to help shape the instructions and files, they get edit access. Before I send anything, I'll double-check which files they'll be able to see. Then I click Share.
+
+[pause] Here's one more thing you can try, if your workspace has scheduled tasks. You can have Claude write the first draft for you, automatically.
+
+[pause] Inside Larry, I'll go to Scheduled and click Add. I'll call it "Weekly Leadership Update," and in the instructions, I'll ask Claude to draft my update from the latest entries in my weekly notes document, flag anything that's missing, and leave the draft for me to review.
+
+[pause] I'll paste in a link to that notes document, so Claude knows exactly where to look.
+
+[pause] Then I'll set it to run every Friday at 3 p.m. Vietnam time, give it a quick check, and click Create.
+
+[pause] Now, every Friday afternoon, there's a draft waiting for me, based on whatever's in my notes... ready for me to review before it goes out.
+
+[pause] Before you build your own, a few tips.
+
+[pause] Add the things Claude will reach for again and again, like templates, examples, or guidelines. File limits can vary, so it's worth checking what your account supports.
+
+[pause] If a chart or diagram really matters, ask Claude to tell you what it sees. And if it's missing something, try uploading that visual on its own as an image.
+
+[pause] And if you're scheduling tasks, make sure Claude can actually reach your notes, and keep them up to date. [warmly] Most of all, read the draft before you send it. It's still your update.

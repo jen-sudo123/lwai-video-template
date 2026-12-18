@@ -1,0 +1,45 @@
+You're likely sitting on valuable thinking... processes, frameworks, instructions, and points of view. But turning that thinking into something visual is often slow, expensive, or complicated.
+
+[pause] You wait on design, reuse the same tired slide layouts, or skip visuals altogether. As a result, your ideas don't travel as far, or as clearly, as they should.
+
+[pause] AI image generation can significantly reduce that bottleneck. At its core, it's an always-available visual assistant. It converts your ideas into concrete visuals you can reuse across presentations, documents, and everyday communication.
+
+[pause] Generative AI creates new content based on patterns it has learned. And that goes beyond text. It extends to visuals too, from photorealistic images to complex illustrations, diagrams, and infographics.
+
+[pause] So how does that work? Image models learn the relationships between language and visual content from vast amounts of training data. When you give it a description, a reference image, or even a rough sketch, the AI uses those patterns to generate a visual that follows your instructions.
+
+[pause] It relies on learned patterns... not on human experience or judgment. And that explains both the power and the limits.
+
+[pause] The power is speed, range, and flexibility. You can move from an abstract idea to a visual in seconds or minutes. You can explore several visual directions without opening a design tool or briefing a designer.
+
+[pause] You can also start with something you already have. A rough sketch, an existing diagram, a photograph, or a brand reference. Then ask the AI to transform it, refine it, or adapt it for a different purpose.
+
+[pause] The limits matter just as much. Image models can produce something that looks convincing, but subtly misrepresents your intent. A process diagram might show the wrong connection. An infographic might get a number wrong. A framework might leave out an important relationship.
+
+[pause] And the more polished the visual looks... the easier these errors are to miss.
+
+[pause] Some of the highest-value uses in professional work are diagrams, frameworks, and visual systems that clarify how something works. Modern models are increasingly good at these, with better text rendering, layout, and instruction following.
+
+[pause] But when accuracy or editability matters, you can also use AI to build structured diagrams, data-driven charts, and editable slide elements, instead of a static image. Choose the approach based on how you'll use the visual.
+
+[pause] You'll find these capabilities in three broad places.
+
+[short pause] First, general-purpose AI assistants, where you generate, transform, and refine visuals through conversation.
+
+[short pause] Second, AI built into the tools you already use, so you can create and edit visuals directly inside your productivity, design, and presentation software.
+
+[short pause] And third, dedicated image-generation tools, which offer more specialized capabilities and creative control.
+
+[pause] Across all of them, the workflow is broadly the same.
+
+[short pause] One. Set the target. What is this visual for, who's the audience, and where will it be used?
+
+[short pause] Two. Provide the source material. Share your thinking, documents, sketches, reference images, or brand guidelines.
+
+[short pause] Three. Specify the visual intent. Define the format, style, and layout, and whether the output needs to be editable.
+
+[short pause] Four. Iterate with feedback. Simplify, restructure, or clarify. Many image tools now let you edit specific elements while keeping the overall composition.
+
+[short pause] And five. Finalize with accountability. Check that the visual says what you mean. Verify every piece of text, every number, and every relationship, and make sure it's right for its intended use.
+
+[pause] Used well, AI image generation compresses the distance between thinking and communication. It reduces friction, helps you explain complex ideas visually... [warmly] and helps those ideas travel further.

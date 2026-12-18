@@ -32,7 +32,10 @@ const appWindow = z.object({
   camera: z.array(z.object({ at: z.number(), x: z.number(), y: z.number(), s: z.number(), dur: z.number().optional() })).optional(),
   cursor: z.array(z.object({ at: z.number(), x: z.number(), y: z.number(), click: z.boolean().optional(), dur: z.number().optional() })).optional(),
   rings: z.array(z.object({ at: z.number(), until: z.number().optional(), x: z.number(), y: z.number(), w: z.number(), h: z.number(), spot: z.boolean().optional() })).optional(),
-  steps: z.array(z.object({ at: z.number(), text: z.string() })).optional(),
+  steps: z.array(z.object({ at: z.number(), text: z.string(), badge: z.string().optional() })).optional(),
+  continueFrom: z.string().optional(),
+  seamless: z.boolean().optional(),
+  typing: z.array(z.object({ at: z.number(), until: z.number().optional(), dur: z.number().optional(), x: z.number(), y: z.number(), w: z.number(), h: z.number(), text: z.string(), size: z.number().optional(), color: z.string().optional(), bg: z.string().optional() })).optional(),
   durationInFrames: z.number(),
 });
 
@@ -117,7 +120,6 @@ const labelTitleBody = z.object({
   })).optional(),
   imageZoomNoEntry: z.boolean().optional(),
   imageSwaps: z.array(z.object({ from: z.number(), src: z.string() })).optional(),
-  hideAvatar: z.boolean().optional(),
   hideLogo: z.boolean().optional(),
   imageFullScreen: z.boolean().optional(),
   bodyRight: z.boolean().optional(),
@@ -457,6 +459,12 @@ const thinkingTraceUI = z.object({
   finalAnswer: z.string().optional(),
   callouts: z.array(z.string()).optional(),
   thinkingAppearFrame: z.number().optional(),
+  label: z.string().optional(),
+  title: z.string().optional(),
+  subtitle: z.string().optional(),
+  subtitleHighlight: z.string().optional(),
+  appName: z.string().optional(),
+  thinkingLabel: z.string().optional(),
   durationInFrames: z.number(),
 });
 
@@ -498,6 +506,16 @@ const takeawayStack = z.object({
   })),
   timings: z.array(z.number()).optional(),
   centered: z.boolean().optional(),
+  durationInFrames: z.number(),
+});
+
+const screenshotWalkthrough = z.object({
+  layout: z.literal('screenshot-walkthrough'),
+  shots: z.array(z.object({ src: z.string(), from: z.number() })),
+  events: z.array(z.object({ frame: z.number(), x: z.number(), y: z.number(), click: z.boolean().optional() })).optional(),
+  cursorStart: z.object({ x: z.number(), y: z.number() }).optional(),
+  zoomKeyframes: z.array(z.object({ startFrame: z.number(), scale: z.number(), originX: z.number(), originY: z.number() })).optional(),
+  logoPosition: z.enum(['bottom-left', 'bottom-right']).optional(),
   durationInFrames: z.number(),
 });
 
@@ -600,6 +618,7 @@ export const sceneSchema = z.discriminatedUnion('layout', [
   takeawayStack,
   largeLabelBodySplit,
   videoClip,
+  screenshotWalkthrough,
   imageMarquee,
   z.object({
     layout: z.literal('acronym-spotlight'),
@@ -647,13 +666,38 @@ export const sceneSchema = z.discriminatedUnion('layout', [
     modelAppearFrame: z.number().optional(),
     durationInFrames: z.number(),
   }),
+  z.object({
+    layout: z.literal('skill-package-diagram'),
+    label: z.string().optional(),
+    title: z.string(),
+    titleHighlight: z.string().optional(),
+    centerTitle: z.string().optional(),
+    centerSub: z.string().optional(),
+    chips: z.array(z.string()),
+    chipKickers: z.array(z.string()).optional(),
+    chipTimings: z.array(z.number()).optional(),
+    accentFrom: z.number().optional(),
+    assembleFrame: z.number().optional(),
+    assembledSub: z.string().optional(),
+    durationInFrames: z.number(),
+  }),
+  z.object({
+    layout: z.literal('shared-skill-diagram'),
+    label: z.string().optional(),
+    title: z.string(),
+    teamFrame: z.number().optional(),
+    goodFrame: z.number().optional(),
+    weakFrame: z.number().optional(),
+    goodCaption: z.string().optional(),
+    weakCaption: z.string().optional(),
+    flawLabel: z.string().optional(),
+    durationInFrames: z.number(),
+  }),
 ]);
 
 export const videoDataSchema = z.object({
   audioSrc: z.string().optional(),
   audioStartFrame: z.number().optional(),
-  avatarSrc: z.string().optional(),
-  avatarStartFrame: z.number().optional(),
   clipSrc: z.string().optional(),
   clipStartFrame: z.number().optional(),
   clipMuted: z.boolean().optional(),

@@ -34,7 +34,6 @@ import { VideoData } from '../scenes/types';
 
 export const claudeModels: VideoData = {
   audioSrc: 'audio/claude-models.mp3',
-  avatarSrc: 'avatar-claude-models.mp4',
   scenes: [
     // ── 00:00.00 → 00:02.04  title card (pre-VO silence) ──────────────
     {
@@ -234,7 +233,6 @@ export const claudeModels: VideoData = {
         'Effort options appear in the model selection drop-down',
         'Higher effort = more thorough, but slower and uses credits faster',
       ],
-      bodyTimings: [0, 98],
       bodyTimings: [21, 257],
       image: 'images/claude-models/effort.png',
       durationInFrames: 415,

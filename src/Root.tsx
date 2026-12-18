@@ -19,13 +19,10 @@ import { chatGPTInExcel } from './data/chatgpt-in-excel';
 import { chatGPTInSheet } from './data/chatgpt-in-sheet';
 import { geminiInSheet } from './data/gemini-in-sheet';
 import { chatGPTImage } from './data/chatgpt-image';
-import { geminiInSlides } from './data/gemini-in-slides';
 import { gemini } from './data/gemini';
 import { aiVideoIntro } from './data/ai-video-intro';
-import { geminiModels } from './data/gemini-models';
 import { claudeModels } from './data/claude-models';
 import { claudeModelsV2 } from './data/claude-models-v2';
-import { claude } from './data/claude';
 import { chatGPTVoice } from './data/chatgpt-voice';
 import { chatGPTForWriting } from './data/chatgpt-for-writing';
 import { geminiLive } from './data/gemini-live';
@@ -44,7 +41,6 @@ import { chatgptLiveVideo } from './data/chatgpt-live-video';
 import { copilotAgents } from './data/copilot-agents';
 import { copilotAgentsLarry } from './data/copilot-agents-larry';
 import { customGPTs } from './data/custom-gpts';
-import { chatGPTProjects } from './data/chatgpt-projects';
 import { promptingGptOpusFable } from './data/prompting-gpt-opus-fable';
 import { gptAdvancedModels } from './data/gpt-advanced-models';
 import { chatGPTTasks } from './data/chatgpt-tasks';
@@ -86,6 +82,87 @@ import { copilotSkills } from './data/copilot-skills';
 import { copilotResearcher } from './data/copilot-researcher';
 import { chatGPTPlugins } from './data/chatgpt-plugins';
 import { videoDataSchema } from './scenes/schemas';
+import { copilotModelPicker } from './data/copilot-model-picker';
+import { geminiV2 } from './data/gemini-v2';
+import { claudeModelsV3 } from './data/claude-models-v3';
+import { claudeOverview } from './data/claude-overview';
+import { promptingArtifactChatGPT } from './data/prompting-artifact-chatgpt';
+import { copilotStudioTestInspectImprove } from './data/copilot-studio-test-inspect-improve';
+import { agentToAgenticSystem } from './data/agent-to-agentic-system';
+import { AgentToAgenticSystem, AGENT_TO_AGENTIC_DURATION_S, AGENT_TO_AGENTIC_TITLE_FRAMES } from './compositions/AgentToAgenticSystem';
+import { copilotStudioEvaluation } from './data/copilot-studio-evaluation';
+import { CopilotStudioEvaluation, COPILOT_STUDIO_EVALUATION_DURATION_S, COPILOT_STUDIO_EVALUATION_TITLE_FRAMES } from './compositions/CopilotStudioEvaluation';
+import { skillsWorkflows } from './data/skills-workflows';
+import { ChatGPTSkills, CHATGPT_SKILLS_DURATION_S, CHATGPT_SKILLS_TITLE_FRAMES } from './compositions/ChatGPTSkills';
+import { CopilotAgents, COPILOT_AGENTS_DURATION_S, COPILOT_AGENTS_TITLE_FRAMES } from './compositions/CopilotAgents';
+import { ChatGPTProjects, CHATGPT_PROJECTS_DURATION_S, CHATGPT_PROJECTS_TITLE_FRAMES } from './compositions/ChatGPTProjects';
+import { GeminiSkills, GEMINI_SKILLS_DURATION_S, GEMINI_SKILLS_TITLE_FRAMES } from './compositions/GeminiSkills';
+import {
+  ClaudeScheduledTasks,
+  CLAUDE_SCHEDULED_TASKS_DURATION_S,
+  CLAUDE_SCHEDULED_TASKS_TITLE_FRAMES,
+} from './compositions/ClaudeScheduledTasks';
+import { ReusableAssistants, REUSABLE_ASSISTANTS_DURATION_S, REUSABLE_ASSISTANTS_TITLE_FRAMES } from './compositions/ReusableAssistants';
+import { AiAutomation, AI_AUTOMATION_DURATION_S, AI_AUTOMATION_TITLE_FRAMES } from './compositions/AiAutomation';
+import { GeminiScheduledActions, GEMINI_SCHEDULED_DURATION_S, GEMINI_SCHEDULED_TITLE_FRAMES } from './compositions/GeminiScheduledActions';
+import { ConsensusAi, CONSENSUS_DURATION_S, CONSENSUS_TITLE_FRAMES } from './compositions/ConsensusAi';
+import { DeepResearch, DEEP_RESEARCH_DURATION_S, DEEP_RESEARCH_TITLE_FRAMES } from './compositions/DeepResearch';
+import { GeminiNotebookResearch, GEMINI_NOTEBOOK_RESEARCH_DURATION_S, GEMINI_NOTEBOOK_RESEARCH_TITLE_FRAMES } from './compositions/GeminiNotebookResearch';
+import { VibeCoding, VIBE_CODING_DURATION_S, VIBE_CODING_TITLE_FRAMES } from './compositions/VibeCoding';
+import { ClaudeGmail, CLAUDE_GMAIL_DURATION_S, CLAUDE_GMAIL_TITLE_FRAMES } from './compositions/ClaudeGmail';
+import { aiEmail } from './data/ai-email';
+import { AiEmail, AI_EMAIL_DURATION_S, AI_EMAIL_TITLE_FRAMES } from './compositions/AiEmail';
+import { ChatGPTSites, CHATGPT_SITES_DURATION_S, CHATGPT_SITES_TITLE_FRAMES } from './compositions/ChatGPTSites';
+import { ClaudeDesignProposal, CLAUDE_DESIGN_PROPOSAL_DURATION_S, CLAUDE_DESIGN_PROPOSAL_TITLE_FRAMES } from './compositions/ClaudeDesignProposal';
+import { LovableDemo, LOVABLE_DEMO_DURATION_S, LOVABLE_DEMO_TITLE_FRAMES } from './compositions/LovableDemo';
+import { ClaudeMotion, CLAUDE_MOTION_DURATION_S, CLAUDE_MOTION_TITLE_FRAMES } from './compositions/ClaudeMotion';
+import { ClaudeSlides, CLAUDE_SLIDES_DURATION_S, CLAUDE_SLIDES_TITLE_FRAMES } from './compositions/ClaudeSlides';
+import { ChatGPTSlides, CHATGPT_SLIDES_DURATION_S, CHATGPT_SLIDES_TITLE_FRAMES } from './compositions/ChatGPTSlides';
+import { AiStrategy, AI_STRATEGY_DURATION_S, AI_STRATEGY_TITLE_FRAMES } from './compositions/AiStrategy';
+import { AiNativeOrg, AI_NATIVE_ORG_DURATION_S, AI_NATIVE_ORG_TITLE_FRAMES } from './compositions/AiNativeOrg';
+import { AiChange, AI_CHANGE_DURATION_S, AI_CHANGE_TITLE_FRAMES } from './compositions/AiChange';
+import {
+  CopilotPersonalization,
+  COPILOT_PERSONALIZATION_DURATION_S,
+  COPILOT_PERSONALIZATION_TITLE_FRAMES,
+} from './compositions/CopilotPersonalization';
+import { modelLandscape } from './data/model-landscape';
+import { ModelLandscape, MODEL_LANDSCAPE_DURATION_S, MODEL_LANDSCAPE_TITLE_FRAMES } from './compositions/ModelLandscape';
+import { ZoomAi, ZOOM_AI_DURATION_S, ZOOM_AI_TITLE_FRAMES } from './compositions/ZoomAi';
+import { PromptingWithArtifacts, PWA_DURATION_S, PWA_TITLE_FRAMES } from './compositions/PromptingWithArtifacts';
+import { CodoPromptFramework, CODO_DURATION_S, CODO_TITLE_FRAMES } from './compositions/CodoPromptFramework';
+import { GeminiModels, GEMINI_MODELS_DURATION_S, GEMINI_MODELS_TITLE_FRAMES } from './compositions/GeminiModels';
+import { OverFramework, OVER_FRAMEWORK_DURATION_S, OVER_FRAMEWORK_TITLE_FRAMES } from './compositions/OverFramework';
+import { CopilotCoworkApp, COPILOT_COWORK_APP_DURATION_S, COPILOT_COWORK_APP_TITLE_FRAMES } from './compositions/CopilotCoworkApp';
+import { MultimodalAi, MULTIMODAL_AI_DURATION_S, MULTIMODAL_AI_TITLE_FRAMES } from './compositions/MultimodalAi';
+import { AiForWriting, AI_FOR_WRITING_DURATION_S, AI_FOR_WRITING_TITLE_FRAMES } from './compositions/AiForWriting';
+import { AiDataAnalysis, AI_DATA_ANALYSIS_DURATION_S, AI_DATA_ANALYSIS_TITLE_FRAMES } from './compositions/AiDataAnalysis';
+import { AiImageGeneration, AI_IMAGE_GEN_DURATION_S, AI_IMAGE_GEN_TITLE_FRAMES } from './compositions/AiImageGeneration';
+import { GeminiAttachFiles, GEMINI_ATTACH_DURATION_S, GEMINI_ATTACH_TITLE_FRAMES } from './compositions/GeminiAttachFiles';
+import { AdvancedModelsIntro, ADVANCED_MODELS_INTRO_DURATION_S, ADVANCED_MODELS_INTRO_TITLE_FRAMES } from './compositions/AdvancedModelsIntro';
+import { AiVoiceDictation, AI_VOICE_DICTATION_DURATION_S, AI_VOICE_DICTATION_TITLE_FRAMES } from './compositions/AiVoiceDictation';
+import { CopilotFileUpload, COPILOT_FILE_UPLOAD_DURATION_S, COPILOT_FILE_UPLOAD_TITLE_FRAMES } from './compositions/CopilotFileUpload';
+import { MindsetShifts, MINDSET_SHIFTS_DURATION_S, MINDSET_SHIFTS_TITLE_FRAMES } from './compositions/MindsetShifts';
+import { TasksNotTools, TASKS_NOT_TOOLS_DURATION_S, TASKS_NOT_TOOLS_TITLE_FRAMES } from './compositions/TasksNotTools';
+import { AiPresentations, AI_PRESENTATIONS_DURATION_S, AI_PRESENTATIONS_TITLE_FRAMES } from './compositions/AiPresentations';
+import { DesigningWorkflow, DESIGNING_WORKFLOW_DURATION_S, DESIGNING_WORKFLOW_TITLE_FRAMES } from './compositions/DesigningWorkflow';
+import { AiMeetingAssistants, AI_MEETING_ASSISTANTS_DURATION_S, AI_MEETING_ASSISTANTS_TITLE_FRAMES } from './compositions/AiMeetingAssistants';
+import { ClaudeProjects, CLAUDE_PROJECTS_DURATION_S, CLAUDE_PROJECTS_TITLE_FRAMES } from './compositions/ClaudeProjects';
+import { GeminiDeepResearch, GEMINI_DEEP_RESEARCH_DURATION_S, GEMINI_DEEP_RESEARCH_TITLE_FRAMES } from './compositions/GeminiDeepResearch';
+import { GeminiNotebooks, GEMINI_NOTEBOOKS_DURATION_S, GEMINI_NOTEBOOKS_TITLE_FRAMES } from './compositions/GeminiNotebooks';
+import { ChatGPTImagesDeck, CHATGPT_IMAGES_DECK_DURATION_S, CHATGPT_IMAGES_DECK_TITLE_FRAMES } from './compositions/ChatGPTImagesDeck';
+import { ClaudeResearch, CLAUDE_RESEARCH_DURATION_S, CLAUDE_RESEARCH_TITLE_FRAMES } from './compositions/ClaudeResearch';
+import { geminiInMeet } from './data/gemini-in-meet';
+import { GeminiPresentations, GEMINI_PRESENTATIONS_FRAMES } from './compositions/GeminiPresentations';
+import { ClaudeMeetings, CLAUDE_MEETINGS_DURATION_S, CLAUDE_MEETINGS_TITLE_FRAMES } from './compositions/ClaudeMeetings';
+import { GeminiNanoBanana, GEMINI_NANO_BANANA_DURATION_S, GEMINI_NANO_BANANA_TITLE_FRAMES } from './compositions/GeminiNanoBanana';
+import { ChatGPTEmail, CHATGPT_EMAIL_DURATION_S, CHATGPT_EMAIL_TITLE_FRAMES } from './compositions/ChatGPTEmail';
+import { ChatGPTEmailOutlook, CHATGPT_EMAIL_OUTLOOK_DURATION_S, CHATGPT_EMAIL_OUTLOOK_TITLE_FRAMES } from './compositions/ChatGPTEmailOutlook';
+import { HeygenAvatars, HEYGEN_AVATARS_DURATION_S, HEYGEN_AVATARS_TITLE_FRAMES } from './compositions/HeygenAvatars';
+import { geminiInGmail } from './data/gemini-in-gmail';
+import { GeminiInGmail, GEMINI_GMAIL_DURATION_S, GEMINI_GMAIL_TITLE_FRAMES } from './compositions/GeminiInGmail';
+import { KitShowcase, KIT_SHOWCASE_DURATION_S } from './compositions/KitShowcase';
+import { ChatGPTPlatformOverview, CGPT_DURATION_S, CGPT_TITLE_FRAMES } from './compositions/ChatGPTPlatformOverview';
 
 // Register one composition per video you want to render.
 // To create a new video, copy this block and pass in different scene data.
@@ -273,16 +350,6 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={chatGPTImage}
       />
       <Composition
-        id="GeminiInSlides"
-        component={Video}
-        durationInFrames={calculateTotalFrames(geminiInSlides.scenes)}
-        fps={layout.fps}
-        width={layout.width}
-        height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={geminiInSlides}
-      />
-      <Composition
         id="Gemini"
         component={Video}
         durationInFrames={calculateTotalFrames(gemini.scenes)}
@@ -304,13 +371,11 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="GeminiModels"
-        component={Video}
-        durationInFrames={calculateTotalFrames(geminiModels.scenes)}
+        component={GeminiModels}
+        durationInFrames={GEMINI_MODELS_TITLE_FRAMES + Math.ceil(GEMINI_MODELS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={geminiModels}
       />
       <Composition
         id="GeminiLive"
@@ -351,16 +416,6 @@ export const RemotionRoot: React.FC = () => {
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={claudeModelsV2}
-      />
-      <Composition
-        id="Claude"
-        component={Video}
-        durationInFrames={calculateTotalFrames(claude.scenes)}
-        fps={layout.fps}
-        width={layout.width}
-        height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={claude}
       />
       <Composition
         id="CopilotVoice"
@@ -514,13 +569,11 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="CopilotAgents"
-        component={Video}
-        durationInFrames={calculateTotalFrames(copilotAgents.scenes)}
+        component={CopilotAgents}
+        durationInFrames={COPILOT_AGENTS_TITLE_FRAMES + Math.ceil(COPILOT_AGENTS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={copilotAgents}
       />
       <Composition
         id="CustomGPTs"
@@ -534,13 +587,11 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="ChatGPTProjects"
-        component={Video}
-        durationInFrames={calculateTotalFrames(chatGPTProjects.scenes)}
+        component={ChatGPTProjects}
+        durationInFrames={CHATGPT_PROJECTS_TITLE_FRAMES + Math.ceil(CHATGPT_PROJECTS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={chatGPTProjects}
       />
       <Composition
         id="GPTAdvancedModels"
@@ -907,6 +958,602 @@ export const RemotionRoot: React.FC = () => {
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={chatGPTPlugins}
+      />
+      <Composition
+        id="CopilotModelPicker"
+        component={Video}
+        durationInFrames={calculateTotalFrames(copilotModelPicker.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={copilotModelPicker}
+      />
+      <Composition
+        id="GeminiV2"
+        component={Video}
+        durationInFrames={calculateTotalFrames(geminiV2.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={geminiV2}
+      />
+      <Composition
+        id="ClaudeModelsV3"
+        component={Video}
+        durationInFrames={calculateTotalFrames(claudeModelsV3.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={claudeModelsV3}
+      />
+      <Composition
+        id="ClaudeOverview"
+        component={Video}
+        durationInFrames={calculateTotalFrames(claudeOverview.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={claudeOverview}
+      />
+      <Composition
+        id="PromptingArtifactChatGPT"
+        component={Video}
+        durationInFrames={calculateTotalFrames(promptingArtifactChatGPT.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={promptingArtifactChatGPT}
+      />
+      <Composition
+        id="CopilotStudioTestInspectImprove"
+        component={Video}
+        durationInFrames={calculateTotalFrames(copilotStudioTestInspectImprove.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={copilotStudioTestInspectImprove}
+      />
+      <Composition
+        id="AgentToAgenticSystemTemplate"
+        component={Video}
+        durationInFrames={calculateTotalFrames(agentToAgenticSystem.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={agentToAgenticSystem}
+      />
+      <Composition
+        id="AgentToAgenticSystem"
+        component={AgentToAgenticSystem}
+        durationInFrames={AGENT_TO_AGENTIC_TITLE_FRAMES + Math.round(AGENT_TO_AGENTIC_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="CopilotStudioEvaluationTemplate"
+        component={Video}
+        durationInFrames={calculateTotalFrames(copilotStudioEvaluation.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={copilotStudioEvaluation}
+      />
+      <Composition
+        id="CopilotStudioEvaluation"
+        component={CopilotStudioEvaluation}
+        durationInFrames={COPILOT_STUDIO_EVALUATION_TITLE_FRAMES + Math.round(COPILOT_STUDIO_EVALUATION_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="SkillsWorkflows"
+        component={Video}
+        durationInFrames={calculateTotalFrames(skillsWorkflows.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={skillsWorkflows}
+      />
+      <Composition
+        id="ChatGPTSkills"
+        component={ChatGPTSkills}
+        durationInFrames={CHATGPT_SKILLS_TITLE_FRAMES + Math.ceil(CHATGPT_SKILLS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="CopilotAgentsOriginal"
+        component={Video}
+        durationInFrames={calculateTotalFrames(copilotAgents.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={copilotAgents}
+      />
+      <Composition
+        id="GeminiSkills"
+        component={GeminiSkills}
+        durationInFrames={GEMINI_SKILLS_TITLE_FRAMES + Math.ceil(GEMINI_SKILLS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ClaudeScheduledTasks"
+        component={ClaudeScheduledTasks}
+        durationInFrames={CLAUDE_SCHEDULED_TASKS_TITLE_FRAMES + Math.ceil(CLAUDE_SCHEDULED_TASKS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ReusableAssistants"
+        component={ReusableAssistants}
+        durationInFrames={REUSABLE_ASSISTANTS_TITLE_FRAMES + Math.ceil(REUSABLE_ASSISTANTS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiAutomation"
+        component={AiAutomation}
+        durationInFrames={AI_AUTOMATION_TITLE_FRAMES + Math.ceil(AI_AUTOMATION_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="GeminiScheduledActions"
+        component={GeminiScheduledActions}
+        durationInFrames={GEMINI_SCHEDULED_TITLE_FRAMES + Math.ceil(GEMINI_SCHEDULED_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ConsensusAi"
+        component={ConsensusAi}
+        durationInFrames={CONSENSUS_TITLE_FRAMES + Math.ceil(CONSENSUS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="DeepResearch"
+        component={DeepResearch}
+        durationInFrames={DEEP_RESEARCH_TITLE_FRAMES + Math.ceil(DEEP_RESEARCH_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="GeminiNotebookResearch"
+        component={GeminiNotebookResearch}
+        durationInFrames={GEMINI_NOTEBOOK_RESEARCH_TITLE_FRAMES + Math.ceil(GEMINI_NOTEBOOK_RESEARCH_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="VibeCoding"
+        component={VibeCoding}
+        durationInFrames={VIBE_CODING_TITLE_FRAMES + Math.ceil(VIBE_CODING_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ClaudeGmail"
+        component={ClaudeGmail}
+        durationInFrames={CLAUDE_GMAIL_TITLE_FRAMES + Math.ceil(CLAUDE_GMAIL_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiEmailSlides"
+        component={Video}
+        durationInFrames={calculateTotalFrames(aiEmail.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={aiEmail}
+      />
+      <Composition
+        id="AiEmail"
+        component={AiEmail}
+        durationInFrames={AI_EMAIL_TITLE_FRAMES + Math.ceil(AI_EMAIL_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTSites"
+        component={ChatGPTSites}
+        durationInFrames={CHATGPT_SITES_TITLE_FRAMES + Math.ceil(CHATGPT_SITES_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ClaudeDesignProposal"
+        component={ClaudeDesignProposal}
+        durationInFrames={CLAUDE_DESIGN_PROPOSAL_TITLE_FRAMES + Math.ceil(CLAUDE_DESIGN_PROPOSAL_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="LovableDemo"
+        component={LovableDemo}
+        durationInFrames={LOVABLE_DEMO_TITLE_FRAMES + Math.ceil(LOVABLE_DEMO_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ClaudeMotion"
+        component={ClaudeMotion}
+        durationInFrames={CLAUDE_MOTION_TITLE_FRAMES + Math.ceil(CLAUDE_MOTION_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ClaudeSlides"
+        component={ClaudeSlides}
+        durationInFrames={CLAUDE_SLIDES_TITLE_FRAMES + Math.ceil(CLAUDE_SLIDES_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTSlides"
+        component={ChatGPTSlides}
+        durationInFrames={CHATGPT_SLIDES_TITLE_FRAMES + Math.ceil(CHATGPT_SLIDES_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiStrategy"
+        component={AiStrategy}
+        durationInFrames={AI_STRATEGY_TITLE_FRAMES + Math.ceil(AI_STRATEGY_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiNativeOrg"
+        component={AiNativeOrg}
+        durationInFrames={AI_NATIVE_ORG_TITLE_FRAMES + Math.ceil(AI_NATIVE_ORG_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiChange"
+        component={AiChange}
+        durationInFrames={AI_CHANGE_TITLE_FRAMES + Math.ceil(AI_CHANGE_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="CopilotPersonalization"
+        component={CopilotPersonalization}
+        durationInFrames={COPILOT_PERSONALIZATION_TITLE_FRAMES + Math.ceil(COPILOT_PERSONALIZATION_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ModelLandscape"
+        component={ModelLandscape}
+        durationInFrames={MODEL_LANDSCAPE_TITLE_FRAMES + Math.ceil(MODEL_LANDSCAPE_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ModelLandscapeSlides"
+        component={Video}
+        durationInFrames={calculateTotalFrames(modelLandscape.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={modelLandscape}
+      />
+      <Composition
+        id="ZoomAi"
+        component={ZoomAi}
+        durationInFrames={ZOOM_AI_TITLE_FRAMES + Math.ceil(ZOOM_AI_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="PromptingWithArtifacts"
+        component={PromptingWithArtifacts}
+        durationInFrames={PWA_TITLE_FRAMES + Math.ceil(PWA_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="CodoPromptFramework"
+        component={CodoPromptFramework}
+        durationInFrames={CODO_TITLE_FRAMES + Math.ceil(CODO_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="OverFramework"
+        component={OverFramework}
+        durationInFrames={OVER_FRAMEWORK_TITLE_FRAMES + Math.ceil(OVER_FRAMEWORK_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="CopilotCoworkApp"
+        component={CopilotCoworkApp}
+        durationInFrames={COPILOT_COWORK_APP_TITLE_FRAMES + Math.ceil(COPILOT_COWORK_APP_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="MultimodalAi"
+        component={MultimodalAi}
+        durationInFrames={MULTIMODAL_AI_TITLE_FRAMES + Math.ceil(MULTIMODAL_AI_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiForWriting"
+        component={AiForWriting}
+        durationInFrames={AI_FOR_WRITING_TITLE_FRAMES + Math.ceil(AI_FOR_WRITING_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiDataAnalysis"
+        component={AiDataAnalysis}
+        durationInFrames={AI_DATA_ANALYSIS_TITLE_FRAMES + Math.ceil(AI_DATA_ANALYSIS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiImageGeneration"
+        component={AiImageGeneration}
+        durationInFrames={AI_IMAGE_GEN_TITLE_FRAMES + Math.ceil(AI_IMAGE_GEN_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="GeminiAttachFiles"
+        component={GeminiAttachFiles}
+        durationInFrames={GEMINI_ATTACH_TITLE_FRAMES + Math.ceil(GEMINI_ATTACH_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AdvancedModelsIntro"
+        component={AdvancedModelsIntro}
+        durationInFrames={ADVANCED_MODELS_INTRO_TITLE_FRAMES + Math.ceil(ADVANCED_MODELS_INTRO_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiVoiceDictation"
+        component={AiVoiceDictation}
+        durationInFrames={AI_VOICE_DICTATION_TITLE_FRAMES + Math.ceil(AI_VOICE_DICTATION_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="CopilotFileUpload"
+        component={CopilotFileUpload}
+        durationInFrames={COPILOT_FILE_UPLOAD_TITLE_FRAMES + Math.ceil(COPILOT_FILE_UPLOAD_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="MindsetShifts"
+        component={MindsetShifts}
+        durationInFrames={MINDSET_SHIFTS_TITLE_FRAMES + Math.ceil(MINDSET_SHIFTS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="TasksNotTools"
+        component={TasksNotTools}
+        durationInFrames={TASKS_NOT_TOOLS_TITLE_FRAMES + Math.ceil(TASKS_NOT_TOOLS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiPresentations"
+        component={AiPresentations}
+        durationInFrames={AI_PRESENTATIONS_TITLE_FRAMES + Math.ceil(AI_PRESENTATIONS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="DesigningWorkflow"
+        component={DesigningWorkflow}
+        durationInFrames={DESIGNING_WORKFLOW_TITLE_FRAMES + Math.ceil(DESIGNING_WORKFLOW_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AiMeetingAssistants"
+        component={AiMeetingAssistants}
+        durationInFrames={AI_MEETING_ASSISTANTS_TITLE_FRAMES + Math.ceil(AI_MEETING_ASSISTANTS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ClaudeProjects"
+        component={ClaudeProjects}
+        durationInFrames={CLAUDE_PROJECTS_TITLE_FRAMES + Math.ceil(CLAUDE_PROJECTS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="GeminiDeepResearch"
+        component={GeminiDeepResearch}
+        durationInFrames={GEMINI_DEEP_RESEARCH_TITLE_FRAMES + Math.ceil(GEMINI_DEEP_RESEARCH_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="GeminiNotebooks"
+        component={GeminiNotebooks}
+        durationInFrames={GEMINI_NOTEBOOKS_TITLE_FRAMES + Math.ceil(GEMINI_NOTEBOOKS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTImagesDeck"
+        component={ChatGPTImagesDeck}
+        durationInFrames={CHATGPT_IMAGES_DECK_TITLE_FRAMES + Math.ceil(CHATGPT_IMAGES_DECK_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ClaudeResearch"
+        component={ClaudeResearch}
+        durationInFrames={CLAUDE_RESEARCH_TITLE_FRAMES + Math.ceil(CLAUDE_RESEARCH_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="GeminiInMeet"
+        component={Video}
+        durationInFrames={calculateTotalFrames(geminiInMeet.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={geminiInMeet}
+      />
+      <Composition
+        id="GeminiPresentations"
+        component={GeminiPresentations}
+        durationInFrames={GEMINI_PRESENTATIONS_FRAMES}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ClaudeMeetings"
+        component={ClaudeMeetings}
+        durationInFrames={CLAUDE_MEETINGS_TITLE_FRAMES + Math.ceil(CLAUDE_MEETINGS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="GeminiNanoBanana"
+        component={GeminiNanoBanana}
+        durationInFrames={GEMINI_NANO_BANANA_TITLE_FRAMES + Math.ceil(GEMINI_NANO_BANANA_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTEmail"
+        component={ChatGPTEmail}
+        durationInFrames={CHATGPT_EMAIL_TITLE_FRAMES + Math.ceil(CHATGPT_EMAIL_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTEmailOutlook"
+        component={ChatGPTEmailOutlook}
+        durationInFrames={CHATGPT_EMAIL_OUTLOOK_TITLE_FRAMES + Math.ceil(CHATGPT_EMAIL_OUTLOOK_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="HeygenAvatars"
+        component={HeygenAvatars}
+        durationInFrames={HEYGEN_AVATARS_TITLE_FRAMES + Math.ceil(HEYGEN_AVATARS_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="GeminiInGmailV1"
+        component={Video}
+        durationInFrames={calculateTotalFrames(geminiInGmail.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={geminiInGmail}
+      />
+      <Composition
+        id="GeminiInGmail"
+        component={GeminiInGmail}
+        durationInFrames={GEMINI_GMAIL_TITLE_FRAMES + Math.ceil(GEMINI_GMAIL_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="KitShowcase"
+        component={KitShowcase}
+        durationInFrames={Math.ceil(KIT_SHOWCASE_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTPlatformOverview"
+        component={ChatGPTPlatformOverview}
+        durationInFrames={CGPT_TITLE_FRAMES + Math.ceil(CGPT_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
       />
     </>
   );

@@ -1,0 +1,21 @@
+Most of us start with AI for quick questions, quick drafts, and quick summaries. For everyday work, a fast response is often all you need.
+
+[pause] Now think about a strategy memo. Drafting the opening paragraph is pretty straightforward. Comparing three options, with different costs, risks, and timelines... that takes more thought. You're asking AI to weigh those factors, and explain how they shape its recommendation.
+
+[pause] That's where advanced models come in. They're the more capable models you can choose for harder tasks, like weighing several trade-offs, or working through a problem step by step.
+
+[pause] Switching models is one way to tackle a harder task. Depending on the tool, you can also keep the same model and turn up its thinking level. That setting controls how much effort the model puts into your request. And some tools can make these choices for you, automatically.
+
+[pause] So when is deeper reasoning worth it? If you're rewriting a paragraph, or summarizing a short document, the default settings are probably fine.
+
+[short pause] But if you're working through several steps, or trying to make sense of conflicting information, turn up the thinking level, or switch to an advanced model.
+
+[short pause] It might take a little longer. So save it for the moments when a closer look could change what you do next.
+
+[pause] Here's how that changes what you ask for. Say you're preparing a memo on whether to expand a pilot. Give AI the pilot results, the budget, and the timeline.
+
+[short pause] Then ask it to compare three options: expand now, run a second pilot, or pause. Have it look at the cost, readiness, and risk of each one. And ask which assumptions drive its recommendation... and what evidence would change it.
+
+[pause] Now you have something you can test. You can see which trade-offs matter, which assumptions need checking, and where you need more evidence before you decide.
+
+[pause] Match the model and the thinking level to the task. Give AI the context and criteria it needs... then check the evidence before you act.

@@ -7,7 +7,6 @@ import { VideoData } from '../scenes/types';
 
 export const gptThinkingPro: VideoData = {
   audioSrc: 'audio/gpt-thinking-pro.mp3',
-  avatarSrc: 'video/gpt-thinking-pro-avatar.mp4',
   scenes: [
     {
       layout: 'title-card-green',

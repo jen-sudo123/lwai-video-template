@@ -1,0 +1,23 @@
+When an idea is still taking shape, it can be easier to talk it through than to type it out. You can start with what you know, hear a response, and refine your thinking as you go.
+
+[pause] There are two ways to use voice in your work. You can have a conversation with AI to explore an idea, or you can dictate when you want to turn what you say into written text.
+
+[pause] In a voice conversation, you speak and the AI speaks back. You can ask follow-up questions, redirect the conversation, and, in many voice modes, interrupt if it goes in the wrong direction.
+
+[pause] Say you're preparing for a difficult conversation with a colleague. You can explain what happened, then ask, "What assumptions am I making about their perspective?" Once you hear the response, you can correct the context or try out how you might open the conversation.
+
+[pause] A natural-sounding response can make the AI seem more certain than it should be. It may have misunderstood a detail or filled in a gap. And when your speech is converted to text, cues like emphasis or tone can get lost. If a distinction matters, say it explicitly. For example, "Friday is our target. Monday is the actual deadline."
+
+[pause] When you're ready to turn the conversation into something you can use, ask for a written draft. If it's a decision summary, check that it reflects what you decided, who's responsible, and what's still open.
+
+[pause] Sometimes, you already know what you want to say. You might be drafting an email, capturing a few ideas after a meeting, or composing a prompt. That's where dictation comes in.
+
+[pause] Dictation turns your speech into editable text. Depending on the tool and its settings, it can also remove filler words, clean up a sentence you started over, or format a list when you say "first," "second," and "third."
+
+[pause] For example, after a meeting, you could say, "First, send the revised timeline on Thursday. Second, confirm who owns the rollout." A tool that supports list formatting can turn that into two written action items. Before sharing them, check the details and make sure the text still says what you intended.
+
+[pause] You'll find voice conversation and dictation in many AI tools. Standalone dictation tools can also put text directly into supported apps, such as your email or document editor. Features vary by tool, device, and account.
+
+[pause] Some tools process audio in the cloud, and storage settings vary. For sensitive work, use a tool your organization has approved for that information.
+
+[pause] If you're still working out what you think, try a voice conversation. If you know what you want to say and need it in writing, try dictation.

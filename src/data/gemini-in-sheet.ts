@@ -23,7 +23,6 @@ import { VideoData } from '../scenes/types';
 export const geminiInSheet: VideoData = {
   audioSrc: 'audio/gemini-in-sheet.mp3',
   clipSrc: 'video/gemini-in-sheet.mp4',
-  avatarSrc: 'video/gemini-in-sheet-avatar.mp4',
   scenes: [
     // 1 — Title card (0:00 → 0:03)
     {
@@ -85,7 +84,6 @@ export const geminiInSheet: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/gemini-in-sheet.mp4',
       videoStartTime: 35.68,
-      avatarPosition: 'top-left',
       label: 'PLACE 2 — SIDE PANEL',
       title: 'An assistant beside your sheet',
       body: [
@@ -222,7 +220,6 @@ export const geminiInSheet: VideoData = {
       bodyRight: true,
       bodyCards: true,
       bodyCardCompact: true,
-      hideAvatar: true,
       durationInFrames: 381,
     },
   ],

@@ -27,8 +27,6 @@ import { VideoData } from '../scenes/types';
 export const geminiInDocs: VideoData = {
   audioSrc: 'audio/gemini-in-docs.mp3',
   clipSrc: 'video/gemini-in-docs.mp4',
-  avatarSrc: 'avatar-gemini-in-docs.mp4',
-  avatarHideRanges: [{ from: 5550, to: 5947 }], // 03:05.00 → 03:18.23
   scenes: [
     // 1 — Title card (0:00 → 0:03.00)
     {

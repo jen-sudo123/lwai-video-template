@@ -1,0 +1,55 @@
+You can create a full presentation with Gemini in two places. You can work directly in Google Slides... or you can paste a prompt into the Gemini web app, and open the finished draft in Slides.
+
+[short pause] I'll show you both. I'll start in Google Slides, where I'll build a ten-slide presentation for my leadership team, and show you how to keep it on brand.
+
+[pause] I'm starting with a blank presentation. From the welcome screen, I can choose Presentation to generate a full deck. Or I can start with a blank slide, and click Ask Gemini in the top-right corner.
+
+[pause] Before I send my prompt, I can give Gemini some guidance on how we create presentations as a team.
+
+[pause] If I have a presentation Skill available, I can type the at symbol and select it. A Skill gives Gemini reusable instructions. For a leadership deck, that might mean using our approved terminology, keeping headlines short, and ending with a clear decision.
+
+[pause] I can also show Gemini what our slides should look like. I click Match presentation style, choose Add from Drive, and select an existing company presentation.
+
+[short pause] That gives Gemini a reference for our colors, typography, and layouts. The Skill captures the rules we want to reuse... and the reference deck shows how our brand looks on the page.
+
+[pause] Now I'll paste in my brief. I'm asking for a ten-slide deck on the Lead with AI Fluency Matrix, with one slide on the three execution gaps that can stall an AI strategy... and a final ask: approve a pilot to assess AI fluency in one team.
+
+[pause] Once I hit send, Gemini starts working through the presentation. I can follow its progress in the side panel as it plans the narrative, applies the reference style, generates the slides, and reviews the layout.
+
+[short pause] Depending on your prompt and the version you have access to, Gemini may also ask follow-up questions, or give you an outline to approve before it generates the deck. In my case, it goes straight into creating the presentation.
+
+[pause] Now I have a complete ten-slide deck. You can see that Gemini has picked up the colors and visual style of our reference presentation.
+
+[short pause] The slides are editable, so I can adjust individual text boxes, shapes, and layouts directly in Google Slides. But before I start polishing the design, I'll check the content against the original source.
+
+[pause] And here's something interesting. On slide seven, Gemini has created a four-stage fluency matrix... even though the original article describes five levels.
+
+[short pause] This is a good reminder that providing a source doesn't guarantee that AI will represent it accurately.
+
+[pause] I can correct that, and make another change across the deck at the same time. I'll ask Gemini to cut the body text by about twenty percent, and to replace the table on slide seven with the five levels: Avoiding, Chatting, Collaborating, Integrating, and Transforming.
+
+[pause] Gemini works through the changes directly in the presentation. And now I can see that the matrix has been corrected, and the supporting text is more concise.
+
+[pause] I can also ask Gemini to add a new slide, generate an image, or improve an individual slide. For example, I can select a slide and click Enhance this slide. Gemini generates a redesigned version and gives me a preview... so I can review the result before clicking Replace.
+
+[pause] Now let's try the same brief in the Gemini web app.
+
+[short pause] I'll paste it straight into the prompt box and hit send. There's no need to select Canvas or another tool first.
+
+[pause] Gemini generates a complete presentation that I can preview directly in the chat. I can move through the slides, review the narrative, and ask for revisions without leaving the conversation.
+
+[pause] For example, I'll ask Gemini to make the pilot proposal more concrete: what we'd assess, and what we'd bring back to the leadership team.
+
+[pause] Gemini updates the presentation, adding more detail to the assessment criteria, and the deliverables we'll bring back to leadership.
+
+[pause] When I'm happy with the draft, I click Export. Here, I have three options: Slides, PDF, and PPTX. I'll choose Slides, then click Open Slides, to continue editing, add comments, and collaborate with colleagues in Google Slides.
+
+[pause] A few things to keep in mind.
+
+[short pause] First, availability varies. Full presentation generation inside Google Slides depends on your Google plan, while the Gemini web app is available more broadly. Check what your account supports.
+
+[pause] Second, when brand consistency matters, give Gemini a strong reference presentation, and use Skills to capture your recurring requirements. The better your reference materials, the less formatting and rewriting you're likely to need.
+
+[pause] And finally, always review the content against your original sources. As we saw in this example, even a well-designed presentation can contain a fundamental factual error.
+
+[pause] [warmly] Before I share a deck, I make one final pass. I check that the information is accurate, that the design follows our brand... and that the last slide makes it clear what I'm asking the audience to decide.

@@ -8,7 +8,7 @@ Each video is a composition: a data file `src/data/<name>.ts` exporting a `Video
 | Path | What |
 |---|---|
 | `src/scenes/` | Scene components. Props in `types.ts`, Zod schemas in `schemas.ts`, router in `SceneRenderer.tsx` |
-| `src/Video.tsx` | Composition entry (audio, continuous `clipSrc` background, avatar, zoom) |
+| `src/Video.tsx` | Composition entry (audio, continuous `clipSrc` background, zoom) |
 | `src/compositions/` | Custom one-off composition components (AiFluency, AdvancedModelsChatGPT, ClaudeSkills, ...) |
 | `src/kit/` | Demo kit for custom compositions: timing helpers, animated `AppWindow` for screenshots, icons, UI mocks. See `src/kit/README.md` |
 | `src/tokens.ts` | Design tokens: `safeMargin: 80`, `lime500: #66C61C`, `titleGreen: #4a7c2f` |
@@ -40,7 +40,7 @@ A missing-asset render error almost always means the pull was skipped.
 
 1. Raw assets arrive in `gdrive:dumping/` (locally: `../dumping/`). Pull with `rclone copy gdrive:dumping dumping`.
 2. Organize into `public/<video-name>/` (`video/`, `images/`, `audio/`). Data files reference paths relative to `public/`
-   (`clipSrc: 'video/<name>/<name>.mp4'`, `avatarSrc: '<name>/avatar.mp4'`).
+   (`clipSrc: 'video/<name>/<name>.mp4'`, `audioSrc: 'audio/<name>.mp3'`).
 3. Create `src/data/<name>.ts`, register in `src/Root.tsx`. **Check for composition-ID and filename collisions first**
    (e.g. `AiSkills` vs the old `Skills`).
 4. Check your own work with CLI stills across scenes (Studio isn't available in cloud sessions):
@@ -48,6 +48,10 @@ A missing-asset render error almost always means the pull was skipped.
 5. **Show the user every preview as a Claude artifact** (see "Previews" below), never as stills or files in chat.
 6. **Never render without the user's explicit go-ahead**, even after they approve a preview. Approving ≠ render.
 7. Render, then `scripts/assets-push.sh --renders` so the user can get the file from Drive.
+8. **Get the code onto `main`.** Each video is built on its own session branch; one that never merges is invisible to the
+   next session (by Dec 2026, ~70 videos sat on unmerged branches). Before ending the session, ask the user whether to open a
+   PR to `main`. Shared code (`src/kit`, `src/scenes`, `preview/`, `CLAUDE.md`): extend it with optional props that keep
+   existing videos identical, never fork a per-video copy.
 
 Render command (local Mac: 8 GB RAM, so concurrency 1; close Studio first):
 ```
@@ -87,14 +91,22 @@ Every preview the user reviews opens as a Claude artifact: a live Remotion `Play
   each frame), so picture and VO can't drift. Works before the VO exists (plays silently on a timer track).
 - Pages are capped at 16 MiB. Background clips are re-encoded small; if the builder warns about size, shorten/drop clips or split.
 - `audioInserts` aren't played in the preview (main VO only). Pull assets first: missing media is listed as a warning.
-- Custom compositions (`src/compositions/`): copy the entry in `preview/build.mjs`, swap `Video`/data for the composition
-  component and its duration, keep the `<audio>` clock and the `remotion-shim.ts` staticFile alias.
+- Custom compositions (`src/compositions/`): `node preview/build-composition.mjs <Name> [vo.mp3] [out.html]`, the one builder
+  for every custom composition. **Don't write a per-video builder**: extend this one instead. The module exports `<Name>`
+  (taking `audioSrc`, `'none'` = no `<Audio>`), `<NAME>_DURATION_S`, `<NAME>_TITLE_FRAMES` and `<NAME>_SCENES`
+  (`[startSecondInVo, label][]`, the preview's scene index). A shorter constant prefix (`GEMINI_GMAIL_*`) works if it's the
+  only one. Screenshots/clips referenced via `staticFile` (literal paths or `dir/${name}` helpers) are inlined automatically;
+  the VO defaults to the `staticFile('audio/…')` the composition plays. `PREVIEW_TITLE='…'` overrides the page title.
+- `preview/build-gallery.mjs`: a page of stills (style frames for `lwai-creative-direction`), not a video preview.
 - Stills (`remotion still`) are for Claude's own checks; show them only if the user asks for a specific frame.
 
 ## Demo style (custom compositions)
 
 For screenshot walkthroughs and concept-heavy videos, build a custom composition with `src/kit` instead of
 slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src/kit/README.md` first.
+
+**Before building, pick the look with the `lwai-creative-direction` skill**: 2–3 directions as style frames, checked against
+its style log so each video differs from the last ones (brand rules stay fixed). Log the chosen direction after approval.
 
 - One clock: `t` = VO seconds; every cue is the second of the word it names (from the transcript).
 - Screenshots go in `AppWindow`: zoom to what the VO names, click what it says to click, spotlight what to look at,
@@ -106,9 +118,10 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
 ## Brand + layout rules
 
 - 80px safe margin on every edge; right-aligned text ends at x = 1840; vertically centred right columns start at y ≥ 160–190.
+- `title-card-green` is ONLY for the opening card. Section headings mid-video use white `big-statement` (hero, kinetic).
 - No bare em-dashes in on-screen text — replace ` — ` with `, ` or a space.
 - `@remotion/media` is NOT installed. Use `OffthreadVideo` from `remotion` (`Video` doesn't render visibly).
-- Avatar overlay: outside `<Series>` in `Video.tsx`, top-right, `top: 20, right: 20`, 150px circle, `muted`.
+- No presenter avatar overlay: it was retired as a standard in Dec 2026 and removed from the template. Don't add one back.
 
 ## Scene gotchas
 
@@ -121,6 +134,13 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
 - `TitleCardGreen`: omit `subtitle` for title-only.
 - `ThreeModeColumns`: column entry is triggered by the first `highlights` entry with `value === index`.
 - `centered-image-caption`: default `objectFit: 'cover'`; use `'contain'` for full screenshots.
+
+### screenshot-walkthrough
+- For demos delivered as screenshots (no screen recording). Plays them like a recording: a cursor glides to each
+  `events[]` target (1920×1080 px), `click: true` adds a press + lime ripple, and a shot starting ≤ 12 frames after a
+  click opens with a zoom from the click point (other shot changes crossfade). `zoomKeyframes` = clip zoom semantics.
+- Pad screenshots to 1920×1080 first. Time clicks to the word that names the control; aim them at the cursor baked
+  into the next screenshot so the two line up. Example + generator: `src/data/copilot-studio-test-inspect-improve.build.py`.
 
 ### video-clip
 - VideoData-level `clipSrc` = one continuous background video; each scene's `videoStartTime` is the trim offset.
@@ -143,7 +163,12 @@ slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src
 - Stills/renders fail on fonts (`ERR_CERT_AUTHORITY_INVALID`) because Remotion's Chrome bypasses the session proxy:
   add `--browser-executable=scripts/chrome-via-proxy.sh` to `remotion still` / `remotion render`.
 - Nothing on the cloud machine survives the session: push media and renders to Drive, commit code before finishing.
-- Renders: concurrency can go above 1 here, but keep `--timeout=120000`.
+- Renders: concurrency can go above 1 here (max = `nproc`, usually 4), but keep `--timeout=120000`.
+  The wrapper reads `$HTTPS_PROXY` at launch (the port changes when the container restarts) and also works in the
+  Node API (`browserExecutable`). Never use `ignoreCertificateErrors`.
+- `eleven_v4` takes ≤ 5,000 characters per generation: split a longer script at a scene boundary, generate each part
+  (one take each, through the connector), join them with a short gap, then transcribe the joined file.
+- `assets-push.sh --renders` copies `out/` recursively; previews go in `out/preview/` → `gdrive:renders/preview/`.
 
 ## Local Mac only
 

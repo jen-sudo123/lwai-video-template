@@ -1,0 +1,23 @@
+Most of us know in our gut that meetings can be frustrating. But it's easy to underestimate how much work they create... after the call ends.
+
+[pause] In a 2024 Atlassian survey of 5,000 knowledge workers, 54 percent said they frequently left meetings unclear about what should happen next, or who owned which task.
+
+[short pause] That's where AI meeting assistants can help.
+
+[pause] You'll generally see two kinds of tools. There are dedicated AI note-takers, like Otter, which can capture and summarize conversations across meeting platforms. And there are AI features built into the tools you already use, like Gemini in Google Meet, Microsoft Copilot in Teams, and AI Meeting Summary in Zoom Workplace.
+
+[short pause] There's some overlap between the two. Some assistants can even join a call on your behalf to take notes. What's available depends on your plan, and your organization's settings.
+
+[pause] Here's how it usually works. The assistant processes the meeting audio and drafts a recap, with key points, decisions, and suggested action items. Depending on the tool and settings, you may also get a transcript with timestamps and speaker labels. Some tools can draft a follow-up message, or send action items to a connected project tracker.
+
+[pause] The real time sink is often the second job... the one that starts the moment the call ends. You piece together what was decided, work out who's doing what, and write it all up so the team can move forward.
+
+[short pause] With an AI-generated recap, you have a first draft to work from. During the meeting, you can spend more time listening and contributing. Afterward, you can focus on confirming what matters. Check what was actually decided, clarify anything ambiguous, and confirm who owns each action, and when it's due. Then share the recap, or add the confirmed tasks to the tools your team already uses.
+
+[short pause] That can mean fewer "What did we decide?" messages, and faster handoffs when someone misses the call. And if your tool keeps past recaps available, you can go back weeks later and ask what the team agreed to.
+
+[pause] A recap can read smoothly and still get a name or number wrong. It can also turn a suggestion into something that sounds like a commitment. So treat the recap as a draft. Check names, numbers, and who agreed to what. Pay particular attention to legal, financial, or performance commitments before you share them.
+
+[short pause] Before you turn on AI notes, transcription, or recording, check your organization's policy. Tell participants what will be captured and who can access it, and get consent where required.
+
+[pause] [warmly] Used well, an AI meeting assistant helps you leave the call with the decisions and next steps clear... without having to run a second meeting in your inbox.

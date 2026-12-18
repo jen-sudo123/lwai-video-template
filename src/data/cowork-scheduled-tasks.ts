@@ -51,14 +51,12 @@ import { VideoData } from '../scenes/types';
 
 export const coworkScheduledTasks: VideoData = {
   audioSrc: 'audio/cowork-scheduled.wav',
-  avatarSrc: 'avatar-cowork-scheduled.mp4',
   scenes: [
     // 1 — Title card (0–3s) — VO 0–3s already underway in background
     {
       layout: 'title-card-green',
       title: 'Cowork Scheduled Tasks',
       label: 'INSIGHT ASSISTANTS',
-      avatarPosition: 'top-right',
       durationInFrames: 90,
     },
 
@@ -79,7 +77,6 @@ export const coworkScheduledTasks: VideoData = {
       ],
       bodyTimings: [210, 390],
       overlayPosition: 'bottom',
-      avatarPosition: 'top-right',
       durationInFrames: 750,
     },
 
@@ -103,7 +100,6 @@ export const coworkScheduledTasks: VideoData = {
       bodyRight: true,
       bodyCards: true,
       bodyCardCompact: true,
-      avatarPosition: 'top-right',
       durationInFrames: 480,
     },
 
@@ -116,7 +112,6 @@ export const coworkScheduledTasks: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/cowork-scheduled-main.mp4',
       videoStartTime: 44,
-      avatarPosition: 'bottom-left',
       durationInFrames: 570,
     },
 
@@ -129,7 +124,6 @@ export const coworkScheduledTasks: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/cowork-scheduled-main.mp4',
       videoStartTime: 63,
-      avatarPosition: 'bottom-left',
       durationInFrames: 660,
     },
 
@@ -143,7 +137,6 @@ export const coworkScheduledTasks: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/cowork-scheduled-main.mp4',
       videoStartTime: 85,
-      avatarPosition: 'bottom-left',
       durationInFrames: 810,
     },
 
@@ -155,7 +148,6 @@ export const coworkScheduledTasks: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/cowork-scheduled-main.mp4',
       videoStartTime: 112,
-      avatarPosition: 'bottom-left',
       durationInFrames: 690,
     },
 
@@ -168,7 +160,6 @@ export const coworkScheduledTasks: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/cowork-scheduled-main.mp4',
       videoStartTime: 135,
-      avatarPosition: 'bottom-left',
       durationInFrames: 990,
     },
 
@@ -181,7 +172,6 @@ export const coworkScheduledTasks: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/cowork-scheduled-main.mp4',
       videoStartTime: 168,
-      avatarPosition: 'bottom-left',
       durationInFrames: 1020,
     },
 
@@ -194,7 +184,6 @@ export const coworkScheduledTasks: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/cowork-scheduled-main.mp4',
       videoStartTime: 202,
-      avatarPosition: 'bottom-left',
       durationInFrames: 660,
     },
 
@@ -220,7 +209,6 @@ export const coworkScheduledTasks: VideoData = {
       bodyRight: true,
       bodyCards: true,
       bodyCardCompact: true,
-      avatarPosition: 'top-right',
       durationInFrames: 1320,
     },
   ],

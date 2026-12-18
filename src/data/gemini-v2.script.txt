@@ -1,0 +1,57 @@
+[confident] Gemini's real advantage is this: for teams on Google Workspace, the assistant shows up where the work is already buried.
+
+[pause] For most leaders, the friction isn't the work itself. It's the constant reassembly of context. The email thread, the meeting notes, the draft deck, the spreadsheet, the project document, the calendar invite.
+
+[pause] Every time you ask a separate AI tool for help, you have to upload files, paste in background, and explain the situation all over again.
+
+[pause] Gemini can reduce that context tax for teams already working inside Google.
+
+[pause] There are two main ways to use it.
+
+[pause] First, Gemini as a standalone chatbot. You go to gemini.google.com, and you can do what you'd do with ChatGPT or Claude: brainstorm, research, analyze files, and generate images. It's a capable, general-purpose assistant.
+
+[pause] The second mode is where it gets strategic. Gemini is built directly into Google Workspace. It shows up in Gmail, Docs, Sheets, Slides, Drive, and Meet. The AI appears where the work is already happening.
+
+[pause] Beyond the basics, the feature set has grown fast.
+
+[pause] Deep Research produces multi-source reports, and can draw on your Workspace files.
+
+[pause] Gemini Live gives you a real-time voice conversation, with optional camera or screen sharing.
+
+[pause] Gems are custom assistants for repeating workflows. So you stop rewriting the same prompt every Monday.
+
+[pause] Canvas is a dedicated space for iterating on documents or code.
+
+[pause] Nano Banana 2 generates images, up to 4K.
+
+[pause] Gemini Omni handles video generation and editing, using text, image, audio, and video inputs.
+
+[pause] Workspace Studio lets you build multi-step automations across your Google apps, without writing code.
+
+[pause] And Scheduled Actions automate recurring AI tasks, like a daily email summary or a regular research pull.
+
+[pause] Now, the models. In the Workspace account shown here, the model selector offers three options: Gemini 3.6 Flash, Gemini 3.8 Thinking, and Gemini 3.1 Pro. Your options may differ, depending on your account and license.
+
+[pause] Flash is your everyday option, for writing, brainstorming, and summarizing.
+
+[pause] Thinking is for complex problems, and tasks with several connected steps.
+
+[pause] Pro provides advanced reasoning, for demanding analysis and problem-solving.
+
+[pause] The more demanding options may take longer, and use more of your allowance. And whichever you choose, always check important facts and assumptions.
+
+[pause] On privacy: you can manage your Gemini Apps Activity, and choose whether your interactions help improve Google's AI.
+
+[pause] For Google Workspace customers, your submissions aren't used to train models. They stay within Workspace's enterprise security and admin controls.
+
+[pause] Finally, plans and pricing. For individuals, Google offers three paid AI plans.
+
+[pause] Google AI Plus expands your access to Gemini's features and usage limits. Google AI Pro adds higher limits and broader access to advanced capabilities. And Google AI Ultra offers higher allowances, for intensive research, creative, and development work.
+
+[pause] For organizations, Google Workspace plans include different levels of Gemini access.
+
+[pause] Business Starter includes Gemini in Gmail, plus the Gemini app. Business Standard extends Gemini into apps like Docs and Meet. Business Plus adds enhanced security, management, and data retention. And Enterprise brings additional security, compliance, and admin controls.
+
+[pause] What your team can actually use depends on its Workspace license, any add-on subscriptions, and your admin settings.
+
+[pause] So here's the bottom line. Gemini's real leverage is context proximity. It helps your team move faster, inside the work. But you still own the judgment.

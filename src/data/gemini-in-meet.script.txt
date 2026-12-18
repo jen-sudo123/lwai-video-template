@@ -1,0 +1,43 @@
+Gemini is built into Google Meet on eligible Google Workspace plans. It can take notes while you talk, help you catch up during the call, and turn the discussion into an editable recap you can use to follow up.
+
+[short pause] I'll show you how it works... then open the notes from a recent meeting I had with Wendy and the team.
+
+[pause] I'm in Google Meet on my computer. In the top-right corner, I click Take notes for me. Before I start, I check the meeting language and who'll receive the notes. Then I click Start taking notes. Meet lets everyone know that note-taking is on.
+
+[short pause] When host controls are enabled, the host or co-host can stop and restart note-taking. That's useful when part of the conversation needs to stay out of the recap.
+
+[short pause] For a full transcript of what was said, I open Meeting tools in the bottom-right corner, select Transcribe, and click Start transcription. After the call, Meet saves the transcript as a separate file in the organizer's Google Drive.
+
+[pause] While the meeting is still going, I can use Ask Gemini in the bottom-left corner. I can pick one of the suggested questions, or type my own.
+
+[short pause] For example, I might ask: what decisions have we made so far? Or: what did Molly say about the timeline?
+
+[short pause] For questions like these, Gemini uses live meeting captions to generate its answers. My questions and Gemini's responses are private to me.
+
+[short pause] And if I join late, I can ask what I missed... as long as Take notes for me was already running before I joined.
+
+[pause] For multilingual meetings, Meet also offers translated captions and, where available, Speech Translation.
+
+[short pause] With translated captions, I can read what someone is saying in my preferred language. With Speech Translation, I can actually hear it.
+
+[short pause] To access these features, I click Captions and translation in the bottom toolbar. From here, I can turn on captions, or select Turn on speech translation.
+
+[short pause] In the speech translation settings, I can choose the language I want to hear, and decide whether to allow my own voice to be translated for others.
+
+[pause] Now, let's open the recap from my meeting with Wendy and the team.
+
+[short pause] After the call, Meet emails the organizer and selected recipients a link to the notes in Google Docs.
+
+[short pause] For scheduled meetings, the host can choose to share the recap with hosts and co-hosts only, with invited guests inside the organization, or with all invited guests. That can include people who were invited but couldn't attend.
+
+[pause] Here in the Google Doc, you can see two tabs on the left.
+
+[short pause] Quick notes gives me the main takeaways at a glance, highlighting the key discussion points and next steps.
+
+[short pause] When I want to go deeper, I can open Full notes to review a more detailed summary, the decisions we made, and anything that still needs further discussion.
+
+[pause] And because this is a Google Doc, with edit access, I can turn it into a working document.
+
+[short pause] Before sharing the recap, I'll check the action items against what we discussed as a team, correct anything Gemini may have misunderstood, and clarify who owns each next step.
+
+[short pause] [warmly] That way, when someone opens the document later, they can clearly see what we agreed on... and what happens next.

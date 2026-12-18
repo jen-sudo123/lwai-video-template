@@ -44,12 +44,7 @@ import { VideoData } from '../scenes/types';
 
 export const aiVideoIntro: VideoData = {
   audioSrc: 'audio/ai-video-intro.mp3',
-  avatarSrc: 'video/ai-video-intro/ai-ava-intro.mp4',
   // frame 4598 = scene 9 start (02:32.8) → right-column 600px; frame 5079 = 02:49.29 → corner
-  avatarKeyframes: [
-    { frame: 4598, position: 'right-column', size: 600 },
-    { frame: 5079, position: 'corner' },
-  ],
   scenes: [
     // 1 — Title card (0:00 → 0:03)
     {
@@ -353,7 +348,7 @@ export const aiVideoIntro: VideoData = {
     },
 
     // 9 — Avatars (2:32.8 → 2:49.29, ~16.5s = 506 frames)
-    // No background video — AI Ava avatar floats in right column via avatarKeyframes
+    // No background video. (The right column used to hold the floating avatar overlay, removed Dec 2026.)
     {
       layout: 'label-title-body',
       label: 'WORKFLOW 3',
