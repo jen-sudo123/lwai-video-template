@@ -71,6 +71,7 @@ import { draftCheck } from './data/draft-check';
 import { personalizationPart1 } from './data/personalization-part1';
 import { personalizationPart2 } from './data/personalization-part2';
 import { geminiPersonalIntelligence } from './data/gemini-personal-intelligence';
+import { geminiInMeet } from './data/gemini-in-meet';
 import { chatGPTCustomInstructions } from './data/chatgpt-custom-instructions';
 import { claudeInstructions } from './data/claude-instructions';
 import { copilotInstructions } from './data/copilot-instructions';
@@ -833,6 +834,16 @@ export const RemotionRoot: React.FC = () => {
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={geminiPersonalIntelligence}
+      />
+      <Composition
+        id="GeminiInMeet"
+        component={Video}
+        durationInFrames={calculateTotalFrames(geminiInMeet.scenes)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+        schema={videoDataSchema}
+        defaultProps={geminiInMeet}
       />
       <Composition
         id="ChatGPTCustomInstructions"

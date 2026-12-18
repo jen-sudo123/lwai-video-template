@@ -1,6 +1,6 @@
 import React from 'react';
 import { Img } from 'remotion';
-import { BACK, IN_OUT, OUT, enter, prog } from './motion';
+import { BACK, IN_OUT, OUT, enter, prog, typed } from './motion';
 import { INK, LIME, LINE, MUTED } from './theme';
 
 // Part of the LWAI demo kit — see src/kit/README.md.
@@ -18,6 +18,8 @@ export type AppWindowCur = { at: number; x: number; y: number; click?: boolean; 
 // lines (ringStyle 'line' only): text rows {x, y = row bottom, w}; the underline runs along them in reading order over `dur` s
 export type AppWindowRing = { at: number; until?: number; x: number; y: number; w: number; h: number; spot?: boolean; lines?: { x: number; y: number; w: number }[]; dur?: number };
 export type AppWindowStep = { at: number; text: string };
+// Text typed into a box on the screenshot (covers what's under it with bg). dur = typing time in seconds.
+export type AppWindowTyping = { at: number; until?: number; dur?: number; x: number; y: number; w: number; h: number; text: string; size?: number; color?: string; bg?: string };
 
 export const lerpKeys = <T extends { at: number; dur?: number }>(
   t: number,
@@ -52,6 +54,10 @@ export const AppWindow: React.FC<{
   // Extra content drawn on the screenshot, in its pixel coordinates (moves with the camera).
   overlay?: React.ReactNode;
   imgW?: number;
+  // Clean cut from a previous screenshot: no window entrance, the image crossfades from fromSrc (0.5s).
+  noEntrance?: boolean;
+  typing?: AppWindowTyping[];
+  fromSrc?: string;
   imgH?: number;
   numbered?: boolean | 'dot'; // false = plain caption, 'dot' = caption with a small lime dot instead of the STEP badge
   ringStyle?: 'box' | 'line';
@@ -62,7 +68,7 @@ export const AppWindow: React.FC<{
   stepStart?: number;
   /** Same as overlay (ChatGPTImagesDeck passes its layers as children). */
   children?: React.ReactNode;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset: stepOffsetProp = 0, stepStart, children }) => {
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset: stepOffsetProp = 0, stepStart, children, noEntrance = false, fromSrc, typing = [] }) => {
   const badge = stepBadge ?? stepTag;
   const stepOffset = stepStart != null ? stepStart - 1 : stepOffsetProp;
   const IMG_W = imgW;
@@ -77,7 +83,8 @@ export const AppWindow: React.FC<{
   let ty = vh / 2 - c.y * S;
   tx = Math.min(0, Math.max(vw - IMG_W * S, tx));
   ty = Math.min(0, Math.max(vh - IMG_H * S, ty));
-  const winIn = prog(t, start, 0.7, OUT);
+  const winIn = noEntrance ? 1 : prog(t, start, 0.7, OUT);
+  const imgIn = fromSrc ? prog(t, start, 0.5) : 1;
 
   // cursor
   const cur = cursor.length ? lerpKeys(t, cursor, { x: cursor[0].x, y: cursor[0].y }, ['x', 'y'], 0.8) : null;
@@ -114,10 +121,22 @@ export const AppWindow: React.FC<{
           </div>
         </div>
         <div style={{ position: 'relative', width: vw, height: vh, overflow: 'hidden' }}>
-          <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
+          {fromSrc && imgIn < 1 && <Img src={fromSrc} style={{ position: 'absolute', left: 0, top: 0, width: vw, height: vh, display: 'block' }} />}
+          <div style={{ position: 'absolute', left: 0, top: 0, width: IMG_W, height: IMG_H, transformOrigin: '0 0', opacity: imgIn, transform: `translate(${tx}px, ${ty}px) scale(${S})` }}>
             <Img src={src} style={{ width: IMG_W, height: IMG_H, display: 'block' }} />
             {overlay}
             {children}
+            {typing.map((ty, i) => {
+              if (t < ty.at || (ty.until !== undefined && t >= ty.until)) return null;
+              const shown = typed(t, ty.at, ty.text, ty.dur ?? ty.text.length * 0.045);
+              const caret = Math.floor((t - ty.at) * 2) % 2 === 0;
+              return (
+                <div key={'ty' + i} style={{ position: 'absolute', left: ty.x, top: ty.y, width: ty.w, height: ty.h, background: ty.bg ?? '#101010', display: 'flex', alignItems: 'center', fontFamily: 'Public Sans', fontSize: ty.size ?? 16, color: ty.color ?? '#E3E3E3', whiteSpace: 'nowrap', overflow: 'hidden' }}>
+                  {shown}
+                  <span style={{ display: 'inline-block', width: 1.5, height: (ty.size ?? 16) * 1.2, marginLeft: 1, background: ty.color ?? '#E3E3E3', opacity: caret ? 1 : 0 }} />
+                </div>
+              );
+            })}
             {rings.map((r, i) => {
               const a = prog(t, r.at, 0.45, BACK) * (r.until ? 1 - prog(t, r.until, 0.4) : 1);
               if (a <= 0) return null;
