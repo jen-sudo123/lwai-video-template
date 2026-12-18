@@ -110,6 +110,7 @@ import { ClaudeDesignProposal, CLAUDE_DESIGN_PROPOSAL_DURATION_S, CLAUDE_DESIGN_
 import { LovableDemo, LOVABLE_DEMO_DURATION_S, LOVABLE_DEMO_TITLE_FRAMES } from './compositions/LovableDemo';
 import { ClaudeMotion, CLAUDE_MOTION_DURATION_S, CLAUDE_MOTION_TITLE_FRAMES } from './compositions/ClaudeMotion';
 import { AiStrategy, AI_STRATEGY_DURATION_S, AI_STRATEGY_TITLE_FRAMES } from './compositions/AiStrategy';
+import { AiNativeOrg, AI_NATIVE_ORG_DURATION_S, AI_NATIVE_ORG_TITLE_FRAMES } from './compositions/AiNativeOrg';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -928,6 +929,9 @@ export const RemotionRoot: React.FC = () => {
         id="AiStrategy"
         component={AiStrategy}
         durationInFrames={AI_STRATEGY_TITLE_FRAMES + Math.ceil(AI_STRATEGY_DURATION_S * layout.fps)}
+        id="AiNativeOrg"
+        component={AiNativeOrg}
+        durationInFrames={AI_NATIVE_ORG_TITLE_FRAMES + Math.ceil(AI_NATIVE_ORG_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
