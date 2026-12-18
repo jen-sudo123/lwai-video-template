@@ -90,6 +90,11 @@ import { ClaudeSkills, CLAUDE_SKILLS_DURATION_S, CLAUDE_SKILLS_TITLE_FRAMES } fr
 import { ChatGPTSkills, CHATGPT_SKILLS_DURATION_S, CHATGPT_SKILLS_TITLE_FRAMES } from './compositions/ChatGPTSkills';
 import { CopilotAgents, COPILOT_AGENTS_DURATION_S, COPILOT_AGENTS_TITLE_FRAMES } from './compositions/CopilotAgents';
 import { ChatGPTProjects, CHATGPT_PROJECTS_DURATION_S, CHATGPT_PROJECTS_TITLE_FRAMES } from './compositions/ChatGPTProjects';
+import {
+  ClaudeScheduledTasks,
+  CLAUDE_SCHEDULED_TASKS_DURATION_S,
+  CLAUDE_SCHEDULED_TASKS_TITLE_FRAMES,
+} from './compositions/ClaudeScheduledTasks';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -874,6 +879,9 @@ export const RemotionRoot: React.FC = () => {
         id="GeminiSkills"
         component={GeminiSkills}
         durationInFrames={GEMINI_SKILLS_TITLE_FRAMES + Math.ceil(GEMINI_SKILLS_DURATION_S * layout.fps)}
+        id="ClaudeScheduledTasks"
+        component={ClaudeScheduledTasks}
+        durationInFrames={CLAUDE_SCHEDULED_TASKS_TITLE_FRAMES + Math.ceil(CLAUDE_SCHEDULED_TASKS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
