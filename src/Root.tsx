@@ -133,6 +133,7 @@ import { AdvancedModelsIntro, ADVANCED_MODELS_INTRO_DURATION_S, ADVANCED_MODELS_
 import { AiVoiceDictation, AI_VOICE_DICTATION_DURATION_S, AI_VOICE_DICTATION_TITLE_FRAMES } from './compositions/AiVoiceDictation';
 import { CopilotFileUpload, COPILOT_FILE_UPLOAD_DURATION_S, COPILOT_FILE_UPLOAD_TITLE_FRAMES } from './compositions/CopilotFileUpload';
 import { MindsetShifts, MINDSET_SHIFTS_DURATION_S, MINDSET_SHIFTS_TITLE_FRAMES } from './compositions/MindsetShifts';
+import { DesigningWorkflow, DESIGNING_WORKFLOW_DURATION_S, DESIGNING_WORKFLOW_TITLE_FRAMES } from './compositions/DesigningWorkflow';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1012,6 +1013,9 @@ export const RemotionRoot: React.FC = () => {
         id="MindsetShifts"
         component={MindsetShifts}
         durationInFrames={MINDSET_SHIFTS_TITLE_FRAMES + Math.ceil(MINDSET_SHIFTS_DURATION_S * layout.fps)}
+        id="DesigningWorkflow"
+        component={DesigningWorkflow}
+        durationInFrames={DESIGNING_WORKFLOW_TITLE_FRAMES + Math.ceil(DESIGNING_WORKFLOW_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
