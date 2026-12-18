@@ -19,9 +19,6 @@ import { VideoData } from '../scenes/types';
 export const copilotVoice: VideoData = {
   audioSrc: 'audio/copilot-voice-intro.wav',
   clipSrc: 'video/copilot-voice.mp4',
-  avatarSrc: 'video/avatar-copilot-voice.mp4',
-  avatarStartFrame: 0,
-  avatarHideRanges: [{ from: 2580, to: 4035 }],
   scenes: [
     {
       layout: 'title-card-green',

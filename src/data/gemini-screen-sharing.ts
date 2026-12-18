@@ -19,17 +19,6 @@ import { VideoData } from '../scenes/types';
 //  9  practical notes                         | 145.76    |   665
 
 export const geminiScreenSharing: VideoData = {
-  avatarSrc: 'avatar-gemini-screen-sharing.mp4',
-  avatarStartFrame: 90,
-  // Hide the avatar while the narration is quoting Gemini's spoken answer, not the host:
-  //  - 71.76s-81.56s: "I see the lead with AI website..." (describing the screen)
-  //  - 95.00s-103.16s: "The main message is that this site offers..." (first-visit takeaway)
-  //  - 113.80s-122.08s: "To immediately grab executive attention..." (improvement suggestion)
-  avatarHideRanges: [
-    { from: 2243, to: 2537 },
-    { from: 2940, to: 3185 },
-    { from: 3504, to: 3752 },
-  ],
   clipSrc: 'video/gemini-screen-sharing.mp4',
   clipStartFrame: 90,
   clipMuted: false,

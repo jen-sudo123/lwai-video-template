@@ -24,7 +24,6 @@ import { VideoData } from '../scenes/types';
 export const chatGPTInPowerPoint: VideoData = {
   audioSrc: 'audio/chatgpt-in-powerpoint.mp3',
   clipSrc: 'video/chatgpt-in-powerpoint.mp4',
-  avatarSrc: 'video/chatgpt-in-powerpoint-avatar.mp4',
   scenes: [
     // 1 — Title card (0:00 → 0:01.43)
     {
@@ -103,7 +102,6 @@ export const chatGPTInPowerPoint: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/chatgpt-in-powerpoint.mp4',
       videoStartTime: 85.67,
-      avatarPosition: 'bottom-left',
       durationInFrames: 292,
     },
 
@@ -117,7 +115,6 @@ export const chatGPTInPowerPoint: VideoData = {
       layout: 'video-clip',
       videoSrc: 'video/chatgpt-in-powerpoint.mp4',
       videoStartTime: 95.40,
-      avatarPosition: 'bottom-left',
       durationInFrames: 887,
     },
 

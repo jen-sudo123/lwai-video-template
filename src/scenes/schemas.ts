@@ -120,7 +120,6 @@ const labelTitleBody = z.object({
   })).optional(),
   imageZoomNoEntry: z.boolean().optional(),
   imageSwaps: z.array(z.object({ from: z.number(), src: z.string() })).optional(),
-  hideAvatar: z.boolean().optional(),
   hideLogo: z.boolean().optional(),
   imageFullScreen: z.boolean().optional(),
   bodyRight: z.boolean().optional(),
@@ -694,19 +693,11 @@ export const sceneSchema = z.discriminatedUnion('layout', [
     flawLabel: z.string().optional(),
     durationInFrames: z.number(),
   }),
-]).and(
-  // Fields any scene can carry; Video.tsx reads them for the avatar overlay.
-  z.object({
-    avatarPosition: z.enum(['top-right', 'bottom-left', 'top-left', 'bottom-right']).optional(),
-    hideAvatar: z.boolean().optional(),
-  }),
-);
+]);
 
 export const videoDataSchema = z.object({
   audioSrc: z.string().optional(),
   audioStartFrame: z.number().optional(),
-  avatarSrc: z.string().optional(),
-  avatarStartFrame: z.number().optional(),
   clipSrc: z.string().optional(),
   clipStartFrame: z.number().optional(),
   clipMuted: z.boolean().optional(),

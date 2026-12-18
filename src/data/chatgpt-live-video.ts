@@ -34,8 +34,6 @@ import { VideoData } from '../scenes/types';
 
 export const chatgptLiveVideo: VideoData = {
   audioSrc: 'audio/chatgpt-live-video-padded.mp3',
-  avatarSrc: 'avatar-chatgpt-live-video.mp4',
-  avatarStartFrame: 0,
   scenes: [
     {
       layout: 'title-card-green',

@@ -36,8 +36,6 @@ import { VideoData } from '../scenes/types';
 export const copilotAgents: VideoData = {
   audioSrc: 'audio/copilot-agents-original.mp3',
   clipSrc: 'video/copilot-agents.mp4',
-  avatarSrc: 'video/avatar-copilot-agents.mp4',
-  avatarStartFrame: 0,
   scenes: [
     {
       layout: 'title-card-green',
@@ -232,7 +230,6 @@ export const copilotAgents: VideoData = {
       videoSrc: 'video/copilot-agents.mp4',
       videoStartTime: 195.32,
       overlayPosition: 'top',
-      avatarPosition: 'bottom-left',
       label: 'CREATE THE AGENT',
       title: "Click Create when you're\nsatisfied with the result",
       body: ['Starts private by default —\nsharing options depend on admin policy'],

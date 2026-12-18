@@ -20,7 +20,6 @@ import { VideoData } from '../scenes/types';
 
 export const copilotNotebook: VideoData = {
   audioSrc: 'audio/copilot-notebook.mp3',
-  avatarSrc: 'videos/copilot-notebook-avatar.mp4',
   scenes: [
     // 1 — Title card (0.00–3.00s)
     {

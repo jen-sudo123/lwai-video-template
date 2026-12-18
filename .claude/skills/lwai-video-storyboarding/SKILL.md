@@ -16,7 +16,7 @@ This skill combines two workflows:
 
 It is designed for this repository:
 
-- `videos/<Video Name>/00-source/` stores source script, voiceover, transcript, and avatar footage
+- `videos/<Video Name>/00-source/` stores source script, voiceover and transcript
 - `videos/<Video Name>/01-brief/` stores the planning brief and storyboard
 - `videos/<Video Name>/02-assets/` stores screenshots, stills, AI generations, and supporting media
 - `videos/<Video Name>/03-project/` stores the Remotion scene data file
@@ -186,7 +186,6 @@ Asset categories for this project:
 - stock footage
 - AI-generated stills
 - AI-generated video clips
-- avatar footage
 - voiceover
 - sound effects
 

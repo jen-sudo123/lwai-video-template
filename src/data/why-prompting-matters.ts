@@ -33,7 +33,6 @@ import { VideoData } from '../scenes/types';
 
 export const whyPromptingMatters: VideoData = {
   audioSrc: 'audio/why-prompting-matters.wav',
-  avatarSrc: 'avatar-why-prompting.mp4',
   scenes: [
     // 1 — Title card (silent hold, 1s)
     {

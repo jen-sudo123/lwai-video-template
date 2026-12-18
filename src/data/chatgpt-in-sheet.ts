@@ -22,7 +22,6 @@ import { VideoData } from '../scenes/types';
 export const chatGPTInSheet: VideoData = {
   audioSrc: 'audio/chatgpt-in-sheet.mp3',
   clipSrc: 'video/chatgpt-in-sheet.mp4',
-  avatarSrc: 'avatar-chatgpt-sheet.mp4',
   scenes: [
     // 1 — Title card (0:00 → 0:03.00)
     {
@@ -165,7 +164,6 @@ export const chatGPTInSheet: VideoData = {
       ],
       bodyTimings: [0, 186, 358],
       overlayPosition: 'top-right',
-      hideAvatar: true,
       durationInFrames: 786,
     },
 

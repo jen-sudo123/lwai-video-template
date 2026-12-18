@@ -22,7 +22,6 @@ import { VideoData } from '../scenes/types';
 
 export const fewShotPrompting: VideoData = {
   audioSrc: 'audio/few-shot-prompting.mp3',
-  avatarSrc: 'avatar.mp4',
   scenes: [
     // 1 — Title (silent intro 00:00 → 00:02.60)
     {

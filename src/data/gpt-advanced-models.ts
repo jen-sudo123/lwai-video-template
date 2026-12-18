@@ -8,12 +8,8 @@ export const gptAdvancedModels: VideoData = {
     // then resume main VO with no drift (nothing skipped).
     { cutFrame: 4858, resumeFrame: 5774, src: 'audio/gpt6-astra-update.mp3' },
   ],
-  avatarSrc: 'video/gpt-advanced-models-avatar.mp4',
-  avatarStartFrame: 0,
   // Avatar pauses in lockstep with the main VO during the GPT-6 Astra insert
   // above, so it doesn't drift out of sync once the main VO resumes.
-  avatarCutFrame: 4858,
-  avatarResumeFrame: 5774,
   scenes: [
     // 00:00 - title card (pre-VO)
     {
@@ -160,7 +156,7 @@ export const gptAdvancedModels: VideoData = {
 
     // NEWS UPDATE INSERT (composition frame 4858 -> 5774) - separate clip
     // audio/gpt6-astra-update.mp3 (30.51s, no silence pad), main VO paused via
-    // audioInserts/avatarCutFrame above and resumes exactly where it left off.
+    // audioInserts above and resumes exactly where it left off.
     // VO: "Also GPT-6 Astra, a new flagship model that launched in limited
     //      preview on September 3rd, 2026, with broader rollout the next day.
     //      OpenAI is positioning it as a major step up in computer use,

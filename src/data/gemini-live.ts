@@ -19,9 +19,6 @@ import { VideoData } from '../scenes/types';
 
 export const geminiLive: VideoData = {
   audioSrc: 'audio/gemini-live-intro.wav',
-  avatarSrc: 'avatar-gemini-live.mp4',
-  avatarStartFrame: 90,
-  avatarHideRanges: [{ from: 2193, to: 2718 }, { from: 2997, to: 3368 }],
   clipSrc: 'video/gemini-live.mp4',
   scenes: [
     {

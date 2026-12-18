@@ -8,7 +8,7 @@ Each video is a composition: a data file `src/data/<name>.ts` exporting a `Video
 | Path | What |
 |---|---|
 | `src/scenes/` | Scene components. Props in `types.ts`, Zod schemas in `schemas.ts`, router in `SceneRenderer.tsx` |
-| `src/Video.tsx` | Composition entry (audio, continuous `clipSrc` background, avatar, zoom) |
+| `src/Video.tsx` | Composition entry (audio, continuous `clipSrc` background, zoom) |
 | `src/compositions/` | Custom one-off composition components (AiFluency, AdvancedModelsChatGPT, ClaudeSkills, ...) |
 | `src/kit/` | Demo kit for custom compositions: timing helpers, animated `AppWindow` for screenshots, icons, UI mocks. See `src/kit/README.md` |
 | `src/tokens.ts` | Design tokens: `safeMargin: 80`, `lime500: #66C61C`, `titleGreen: #4a7c2f` |
@@ -40,7 +40,7 @@ A missing-asset render error almost always means the pull was skipped.
 
 1. Raw assets arrive in `gdrive:dumping/` (locally: `../dumping/`). Pull with `rclone copy gdrive:dumping dumping`.
 2. Organize into `public/<video-name>/` (`video/`, `images/`, `audio/`). Data files reference paths relative to `public/`
-   (`clipSrc: 'video/<name>/<name>.mp4'`, `avatarSrc: '<name>/avatar.mp4'`).
+   (`clipSrc: 'video/<name>/<name>.mp4'`, `audioSrc: 'audio/<name>.mp3'`).
 3. Create `src/data/<name>.ts`, register in `src/Root.tsx`. **Check for composition-ID and filename collisions first**
    (e.g. `AiSkills` vs the old `Skills`).
 4. Check your own work with CLI stills across scenes (Studio isn't available in cloud sessions):
@@ -121,7 +121,7 @@ its style log so each video differs from the last ones (brand rules stay fixed).
 - `title-card-green` is ONLY for the opening card. Section headings mid-video use white `big-statement` (hero, kinetic).
 - No bare em-dashes in on-screen text — replace ` — ` with `, ` or a space.
 - `@remotion/media` is NOT installed. Use `OffthreadVideo` from `remotion` (`Video` doesn't render visibly).
-- Avatar overlay: outside `<Series>` in `Video.tsx`, top-right, `top: 20, right: 20`, 150px circle, `muted`.
+- No presenter avatar overlay: it was retired as a standard in Dec 2026 and removed from the template. Don't add one back.
 
 ## Scene gotchas
 

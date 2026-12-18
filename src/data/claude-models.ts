@@ -34,7 +34,6 @@ import { VideoData } from '../scenes/types';
 
 export const claudeModels: VideoData = {
   audioSrc: 'audio/claude-models.mp3',
-  avatarSrc: 'avatar-claude-models.mp4',
   scenes: [
     // ── 00:00.00 → 00:02.04  title card (pre-VO silence) ──────────────
     {

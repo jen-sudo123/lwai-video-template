@@ -3,7 +3,6 @@ import { VideoData } from '../scenes/types';
 // ChatGPT Tasks — Tutorial / demo video
 // Audio: audio/chatgpt-tasks.mp3 — raw narration extracted from source recording, 262.34s, no silence pad.
 // Video: video/chatgpt-tasks.mp4 — screen recording with embedded narration (same recording as audio).
-// Avatar: video/chatgpt-tasks-avatar.mp4 — HeyGen "Ava" presenter recording, 262.36s (matches full runtime, no loop needed).
 // Scenes aligned to whisper-extracted segment timestamps.
 //
 //  scene                                        | start (s)  | end (s)   | dur (frames @30fps)
@@ -26,8 +25,6 @@ import { VideoData } from '../scenes/types';
 export const chatGPTTasks: VideoData = {
   audioSrc: 'audio/chatgpt-tasks.mp3',
   clipSrc: 'video/chatgpt-tasks.mp4',
-  avatarSrc: 'video/chatgpt-tasks-avatar.mp4',
-  avatarStartFrame: 0,
   scenes: [
     // 1 — Title card (0:00 → 0:03.00)
     {

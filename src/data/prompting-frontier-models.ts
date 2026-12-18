@@ -38,7 +38,6 @@ import { promptingFrontierModelsCaptions } from './prompting-frontier-models-cap
 
 export const promptingFrontierModels: VideoData = {
   audioSrc: 'audio/Prompt with advanced models.wav',
-  avatarSrc: 'avatar-prompting-frontier.mp4',
   scenes: [
 
     // — title card (0→44)

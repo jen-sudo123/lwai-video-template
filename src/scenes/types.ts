@@ -3,13 +3,7 @@
 
 export type AnimationMode = 'kinetic' | 'fade' | 'auto';
 
-// Fields any scene can carry; Video.tsx reads them for the avatar overlay.
-export type SceneCommon = {
-  avatarPosition?: 'top-right' | 'bottom-left' | 'top-left' | 'bottom-right';
-  hideAvatar?: boolean;
-};
-
-export type Scene = SceneCommon & (
+export type Scene = (
   | {
       layout: 'large-label-body-split';
       bigLabel: string;
@@ -164,8 +158,6 @@ export type Scene = SceneCommon & (
       imageZoomNoEntry?: boolean;
       // Crossfade the single image to another src at a scene-local frame (e.g. move a highlight).
       imageSwaps?: Array<{ from: number; src: string }>;
-      // Hide the persistent avatar overlay for this scene.
-      hideAvatar?: boolean;
       // Hide the LogoFooter for this scene.
       hideLogo?: boolean;
       // bodyRight only: crossfade lit/dim between left title and right cards.
@@ -737,7 +729,7 @@ export type VideoData = {
   // Cut the main audioSrc at each cutFrame and resume at resumeFrame, playing a
   // separate clip (e.g. a news-update VO) in the gap. By default the main track
   // just pauses and resumes from exactly where it left off (no drift, no content
-  // lost — same pattern as avatarCutFrame). Set skipFrames to also discard that
+  // lost — same idea as cutting a clip and resuming it). Set skipFrames to also discard that
   // many frames of the ORIGINAL track's own content (a true cut-and-replace,
   // rather than a pause) — e.g. when the insert clip replaces a VO passage
   // outright instead of just standing in for a pause. Sort order doesn't matter;
@@ -749,9 +741,6 @@ export type VideoData = {
     from?: number; // composition frame the insert clip starts. Defaults to cutFrame.
     skipFrames?: number;
   }>;
-  // Optional presenter avatar video path under /public/ — renders as a circular overlay.
-  avatarSrc?: string;
-  avatarStartFrame?: number;
   // Optional continuous background video (e.g. screen recording) that plays behind all scenes.
   // When set, video-clip scenes only render their text overlay — the video layer is shared.
   clipSrc?: string;
@@ -762,20 +751,6 @@ export type VideoData = {
     frame: number;
     word: string;
   }>;
-  // Animate the avatar overlay between corner and center positions.
-  // Each keyframe is when that state begins transitioning; transitions take 30 frames.
-  avatarKeyframes?: Array<{
-    frame: number;
-    /** corner = top-right small; center = large centered; right-column = large, centered in right 54% */
-    position: 'corner' | 'center' | 'right-column';
-    size?: number;
-  }>;
-  // Absolute frame ranges where the avatar overlay should be hidden.
-  avatarHideRanges?: Array<{ from: number; to: number }>;
-  // Cut the avatar at this composition frame and resume at avatarResumeFrame,
-  // picking up the avatar video from exactly where it left off (no drift).
-  avatarCutFrame?: number;
-  avatarResumeFrame?: number;
   // Word-level captions for karaoke-style subtitle overlay.
   captions?: import('../CaptionOverlay').WordCaption[];
 };
