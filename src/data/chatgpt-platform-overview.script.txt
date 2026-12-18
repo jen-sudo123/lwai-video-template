@@ -1,0 +1,63 @@
+ChatGPT is no longer just the AI chatbot everyone has heard of. It's becoming a workspace for how leaders write, research, analyze, automate... and get work done.
+
+[pause] Let's start with the key features.
+
+[short pause] Search pulls up-to-date information from the web.
+
+[short pause] Deep Research goes further. It brings together multiple sources into a structured report, with citations.
+
+[short pause] Voice lets you speak naturally with ChatGPT. And on mobile, eligible subscribers can also share live video and their screen.
+
+[short pause] Image generation creates and edits mockups, diagrams, posters and other visuals, with strong text rendering and instruction following.
+
+[short pause] Projects organize your chats, files and instructions around ongoing work.
+
+[short pause] Skills define how to carry out a recurring task, so ChatGPT follows the same workflow across conversations.
+
+[short pause] Apps connect ChatGPT to services like Google Drive, Microsoft 365, Slack and GitHub, using only the permissions you grant.
+
+[short pause] And Plugins bring these capabilities together. A plugin can contain skills, apps, or both. What's available depends on your plan and workspace settings.
+
+[pause] For larger tasks, ChatGPT can go beyond answering questions. It can research, analyze information, browse websites, and work across your connected apps and files... then produce finished documents, spreadsheets, presentations, reports, and even websites.
+
+[short pause] Along the way, you can follow its progress, answer its questions, redirect it, and approve important actions when needed.
+
+[short pause] And it all happens in the same conversation. You no longer need to switch to a separate Work mode for more complex tasks.
+
+[short pause] For software development, Codex gives you a dedicated environment to write, review, debug and ship code.
+
+[pause] Next, the models.
+
+[short pause] Which models and thinking settings you get depends on your plan and workspace settings.
+
+[short pause] Instant gives fast responses for straightforward tasks.
+
+[short pause] Medium, High and Extra High give the model more time to reason, for tasks with several connected steps or competing constraints.
+
+[short pause] And Pro models are designed for especially demanding work.
+
+[short pause] ChatGPT can switch to a higher reasoning level on its own when a task needs it. Or, depending on your plan, you can pick the model and thinking level yourself.
+
+[short pause] The key is to match the reasoning effort to the complexity of the task. You don't always need the most advanced option.
+
+[pause] Now, a word on privacy.
+
+[short pause] On personal plans, you can manage your model training and data-sharing preferences in Settings.
+
+[short pause] On Business, Enterprise and Edu, OpenAI does not use your organization's data to train its models by default.
+
+[short pause] Whatever your plan... follow your organization's data policies, connect only the apps you trust, and always verify important outputs.
+
+[pause] Finally, plans and pricing.
+
+[short pause] Free covers everyday chat and search, with limited access to additional tools.
+
+[short pause] Go raises usage limits for everyday tasks.
+
+[short pause] Plus expands access to advanced reasoning and tools for more complex work.
+
+[short pause] Pro is built for heavier use, with higher usage limits and access to more advanced models.
+
+[short pause] Business and Enterprise support organizational use, with shared workspaces, administration, security and governance controls. Business also offers different seat types, for people with different usage needs.
+
+[short pause] Plans, pricing and model access change often... so check the official ChatGPT pricing page for the latest details.
