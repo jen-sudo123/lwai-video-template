@@ -11,6 +11,7 @@ import { INK, LIME, LINE, MUTED } from './theme';
 //            rot (degrees) tilts the box around its centre, for elements drawn at an angle
 //   steps  — {at, text}: "STEP n" caption under the window (numbered={false} drops the STEP badge)
 //   ringStyle — 'box' (default): lime outline · 'line': a lime underline that runs left to right under the target
+//   overlay — optional extra layer positioned in screenshot pixels (moves with the camera), under rings and cursor
 // All coordinates are in the screenshot's own pixels (imgW x imgH); all times are seconds on the same
 // clock as `t` (composition VO seconds, or scene-local seconds when used from a data file).
 
