@@ -19,7 +19,7 @@ import { chatGPTInExcel } from './data/chatgpt-in-excel';
 import { chatGPTInSheet } from './data/chatgpt-in-sheet';
 import { geminiInSheet } from './data/gemini-in-sheet';
 import { chatGPTImage } from './data/chatgpt-image';
-import { geminiInSlides } from './data/gemini-in-slides';
+import { GeminiPresentations, GEMINI_PRESENTATIONS_FRAMES } from './compositions/GeminiPresentations';
 import { gemini } from './data/gemini';
 import { geminiV2 } from './data/gemini-v2';
 import { aiVideoIntro } from './data/ai-video-intro';
@@ -343,14 +343,12 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={chatGPTImage}
       />
       <Composition
-        id="GeminiInSlides"
-        component={Video}
-        durationInFrames={calculateTotalFrames(geminiInSlides.scenes)}
+        id="GeminiPresentations"
+        component={GeminiPresentations}
+        durationInFrames={GEMINI_PRESENTATIONS_FRAMES}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={geminiInSlides}
       />
       <Composition
         id="Gemini"
