@@ -56,7 +56,10 @@ export const AppWindow: React.FC<{
   numbered?: boolean | 'dot'; // false = plain caption, 'dot' = caption with a small lime dot instead of the STEP badge
   ringStyle?: 'box' | 'line';
   stepOffset?: number; // continue STEP numbering from a previous window (STEP n = offset + index + 1)
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset = 0 }) => {
+  /** Older name for stepBadge (ChatGPTSlides / ClaudeSlides); '' hides the badge. */
+  stepTag?: string;
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset = 0 }) => {
+  const badge = stepBadge ?? stepTag;
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;
@@ -199,10 +202,10 @@ export const AppWindow: React.FC<{
             ...enter(t, step.at, { dur: 0.45, y: 12 }),
           }}
         >
-          <div style={{ fontFamily: 'Public Sans', color: INK, display: 'flex', alignItems: 'center', gap: 16, padding: numbered === false ? '12px 28px' : '12px 26px 12px 14px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
-            {numbered === true && stepBadge !== '' && (
+          <div style={{ fontFamily: 'Public Sans', color: INK, display: 'flex', alignItems: 'center', gap: 16, padding: numbered === false ? '12px 28px' : stepTag === '' ? '12px 26px' : '12px 26px 12px 14px', borderRadius: 999, background: '#fff', border: `2px solid ${LINE}`, fontSize: 28, fontWeight: 500 }}>
+            {numbered === true && badge !== '' && (
               <span style={{ background: LIME, color: '#fff', borderRadius: 999, padding: '4px 14px', fontSize: 18, fontWeight: 700, letterSpacing: '.1em' }}>
-                {stepBadge ?? `STEP ${stepOffset + stepIdx + 1}`}
+                {badge ?? `STEP ${stepOffset + stepIdx + 1}`}
               </span>
             )}
             {numbered === 'dot' && (
