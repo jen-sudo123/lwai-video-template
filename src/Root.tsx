@@ -23,7 +23,6 @@ import { geminiInSlides } from './data/gemini-in-slides';
 import { gemini } from './data/gemini';
 import { geminiV2 } from './data/gemini-v2';
 import { aiVideoIntro } from './data/ai-video-intro';
-import { geminiModels } from './data/gemini-models';
 import { claudeModels } from './data/claude-models';
 import { claudeModelsV2 } from './data/claude-models-v2';
 import { copilotModelPicker } from './data/copilot-model-picker';
@@ -89,6 +88,7 @@ import { GeminiSkills, GEMINI_SKILLS_DURATION_S, GEMINI_SKILLS_TITLE_FRAMES } fr
 import { ChatGPTSites, CHATGPT_SITES_DURATION_S, CHATGPT_SITES_TITLE_FRAMES } from './compositions/ChatGPTSites';
 import { ClaudeSlides, CLAUDE_SLIDES_DURATION_S, CLAUDE_SLIDES_TITLE_FRAMES } from './compositions/ClaudeSlides';
 import { ChatGPTSlides, CHATGPT_SLIDES_DURATION_S, CHATGPT_SLIDES_TITLE_FRAMES } from './compositions/ChatGPTSlides';
+import { GeminiModels, GEMINI_MODELS_DURATION_S, GEMINI_MODELS_TITLE_FRAMES } from './compositions/GeminiModels';
 import { ClaudeSkills, CLAUDE_SKILLS_DURATION_S, CLAUDE_SKILLS_TITLE_FRAMES } from './compositions/ClaudeSkills';
 import { ChatGPTSkills, CHATGPT_SKILLS_DURATION_S, CHATGPT_SKILLS_TITLE_FRAMES } from './compositions/ChatGPTSkills';
 import { CopilotAgents, COPILOT_AGENTS_DURATION_S, COPILOT_AGENTS_TITLE_FRAMES } from './compositions/CopilotAgents';
@@ -363,13 +363,11 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition
         id="GeminiModels"
-        component={Video}
-        durationInFrames={calculateTotalFrames(geminiModels.scenes)}
+        component={GeminiModels}
+        durationInFrames={GEMINI_MODELS_TITLE_FRAMES + Math.ceil(GEMINI_MODELS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
-        schema={videoDataSchema}
-        defaultProps={geminiModels}
       />
       <Composition
         id="GeminiLive"
