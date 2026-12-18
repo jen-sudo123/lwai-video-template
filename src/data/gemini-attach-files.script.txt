@@ -1,0 +1,27 @@
+Most real work starts with something messy... a page of handwritten notes, a screenshot, a rough document, or a voice recording.
+
+[pause] In Gemini, you can attach those materials directly and use them as your starting point. So you build on your ideas without retyping your notes or cleaning them up first.
+
+[pause] In this demo, I'll use a photo of handwritten notes to brainstorm new indicators for an AI fluency matrix.
+
+[pause] Here's the page I'm working with. It has some early ideas for what AI fluency looks like at different levels, and I want to turn those rough notes into more specific indicators.
+
+[pause] I open the Gemini app on my phone and tap the plus button next to the prompt box. I choose Camera to take a photo of the page. If I've already taken the photo, I choose Photos instead.
+
+[short pause] The same menu lets me attach something from Files, Drive, or Notebooks. On an iPhone, some of these may be under More Uploads. Google Drive works on both iPhone and Android... though on a work or school account, access depends on your organization's settings.
+
+[pause] On a computer, open the Gemini web app, click the plus button, and choose Upload files to attach a photo from your computer. If the photo is already in Google Drive, choose Add from Drive.
+
+[pause] Before I ask Gemini for new ideas, I want to check how it read my handwriting. So I ask it to transcribe the notes in order, keep my original wording, and mark anything it can't read as unclear. No suggestions yet.
+
+[short pause] I compare the transcription with the page and fix anything Gemini misread or missed. Once the notes are accurate enough to work from, I ask Gemini to build on them.
+
+[pause] In the same chat, I ask for two more indicators for each fluency level... each with one observable behavior I could use to assess it. And I ask Gemini to label its suggestions, so I can tell them apart from my original notes.
+
+[short pause] If I have a supporting file, like the current version of the matrix, I can attach it in the same chat and ask Gemini to use it alongside the notes. And if there's a specific chart or diagram I want it to focus on, I can attach a screenshot of just that.
+
+[pause] Gemini can work with documents, spreadsheets, photos, and recordings. Which file types you can attach, and how much you can upload, depends on your account and plan.
+
+[short pause] Before you upload a work file, check your company's policy on what you're allowed to share with Gemini. If you only need one page or chart, share just that part, and remove any sensitive details.
+
+[pause] And once the file is in, always check what Gemini picked up. Ask it to show what it can read and flag anything unclear. Then compare its response with the original... before you build on it.

@@ -126,6 +126,7 @@ import { CopilotCoworkApp, COPILOT_COWORK_APP_DURATION_S, COPILOT_COWORK_APP_TIT
 import { MultimodalAi, MULTIMODAL_AI_DURATION_S, MULTIMODAL_AI_TITLE_FRAMES } from './compositions/MultimodalAi';
 import { AiDataAnalysis, AI_DATA_ANALYSIS_DURATION_S, AI_DATA_ANALYSIS_TITLE_FRAMES } from './compositions/AiDataAnalysis';
 import { AiImageGeneration, AI_IMAGE_GEN_DURATION_S, AI_IMAGE_GEN_TITLE_FRAMES } from './compositions/AiImageGeneration';
+import { GeminiAttachFiles, GEMINI_ATTACH_DURATION_S, GEMINI_ATTACH_TITLE_FRAMES } from './compositions/GeminiAttachFiles';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1037,6 +1038,9 @@ export const RemotionRoot: React.FC = () => {
         id="AiImageGeneration"
         component={AiImageGeneration}
         durationInFrames={AI_IMAGE_GEN_TITLE_FRAMES + Math.ceil(AI_IMAGE_GEN_DURATION_S * layout.fps)}
+        id="GeminiAttachFiles"
+        component={GeminiAttachFiles}
+        durationInFrames={GEMINI_ATTACH_TITLE_FRAMES + Math.ceil(GEMINI_ATTACH_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
