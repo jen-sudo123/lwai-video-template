@@ -112,6 +112,11 @@ import { ClaudeMotion, CLAUDE_MOTION_DURATION_S, CLAUDE_MOTION_TITLE_FRAMES } fr
 import { AiStrategy, AI_STRATEGY_DURATION_S, AI_STRATEGY_TITLE_FRAMES } from './compositions/AiStrategy';
 import { AiNativeOrg, AI_NATIVE_ORG_DURATION_S, AI_NATIVE_ORG_TITLE_FRAMES } from './compositions/AiNativeOrg';
 import { AiChange, AI_CHANGE_DURATION_S, AI_CHANGE_TITLE_FRAMES } from './compositions/AiChange';
+import {
+  CopilotPersonalization,
+  COPILOT_PERSONALIZATION_DURATION_S,
+  COPILOT_PERSONALIZATION_TITLE_FRAMES,
+} from './compositions/CopilotPersonalization';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -936,6 +941,9 @@ export const RemotionRoot: React.FC = () => {
         id="AiChange"
         component={AiChange}
         durationInFrames={AI_CHANGE_TITLE_FRAMES + Math.ceil(AI_CHANGE_DURATION_S * layout.fps)}
+        id="CopilotPersonalization"
+        component={CopilotPersonalization}
+        durationInFrames={COPILOT_PERSONALIZATION_TITLE_FRAMES + Math.ceil(COPILOT_PERSONALIZATION_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
