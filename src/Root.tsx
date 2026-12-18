@@ -122,6 +122,7 @@ import { PromptingWithArtifacts, PWA_DURATION_S, PWA_TITLE_FRAMES } from './comp
 import { CodoPromptFramework, CODO_DURATION_S, CODO_TITLE_FRAMES } from './compositions/CodoPromptFramework';
 import { OverFramework, OVER_FRAMEWORK_DURATION_S, OVER_FRAMEWORK_TITLE_FRAMES } from './compositions/OverFramework';
 import { CopilotCoworkApp, COPILOT_COWORK_APP_DURATION_S, COPILOT_COWORK_APP_TITLE_FRAMES } from './compositions/CopilotCoworkApp';
+import { MultimodalAi, MULTIMODAL_AI_DURATION_S, MULTIMODAL_AI_TITLE_FRAMES } from './compositions/MultimodalAi';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -970,6 +971,9 @@ export const RemotionRoot: React.FC = () => {
         id="OverFramework"
         component={OverFramework}
         durationInFrames={OVER_FRAMEWORK_TITLE_FRAMES + Math.ceil(OVER_FRAMEWORK_DURATION_S * layout.fps)}
+        id="MultimodalAi"
+        component={MultimodalAi}
+        durationInFrames={MULTIMODAL_AI_TITLE_FRAMES + Math.ceil(MULTIMODAL_AI_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
