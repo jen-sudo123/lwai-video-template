@@ -22,7 +22,7 @@ ChatGPT is no longer just the AI chatbot everyone has heard of. It's becoming a 
 
 [short pause] Along the way, you can follow its progress, answer its questions, redirect it, and approve important actions when needed.
 
-[short pause] And it all happens in the same conversation. You no longer need to switch to a separate Work mode for more complex tasks.
+[short pause] And it all happens in the same conversation.
 
 [short pause] For software development, Codex gives you a dedicated environment to write, review, debug and ship code.
 
