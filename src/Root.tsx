@@ -119,6 +119,7 @@ import {
 } from './compositions/CopilotPersonalization';
 import { ZoomAi, ZOOM_AI_DURATION_S, ZOOM_AI_TITLE_FRAMES } from './compositions/ZoomAi';
 import { PromptingWithArtifacts, PWA_DURATION_S, PWA_TITLE_FRAMES } from './compositions/PromptingWithArtifacts';
+import { CodoPromptFramework, CODO_DURATION_S, CODO_TITLE_FRAMES } from './compositions/CodoPromptFramework';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1006,6 +1007,9 @@ export const RemotionRoot: React.FC = () => {
         id="ZoomAi"
         component={ZoomAi}
         durationInFrames={ZOOM_AI_TITLE_FRAMES + Math.ceil(ZOOM_AI_DURATION_S * layout.fps)}
+        id="CodoPromptFramework"
+        component={CodoPromptFramework}
+        durationInFrames={CODO_TITLE_FRAMES + Math.ceil(CODO_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
