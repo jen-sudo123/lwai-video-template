@@ -98,6 +98,7 @@ import {
 import { ReusableAssistants, REUSABLE_ASSISTANTS_DURATION_S, REUSABLE_ASSISTANTS_TITLE_FRAMES } from './compositions/ReusableAssistants';
 import { AiAutomation, AI_AUTOMATION_DURATION_S, AI_AUTOMATION_TITLE_FRAMES } from './compositions/AiAutomation';
 import { GeminiScheduledActions, GEMINI_SCHEDULED_DURATION_S, GEMINI_SCHEDULED_TITLE_FRAMES } from './compositions/GeminiScheduledActions';
+import { ConsensusAi, CONSENSUS_DURATION_S, CONSENSUS_TITLE_FRAMES } from './compositions/ConsensusAi';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -910,6 +911,9 @@ export const RemotionRoot: React.FC = () => {
         id="GeminiScheduledActions"
         component={GeminiScheduledActions}
         durationInFrames={GEMINI_SCHEDULED_TITLE_FRAMES + Math.ceil(GEMINI_SCHEDULED_DURATION_S * layout.fps)}
+        id="ConsensusAi"
+        component={ConsensusAi}
+        durationInFrames={CONSENSUS_TITLE_FRAMES + Math.ceil(CONSENSUS_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
