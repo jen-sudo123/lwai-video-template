@@ -97,6 +97,10 @@ Every preview the user reviews opens as a Claude artifact: a live Remotion `Play
 For screenshot walkthroughs and concept-heavy videos, build a custom composition with `src/kit` instead of
 slide scenes — `src/compositions/ClaudeSkills.tsx` is the reference. Read `src/kit/README.md` first.
 
+**Before building, pick the look with the `lwai-creative-direction` skill**: 2–3 directions as style frames, checked against
+its style log so each video differs from the last ones (brand rules stay fixed). Log the chosen direction after approval.
+Custom-composition previews: `node preview/build-custom.mjs --component … --export … --timeline … --audio … --media … --title …`.
+
 - One clock: `t` = VO seconds; every cue is the second of the word it names (from the transcript).
 - Screenshots go in `AppWindow`: zoom to what the VO names, click what it says to click, spotlight what to look at,
   STEP caption underneath. Coordinates are the screenshot's pixels — pass its real `imgW`/`imgH`, verify with stills.

@@ -26,6 +26,16 @@ import { makeScene, AppWindow, enter, markStyle, KIT_CSS } from '../kit';
 | `AppWindow.tsx` | Screenshot in a browser window with camera, cursor, rings and STEP captions (below) |
 | `icons.tsx` | `Check`, `Cross`, `FolderIcon`, `FileIcon`, `Spark`, `Toggle`, `Arrow` (animated draw-on) |
 | `mocks.tsx` | `Composer` (prompt box) and `MenuList` (dropdown) for "how to use it" concept scenes |
+| `Morph.tsx` | `Morph`: an element that glides between positions/sizes/opacity keyframes, so lists become grids and grids fold into one card |
+| `DocZoom.tsx` | `DocZoom`: a screenshot as a flat page (no browser chrome) with a camera and margin notes on leader lines; `DocCaption` |
+| `BeforeAfter.tsx` | `BeforeAfter`: two states in one frame, revealed by a sliding divider (half split or full wipe) |
+| `JourneyPath.tsx` | `JourneyPath`: a route that draws itself and arrives at each stop on its cue; labels sit away from the line |
+| `Device.tsx` | `Device`: phone or laptop in flat black line-work, with a scrolling screenshot or any children on screen |
+| `StatReveal.tsx` | `StatReveal` (one big counting number + bar + label + source) and `StatBars` (before/after comparison bars) |
+| `Words.tsx` | `Words`: kinetic serif statement, each word landing on its transcript timestamp, with marker/mute words |
+
+All of these are shown on sample content in `src/compositions/KitShowcase.tsx` (composition `KitShowcase`, 46s, silent).
+To choose which pieces carry a video (and keep videos from looking alike), use the `lwai-creative-direction` skill.
 
 ## AppWindow
 

@@ -96,6 +96,8 @@ import { ChatGPTSites, CHATGPT_SITES_DURATION_S, CHATGPT_SITES_TITLE_FRAMES } fr
 import { ClaudeSlides, CLAUDE_SLIDES_DURATION_S, CLAUDE_SLIDES_TITLE_FRAMES } from './compositions/ClaudeSlides';
 import { ChatGPTSlides, CHATGPT_SLIDES_DURATION_S, CHATGPT_SLIDES_TITLE_FRAMES } from './compositions/ChatGPTSlides';
 import { GeminiModels, GEMINI_MODELS_DURATION_S, GEMINI_MODELS_TITLE_FRAMES } from './compositions/GeminiModels';
+import { KitShowcase, KIT_SHOWCASE_DURATION_S } from './compositions/KitShowcase';
+import { ChatGPTPlatformOverview, CGPT_DURATION_S, CGPT_TITLE_FRAMES } from './compositions/ChatGPTPlatformOverview';
 import { ClaudeSkills, CLAUDE_SKILLS_DURATION_S, CLAUDE_SKILLS_TITLE_FRAMES } from './compositions/ClaudeSkills';
 import { ChatGPTSkills, CHATGPT_SKILLS_DURATION_S, CHATGPT_SKILLS_TITLE_FRAMES } from './compositions/ChatGPTSkills';
 import { CopilotAgents, COPILOT_AGENTS_DURATION_S, COPILOT_AGENTS_TITLE_FRAMES } from './compositions/CopilotAgents';
@@ -1015,6 +1017,9 @@ export const RemotionRoot: React.FC = () => {
         id="ClaudeSlides"
         component={ClaudeSlides}
         durationInFrames={CLAUDE_SLIDES_TITLE_FRAMES + Math.ceil(CLAUDE_SLIDES_DURATION_S * layout.fps)}
+        id="KitShowcase"
+        component={KitShowcase}
+        durationInFrames={Math.ceil(KIT_SHOWCASE_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
@@ -1077,6 +1082,9 @@ export const RemotionRoot: React.FC = () => {
         id="GeminiInGmail"
         component={GeminiInGmail}
         durationInFrames={GEMINI_GMAIL_TITLE_FRAMES + Math.ceil(GEMINI_GMAIL_DURATION_S * layout.fps)}
+        id="ChatGPTPlatformOverview"
+        component={ChatGPTPlatformOverview}
+        durationInFrames={CGPT_TITLE_FRAMES + Math.ceil(CGPT_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
