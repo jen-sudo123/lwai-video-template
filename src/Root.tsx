@@ -75,6 +75,8 @@ import { SmallestAgent, SMALLEST_AGENT_DURATION_S, SMALLEST_AGENT_VO_FROM } from
 import { AdvancedModelsChatGPT, ADVANCED_MODELS_DURATION_S, ADVANCED_MODELS_TITLE_FRAMES } from './compositions/AdvancedModelsChatGPT';
 import { workContext } from './data/work-context';
 import { workspaceStudioSkills } from './data/workspace-studio-skills';
+import { KitShowcase, KIT_SHOWCASE_DURATION_S } from './compositions/KitShowcase';
+import { ChatGPTPlatformOverview, CGPT_DURATION_S, CGPT_TITLE_FRAMES } from './compositions/ChatGPTPlatformOverview';
 import { ClaudeSkills, CLAUDE_SKILLS_DURATION_S, CLAUDE_SKILLS_TITLE_FRAMES } from './compositions/ClaudeSkills';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
@@ -799,6 +801,22 @@ export const RemotionRoot: React.FC = () => {
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={workContext}
+      />
+      <Composition
+        id="KitShowcase"
+        component={KitShowcase}
+        durationInFrames={Math.ceil(KIT_SHOWCASE_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="ChatGPTPlatformOverview"
+        component={ChatGPTPlatformOverview}
+        durationInFrames={CGPT_TITLE_FRAMES + Math.ceil(CGPT_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
       />
       <Composition
         id="ClaudeSkills"
