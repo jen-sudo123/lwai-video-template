@@ -42,6 +42,7 @@ import { copilotMeetings } from './data/copilot-meetings';
 import { copilotAgentToStudio } from './data/copilot-agent-to-studio';
 import { copilotStudioAutonomy } from './data/copilot-studio-autonomy';
 import { copilotStudioTestInspectImprove } from './data/copilot-studio-test-inspect-improve';
+import { agentToAgenticSystem } from './data/agent-to-agentic-system';
 import { chatGPTInPowerPoint } from './data/chatgpt-in-powerpoint';
 import { coworkScheduledTasks } from './data/cowork-scheduled-tasks';
 import { promptingFrontierModels } from './data/prompting-frontier-models';
@@ -77,6 +78,7 @@ import { AiFluency, AI_FLUENCY_DURATION_S, AI_FLUENCY_TITLE_FRAMES } from './com
 import { AiAgentic, AI_AGENTIC_DURATION_S, AI_AGENTIC_TITLE_FRAMES } from './compositions/AiAgentic';
 import { ChoosingWork, CHOOSING_WORK_DURATION_S, CHOOSING_WORK_TITLE_FRAMES } from './compositions/ChoosingWork';
 import { AutonomyDial, AUTONOMY_DIAL_DURATION_S, AUTONOMY_DIAL_TITLE_FRAMES } from './compositions/AutonomyDial';
+import { AgentToAgenticSystem, AGENT_TO_AGENTIC_DURATION_S, AGENT_TO_AGENTIC_TITLE_FRAMES } from './compositions/AgentToAgenticSystem';
 import { SmallestAgent, SMALLEST_AGENT_DURATION_S, SMALLEST_AGENT_VO_FROM } from './compositions/SmallestAgent';
 import { AdvancedModelsChatGPT, ADVANCED_MODELS_DURATION_S, ADVANCED_MODELS_TITLE_FRAMES } from './compositions/AdvancedModelsChatGPT';
 import { workContext } from './data/work-context';
@@ -487,11 +489,15 @@ export const RemotionRoot: React.FC = () => {
         id="CopilotStudioTestInspectImprove"
         component={Video}
         durationInFrames={calculateTotalFrames(copilotStudioTestInspectImprove.scenes)}
+        id="AgentToAgenticSystemTemplate"
+        component={Video}
+        durationInFrames={calculateTotalFrames(agentToAgenticSystem.scenes)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
         schema={videoDataSchema}
         defaultProps={copilotStudioTestInspectImprove}
+        defaultProps={agentToAgenticSystem}
       />
       <Composition
         id="ChatGPTInPowerPoint"
@@ -783,6 +789,14 @@ export const RemotionRoot: React.FC = () => {
         id="ChoosingWork"
         component={ChoosingWork}
         durationInFrames={CHOOSING_WORK_TITLE_FRAMES + Math.ceil(CHOOSING_WORK_DURATION_S * layout.fps)}
+        fps={layout.fps}
+        width={layout.width}
+        height={layout.height}
+      />
+      <Composition
+        id="AgentToAgenticSystem"
+        component={AgentToAgenticSystem}
+        durationInFrames={AGENT_TO_AGENTIC_TITLE_FRAMES + Math.round(AGENT_TO_AGENTIC_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
