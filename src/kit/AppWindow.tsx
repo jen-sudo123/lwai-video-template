@@ -58,8 +58,11 @@ export const AppWindow: React.FC<{
   stepOffset?: number; // continue STEP numbering from a previous window (STEP n = offset + index + 1)
   /** Older name for stepBadge (ChatGPTSlides / ClaudeSlides); '' hides the badge. */
   stepTag?: string;
-}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset = 0 }) => {
+  /** Older name: number on the first step caption (GeminiDeepResearch). Same as stepOffset = stepStart - 1. */
+  stepStart?: number;
+}> = ({ t, start, src, cam = [], cursor = [], rings = [], steps = [], left, top = 54, width = 1560, title = 'claude.ai', stepBadge, stepTag, overlay, imgW = 1920, imgH = 1080, numbered = true, ringStyle = 'box', stepOffset: stepOffsetProp = 0, stepStart }) => {
   const badge = stepBadge ?? stepTag;
+  const stepOffset = stepStart != null ? stepStart - 1 : stepOffsetProp;
   const IMG_W = imgW;
   const IMG_H = imgH;
   const k = width / IMG_W;

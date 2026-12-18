@@ -136,6 +136,7 @@ import { MindsetShifts, MINDSET_SHIFTS_DURATION_S, MINDSET_SHIFTS_TITLE_FRAMES }
 import { DesigningWorkflow, DESIGNING_WORKFLOW_DURATION_S, DESIGNING_WORKFLOW_TITLE_FRAMES } from './compositions/DesigningWorkflow';
 import { AiMeetingAssistants, AI_MEETING_ASSISTANTS_DURATION_S, AI_MEETING_ASSISTANTS_TITLE_FRAMES } from './compositions/AiMeetingAssistants';
 import { ClaudeProjects, CLAUDE_PROJECTS_DURATION_S, CLAUDE_PROJECTS_TITLE_FRAMES } from './compositions/ClaudeProjects';
+import { GeminiDeepResearch, GEMINI_DEEP_RESEARCH_DURATION_S, GEMINI_DEEP_RESEARCH_TITLE_FRAMES } from './compositions/GeminiDeepResearch';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -1024,6 +1025,9 @@ export const RemotionRoot: React.FC = () => {
         id="ClaudeProjects"
         component={ClaudeProjects}
         durationInFrames={CLAUDE_PROJECTS_TITLE_FRAMES + Math.ceil(CLAUDE_PROJECTS_DURATION_S * layout.fps)}
+        id="GeminiDeepResearch"
+        component={GeminiDeepResearch}
+        durationInFrames={GEMINI_DEEP_RESEARCH_TITLE_FRAMES + Math.ceil(GEMINI_DEEP_RESEARCH_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}

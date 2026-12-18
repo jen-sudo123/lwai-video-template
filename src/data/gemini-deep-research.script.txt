@@ -1,0 +1,49 @@
+Gemini Deep Research takes a broad question, proposes a research plan, and turns its findings into a detailed report, with sources you can check. You decide what Gemini can draw on... and you can review and refine the plan before it starts.
+
+[pause] In this demo, I'll use it to prepare a board brief on US expansion opportunities.
+
+[pause] I'm in the Gemini web app. In the prompt box, I click the plus icon, select More tools, and choose Deep research.
+
+[pause] Before I enter my prompt, I open Sources. Google Search is selected by default. I can also include Gmail, Drive, and Google Chat, when Google Workspace is connected to Gemini and those sources are available to my account.
+
+[pause] For this brief, I'll keep Google Search on, because I need current market evidence. I'll also click the plus icon and select Upload files, to attach last year's strategy memo and the latest board deck. That way, Gemini can take our priorities and earlier decisions into account.
+
+[pause] If I wanted to work only from approved materials, I could turn Google Search off, and choose the sources I want Gemini to use.
+
+[pause] And if I've already gathered the relevant materials in Gemini Notebook, I can click the plus icon, select More uploads, and choose Notebooks, to include that notebook in my research.
+
+[pause] Here's the prompt I'll use. I ask for a board-ready brief on US expansion opportunities over the next twelve months... using our attached documents for company context, and reputable external sources for market evidence. I ask for an executive summary, key findings, risks, recommendations, and a table comparing the most promising opportunities. And I ask Gemini to cite the sources behind each material claim.
+
+[pause] When I submit the prompt, Gemini proposes a research plan. I review the steps to see whether they cover what the board needs to decide.
+
+[pause] For example, I also want to understand how the competitive landscape has changed over the past year.
+
+[pause] So I click Edit plan, and Gemini asks me what I'd like to change. I ask it to include an analysis of how the competitive landscape has shifted, and what that means for our expansion strategy.
+
+[pause] Gemini then generates a revised plan. Once the scope looks right, I click Start research.
+
+[pause] A report typically takes five to ten minutes, although more complex requests can take considerably longer. I can leave the chat, and come back when Gemini tells me the report is ready.
+
+[pause] While it runs, I can use Show thinking to follow the research progress... or switch to Sources browsed, to see which sources Gemini has consulted.
+
+[pause] Once the report is ready, it opens in the Canvas panel, where I can review the findings alongside the conversation.
+
+[pause] I'll go straight to the recommendation. If Gemini recommends prioritizing one market, I'll open the citations behind that recommendation, and check whether the evidence supports it.
+
+[pause] I can also ask Gemini to revise the report. For example, I might ask it to condense the findings into a one-page executive summary, and make the decision we need from the board explicit.
+
+[pause] When I'm ready to share an editable draft with my team, I open Share and Export in the Canvas panel, and choose Export to Docs.
+
+[pause] I can also choose Export to Notebook, to bring the report into Gemini Notebook for further analysis, alongside other reference materials.
+
+[pause] And if I'd prefer to listen to a summary of the findings, I can select Create, then Create audio overview.
+
+[pause] A few things to keep in mind when working with Deep Research.
+
+[pause] First, you can continue the research. If the report leaves a question open, ask Gemini to investigate it... for example, what recent regulatory changes could affect your top two markets. With web search enabled, Gemini can draw on the research it's already done, or search the web again.
+
+[pause] Second, you can turn research into visual content. You can ask Canvas to create a chart or an infographic from the finished report. On Google AI Ultra, some reports can also include charts, diagrams, and interactive visuals directly. These built-in visuals are currently unavailable when you select a Google Workspace service, like Gmail or Drive, as a source.
+
+[pause] Third, be aware of account and organizational limits. Deep Research usage limits depend on your plan, and can change. On a work account, check which sources your organization has enabled, and which internal files you're allowed to use.
+
+[pause] And finally... always verify the findings before making a decision. Check the original sources, validate the numbers and comparisons, and challenge the assumptions behind Gemini's recommendations.
