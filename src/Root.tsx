@@ -86,6 +86,7 @@ import { AdvancedModelsChatGPT, ADVANCED_MODELS_DURATION_S, ADVANCED_MODELS_TITL
 import { workContext } from './data/work-context';
 import { workspaceStudioSkills } from './data/workspace-studio-skills';
 import { GeminiSkills, GEMINI_SKILLS_DURATION_S, GEMINI_SKILLS_TITLE_FRAMES } from './compositions/GeminiSkills';
+import { ChatGPTSites, CHATGPT_SITES_DURATION_S, CHATGPT_SITES_TITLE_FRAMES } from './compositions/ChatGPTSites';
 import { ClaudeSkills, CLAUDE_SKILLS_DURATION_S, CLAUDE_SKILLS_TITLE_FRAMES } from './compositions/ClaudeSkills';
 import { ChatGPTSkills, CHATGPT_SKILLS_DURATION_S, CHATGPT_SKILLS_TITLE_FRAMES } from './compositions/ChatGPTSkills';
 import { CopilotAgents, COPILOT_AGENTS_DURATION_S, COPILOT_AGENTS_TITLE_FRAMES } from './compositions/CopilotAgents';
@@ -901,6 +902,9 @@ export const RemotionRoot: React.FC = () => {
         id="GeminiNotebookResearch"
         component={GeminiNotebookResearch}
         durationInFrames={GEMINI_NOTEBOOK_RESEARCH_TITLE_FRAMES + Math.ceil(GEMINI_NOTEBOOK_RESEARCH_DURATION_S * layout.fps)}
+        id="ChatGPTSites"
+        component={ChatGPTSites}
+        durationInFrames={CHATGPT_SITES_TITLE_FRAMES + Math.ceil(CHATGPT_SITES_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
