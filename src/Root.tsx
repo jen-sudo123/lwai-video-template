@@ -127,6 +127,7 @@ import { MultimodalAi, MULTIMODAL_AI_DURATION_S, MULTIMODAL_AI_TITLE_FRAMES } fr
 import { AiDataAnalysis, AI_DATA_ANALYSIS_DURATION_S, AI_DATA_ANALYSIS_TITLE_FRAMES } from './compositions/AiDataAnalysis';
 import { AiImageGeneration, AI_IMAGE_GEN_DURATION_S, AI_IMAGE_GEN_TITLE_FRAMES } from './compositions/AiImageGeneration';
 import { GeminiAttachFiles, GEMINI_ATTACH_DURATION_S, GEMINI_ATTACH_TITLE_FRAMES } from './compositions/GeminiAttachFiles';
+import { AdvancedModelsIntro, ADVANCED_MODELS_INTRO_DURATION_S, ADVANCED_MODELS_INTRO_TITLE_FRAMES } from './compositions/AdvancedModelsIntro';
 import { whatIsGenerativeAi } from './data/what-is-generative-ai';
 import { aiLandscape } from './data/ai-landscape';
 import { chatGPTDeepResearch } from './data/chatgpt-deep-research';
@@ -989,6 +990,9 @@ export const RemotionRoot: React.FC = () => {
         id="AiDataAnalysis"
         component={AiDataAnalysis}
         durationInFrames={AI_DATA_ANALYSIS_TITLE_FRAMES + Math.ceil(AI_DATA_ANALYSIS_DURATION_S * layout.fps)}
+        id="AdvancedModelsIntro"
+        component={AdvancedModelsIntro}
+        durationInFrames={ADVANCED_MODELS_INTRO_TITLE_FRAMES + Math.ceil(ADVANCED_MODELS_INTRO_DURATION_S * layout.fps)}
         fps={layout.fps}
         width={layout.width}
         height={layout.height}
